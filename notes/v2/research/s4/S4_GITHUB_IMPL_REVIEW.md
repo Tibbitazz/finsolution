@@ -1,6 +1,6 @@
 # Review of the third-party ANG implementation: technicalities and mathematics
 
-**Document status:** DRAFT (S4 research input; amendment 15) · **Prepared:** 2026-10-07 · **Owner principles (2026-10-07):** paper v2 is the baseline; "use the code where it fits or is useful", after verification; never replicate the research, implement the *structure* with our own decisions (e.g. TSMOM/XSMOM/EPO). · **Labels:** `VERIFIED-SOURCE` (code read), `VERIFIED-DERIVATION` (proof or numerical check shown), `INFERENCE`, `UNVERIFIED`.
+**Document status:** DRAFT (S4 research input; amendment 15) · **Prepared:** 2026-10-07 · **Owner principles (2026-10-07):** paper v2 is the baseline; "use the code where it fits or is useful", after verification; never replicate the research, implement the *structure* with our own decisions (e.g. TSMOM/XSMOM/EPO). · **Labels:** `VERIFIED-SOURCE` (code read), `VERIFIED-DERIVATION` (proof or numerical check shown), `INFERENCE` (02 §A as extended by ADR-0028); *[2026-10-29]* `UNVERIFIED` retired (not used in this document).
 
 **Verdict vocabulary:**
 - **ADOPT**: pattern or code may be ported, then verified in `research/s4/verification/` (S4.23).

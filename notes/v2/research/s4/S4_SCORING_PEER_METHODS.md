@@ -138,7 +138,7 @@ Every method above is an instance of one cross-sectional composite-score contrac
 
 **General answer: yes, as *candidate variants of our own specification*, not as imported vendor scores.** Five conditions apply:
 1. **Own specification from primary sources:** definitions written from the books and papers, not from vendor tooltips.
-2. **Neutral naming:** e.g. "EY–ROC rank composite (Greenblatt-type)". Whether "Magic Formula" is a protected mark is `UNVERIFIED`.
+2. **Neutral naming:** e.g. "EY–ROC rank composite (Greenblatt-type)". Whether "Magic Formula" is a protected mark is `OPEN` (→ S8, only if the name is to appear in the interface; the neutral name avoids the question) *[re-tagged 2026-10-29, ADR-0028]*.
 3. **Pre-registration:** every variant enters the pre-registered grid (RQ-37). Nothing is chosen because a vendor or author reports good returns.
 4. **Data:** primary as-filed data (EDGAR; ESEF via filings.xbrl.org), point-in-time by filing date, or per-user licensed data (DR-7).
 5. **Composition:** ADR-0012 §4 holds. Across-family composites (Magic Formula = value × quality; QVM) are RQ-32 aggregation methods, not master scores.

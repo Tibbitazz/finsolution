@@ -204,8 +204,8 @@ Context: `S4_INPUTS_2026-10-07.md` and `S4_GITHUB_IMPL_REVIEW.md`. Nothing was d
 | He et al. (2025), "Defeating Nondeterminism in LLM Inference" (Thinking Machines) | MISSING — LOCATED (open) | thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/ (lecture s21) | 04 §2 (S8) |
 | Yan, Tang, Gao, Jiang & Lu (2026), "DatedGPT" | MISSING — LOCATED (open) | arXiv 2603.11838 (lecture s17; cited by ANG p. 23) | RQ-26 |
 | Kelly, Malamud, Schwab & Xu (2026), "Scaling Point-in-Time Language Models", NBER WP 35247 | MISSING (cited by ANG p. 23) | NBER | RQ-26 |
-| Pappu et al. (2026), "Self-Organizing Agent Teams Learn to Reason Together" | MISSING — LOCATED; `UNVERIFIED` (only the slide seen) | arXiv 2609.22682 (lecture s37) | RQ-16 |
-| Wang et al. (2026), "Macro Economists in the Machine: A Multi-Agent LLM Framework for Commodity-Related ETF Portfolio Construction" | MISSING — LOCATED; `UNVERIFIED` (seen only as a bot summary on lecture s8) | arXiv 2606.08283 | RQ-26 (effect-size prior), RQ-16 |
+| Pappu et al. (2026), "Self-Organizing Agent Teams Learn to Reason Together" | MISSING — LOCATED; candidate source (only the slide seen) *[re-tagged 2026-10-29, ADR-0028]* | arXiv 2609.22682 (lecture s37) | RQ-16 |
+| Wang et al. (2026), "Macro Economists in the Machine: A Multi-Agent LLM Framework for Commodity-Related ETF Portfolio Construction" | MISSING — LOCATED; candidate source (seen only as a bot summary on lecture s8) *[re-tagged 2026-10-29, ADR-0028]* | arXiv 2606.08283 | RQ-26 (effect-size prior), RQ-16 |
 | Kim, Garg, Peng & Garg (2025), "Correlated Errors in Large Language Models", ICML 2025 | MISSING — LOCATED (abstract verified 2026-10-07) | arXiv 2506.07962; PMLR v267 | RQ-56 |
 | Kleinberg & Raghavan (2021), "Algorithmic Monoculture and Social Welfare", *PNAS* | MISSING — LOCATED (`VERIFIED-SECONDARY`) | arXiv 2101.05853 | RQ-56 |
 | Panickssery, Bowman & Feng (2024), "LLM Evaluators Recognize and Favor Their Own Generations", NeurIPS 2024 | MISSING — LOCATED (`VERIFIED-SECONDARY`) | arXiv 2404.13076 | RQ-56 |

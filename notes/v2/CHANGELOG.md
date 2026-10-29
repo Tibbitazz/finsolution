@@ -8,6 +8,12 @@
   - §2.2: the correction-routing rule (owner decision 0.1; every stage);
   - §10.1: ADRs accepted on `main` (0001–0022) are separated from those accepted on the S4 branch (0023–0026), which bind Track A on the branch and give Track B interfaces and stubs only until the G4 merge;
   - §6 items 27 (status labels of S4 documents, mapped at G4) and 28 (whether 01 §2 needs a branch-acceptance clause, decided at G4).
+- **ADR-0028 (ACCEPTED 2026-10-29; evidence tags; extends ADR-0003 and supersedes it in part for the `OPEN` accompaniment)**, owner decision C-04 ((i) option a2, (ii) rename, (iii) handoff rule):
+  - 02 §A annotated: `VERIFIED-SECONDARY` and `INFERENCE` added with their accompaniment and use limits; `VERIFIED-REPO`, `HYPOTHESIS` and `UNVERIFIED` retired and mapped; register row added;
+  - re-tagged individually: ANG issues register (1), source inventory (2), S4 inputs memo (legend and 1), S4_MVO_FAMILY (1), third-party code review (legend), S6 lead (legend note and 1); S4_PLAN §E.1 and HANDOFF §2.2 point to 02 §A;
+  - S4.13 markers renamed `[established: …]` → `[settled: …]` and `[provisional: …]` → `[contingent: …]` (138 and 38 markers; 7 Binding cells) in §1–§9; dated §10–§12 unchanged; the checker renamed and now rejects retired markers; its output is identical to the pre-rename output once names are mapped;
+  - acceptance: ADR-0003 status line and register row record the partial supersession; HANDOFF §3.2, §6 item 28 and §10.1 list ADR-0028;
+  - decision 7, option (a): `OPEN` is accompanied by an RQ-id or by the stage or open item that will settle it; the six unknowns are re-tagged `OPEN` (RQ-35; RQ-08 via O-5; S6 three times; S8 once).
 
 ## 2026-10-28 (third) — HANDOFF fully refreshed (branch `stage/s04-method-library`)
 

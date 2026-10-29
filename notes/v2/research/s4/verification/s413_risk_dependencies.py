@@ -9,8 +9,9 @@ Checks registry completeness and internal consistency, not econometric validity:
 4. minimum data are declared or marked unresolved (rows and objects);
 5. every candidate has a declared kind (a conditional kind names two kinds and its condition); non-MEASURE candidates
    name the objects they build; constructed-by and consumer lists agree; MEASURE candidates only read an object;
-6. Binding = weakest status of a row's markers and objects; ADR-0027 is never an established basis and is still
-   PROPOSED; ASSUMED/OPEN rows are not established;
+6. Binding = weakest status of a row's markers and objects; ADR-0027 is never a settled basis and is still
+   PROPOSED; ASSUMED/OPEN rows are not settled (markers renamed 2026-10-29, ADR-0028: established -> settled,
+   provisional -> contingent);
 7. every decision ID cited in the document (S4x-Dy, OB-x, REN-Dx, ADR-nnnn) occurs in another notes/v2 document (HANDOFF.md
    excluded), and every cited ADR has a file;
 8. no candidate selection: status 'candidate', no threshold set, method rows never name a candidate, no selection
@@ -53,10 +54,10 @@ def table(marker):
     return out
 
 problems, objects, methods, cross, estimators = (table(m) for m in ('problems', 'objects', 'methods', 'crosscutting', 'estimators'))
-EST = re.compile(r'\[established: ([^\]]+)\]'); PROV = re.compile(r'\[provisional: ([^\]]+)\]')
+EST = re.compile(r'\[settled: ([^\]]+)\]'); PROV = re.compile(r'\[contingent: ([^\]]+)\]')
 UNR = re.compile(r'\[unresolved → ([^\]]*)\]'); OBJ = re.compile(r'\[object: (RO-\d+)\]')
-BAD = re.compile(r'\[(established|provisional|unresolved|object)(?!: | →)')
-RANK = {'unresolved': 0, 'provisional': 1, 'established': 2}
+BAD = re.compile(r'\[(settled|contingent|unresolved|object|established|provisional)(?!: | →)|\[(established|provisional): ')
+RANK = {'unresolved': 0, 'contingent': 1, 'settled': 2}
 ALLOWED_BASIS = re.compile(r'S4\d{1,2}-D\d+|S4\.\d+[ab]? record|ADR-00(0[1-9]|1\d|2[0-6])\b|\b0\d §\d+|EQ-[A-Z]+-\d+|'
                            r'\bI-\d\b|\bR-\d\b|\bAC-\d\b|\bOB-\d\b|\bREN-D\d\b|VERIFIED-DERIVATION|RQ-07 owner instruction')
 TAGS = ['VERIFIED-SOURCE', 'VERIFIED-DERIVATION', 'VERIFIED-SECONDARY', 'ESTABLISHED', 'ASSUMED', 'OPEN']
@@ -67,16 +68,16 @@ COND = re.compile(r'^([A-Z-]+) / ([A-Z-]+) \(conditional on [^)]+\)$')
 refs = lambda s, p='RO': re.findall(rf'\b{p}-\d+\b', s)
 
 def markers(row, label, skip=('Binding', 'Status')):
-    """Status values of all markers in a row; also validates marker syntax and the established basis."""
+    """Status values of all markers in a row; also validates marker syntax and the settled basis."""
     found = []
     for col, v in row.items():
         if col in skip: continue
-        if BAD.search(v): err(f'{label}: malformed status marker in "{col}": {v[:60]}')
+        if BAD.search(v): err(f'{label}: malformed or retired status marker in "{col}": {v[:60]}')
         for b in EST.findall(v):
-            if 'ADR-0027' in b: err(f'{label}: ADR-0027 (PROPOSED) used as an established basis')
-            elif not ALLOWED_BASIS.search(b): err(f'{label}: established basis not a decision, record or derivation: "{b}"')
-            found.append('established')
-        for b in PROV.findall(v): found.append('provisional')
+            if 'ADR-0027' in b: err(f'{label}: ADR-0027 (PROPOSED) used as a settled basis')
+            elif not ALLOWED_BASIS.search(b): err(f'{label}: settled basis not a decision, record or derivation: "{b}"')
+            found.append('settled')
+        for b in PROV.findall(v): found.append('contingent')
         for b in UNR.findall(v):
             if not b.strip(): err(f'{label}: unresolved marker without a destination')
             found.append('unresolved')
@@ -173,7 +174,7 @@ for r in methods + cross:
     weakest = min(st, key=RANK.get)
     if r['Binding'] != weakest: err(f'{label}: Binding {r["Binding"]} != weakest status {weakest}')
     tg = tags_ok(r, label)
-    if r['Binding'] == 'established' and {'ASSUMED', 'OPEN'} & set(tg): err(f'{label}: ASSUMED/OPEN evidence cannot be established')
+    if r['Binding'] == 'settled' and {'ASSUMED', 'OPEN'} & set(tg): err(f'{label}: ASSUMED/OPEN evidence cannot be settled')
 for o, r in O.items():
     listed = {c.strip() for c in r['Consumers'].split(',')}
     if listed != consumers[o]: err(f'{o}: consumers listed {sorted(listed ^ consumers[o])} differ from the rows using it')
@@ -211,7 +212,7 @@ for o, r in O.items():
     if not listed: err(f'{o}: no constructing candidate')
     if listed != built[o]: err(f'{o}: constructed-by {sorted(listed ^ built[o])} disagrees with §5')
     if read[o] and not built[o]: err(f'{o}: read by {sorted(read[o])} but built by no candidate')
-if '**Status:** PROPOSED' not in ADR27: err('ADR-0027 is no longer PROPOSED: revisit every [provisional: ADR-0027 …] marker')
+if '**Status:** PROPOSED' not in ADR27: err('ADR-0027 is no longer PROPOSED: revisit every [contingent: ADR-0027 …] marker')
 
 # ---------------------------------------------------------------- decision IDs exist elsewhere in the repository
 CORPUS = ' '.join(p.read_text() for p in V2.rglob('*.md') if p.name not in ('S4_RISK_DEPENDENCIES.md', 'HANDOFF.md'))

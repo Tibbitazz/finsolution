@@ -75,7 +75,7 @@
 
 
 ## 4. Owner-requested research lead: fair value gaps (2026-10-07)
-- **Status:** research lead (owner request "research"), `HYPOTHESIS`. **Source class:** practitioner concept; no peer-reviewed source located. Not a Trader or execution component.
+- **Status:** research lead (owner request "research"), `OPEN` (RQ-35; family placement below) *[re-tagged 2026-10-29, ADR-0028]*. **Source class:** practitioner concept; no peer-reviewed source located. Not a Trader or execution component.
 - **Definition used in the sandbox review (2026-10-02):**
   - bullish gap at bar t if low(t) > high(t−2), zone [high(t−2), low(t)];
   - bearish gap if high(t) < low(t−2), zone [high(t), low(t−2)].

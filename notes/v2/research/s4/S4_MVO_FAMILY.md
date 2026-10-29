@@ -330,7 +330,7 @@ Common to all six:
 *[2026-10-08]* **Owner decision: accepted as recommended; the owner considers the patent not an obstacle.** IP check (D-2) evidence: the core patent US 6,003,018 ("Portfolio optimization by means of resampled efficient frontiers"; filed 1998-09-09, priority 1998-03-27, granted 1999-12-14) is listed by Google Patents as "Expired – Lifetime", anticipated expiration 2018-09-09 (Google's legal status is an assumption, not a legal conclusion). Related filings are outside B4 as specified: US 2004/0083150 (RE rebalancing; relevant only if S13 adopts RE-based rebalancing) and US 2012/0246095 (derivative overlays); the forecast-confidence level is not adopted. **D-2 closed for PC-B4 as specified.**
 - **IP check (D-2):** before any implementation.
   - The book says RE optimisation is patented with an exclusive licensee, and the forecast-confidence level is patent pending.
-  - Lead to check (UNVERIFIED): a US patent filed around 1998 would normally have expired by about 2018–2019.
+  - Lead to check (not checked when written; *[2026-10-29, ADR-0028]* addressed by the IP check under S47-D5 above: Google Patents lists US 6,003,018 as expired, 2018-09-09, which is an assumption, not a legal conclusion): a US patent filed around 1998 would normally have expired by about 2018–2019.
 - **Recommendation for the specification:**
   - T = the estimation-sample length;
   - K ≥ 1,000;

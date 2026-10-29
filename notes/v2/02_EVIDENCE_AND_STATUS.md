@@ -1,6 +1,6 @@
 # 02 — Evidence and Status Taxonomy
 
-**Document status:** STABLE (S0) · **Decision basis:** ADR-0003 · **Annotated by:** ADR-0025 (2026-10-07; §D)
+**Document status:** STABLE (S0) · **Decision basis:** ADR-0003 · **Annotated by:** ADR-0025 (2026-10-07; §D); ADR-0028 (2026-10-29; §A)
 
 ## Why separate vocabularies
 
@@ -22,6 +22,19 @@ for another.
 | `ASSUMED` | Working assumption, not tested | Why it is plausible; what would falsify it |
 | `OPEN` | Unknown | Assigned research question (RQ-id) |
 | `LEGACY-UNVERIFIED` | Appeared in legacy material; not re-verified in v2 | Treated as `OPEN`; never used as an input |
+
+> **Annotation (ADR-0028, ACCEPTED 2026-10-29).** Two evidence tags are added to the table above:
+>
+> | Tag | Meaning | Must accompany it |
+> |---|---|---|
+> | `VERIFIED-SECONDARY` | Known only from a secondary account (another author's description, or an abstract) of a source not read in full here | The secondary citation, the original's citation, what was read, date |
+> | `INFERENCE` | Reasoned from tagged premises; not checked against a source or derived formally | Each premise, with its tag |
+>
+> - `VERIFIED-SECONDARY` never supports a decision on its own; it may motivate work, flag a lead or corroborate other evidence (03 §1 is stricter for registry facts: leads only).
+> - `INFERENCE` may support a decision only as far as each premise may: an `OPEN` or `LEGACY-UNVERIFIED` premise, or a lone `VERIFIED-SECONDARY` one, bars it; an `ASSUMED` premise makes the conclusion conditional. A formal proof of the step makes the step `VERIFIED-DERIVATION`; the conclusion still rests on its premises.
+> - `OPEN` is accompanied by an RQ-id, or by the stage or open item that will settle it (as the S4.13 marker `[unresolved → <stage or RQ>]`).
+> - Retired working labels: `VERIFIED-REPO` → `VERIFIED-SOURCE` (path and commit, or "code read"); `HYPOTHESIS` → `ASSUMED` or `OPEN`; `UNVERIFIED` → a labelled candidate source (references) or `OPEN`.
+> - Status markers and other notations never reuse a word of these vocabularies (the S4.13 markers are `[settled: …]`, `[contingent: …]`, `[unresolved → …]`).
 
 **Citation rule.** A reference may be cited as support only if its existence
 and the cited content have been checked. Unchecked references may be listed as

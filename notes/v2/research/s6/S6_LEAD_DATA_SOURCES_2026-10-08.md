@@ -21,6 +21,7 @@
 - `VERIFIED-SECONDARY`: a third-party page.
 - `INFERENCE`: reasoned from technical evidence.
 - `UNVERIFIED`.
+- *[2026-10-29, ADR-0028]* `VERIFIED-SECONDARY` and `INFERENCE` are now 02 §A tags. `UNVERIFIED` is retired (a labelled candidate source for references, otherwise `OPEN`); `VERIFIED-REPO` reads as `VERIFIED-SOURCE` (code read).
 
 ---
 
@@ -30,7 +31,7 @@
 |---|---|---|
 | ANG v2 (21 Sep 2026) | Agents "call scripts that fetch data from APIs" (p. 36). The macro agent "first fetches macro and market data" (p. 7). Flows and positioning come "via web search" (Exh. A.1 step 5, p. 38). **Correction (2026-10-08, S4.1 full read):** Exh. A.1 (p. 38) lists the required skill **`apex-data-financial (fmp, finviz)`**, i.e. Financial Modeling Prep and Finviz. It also uses Bloomberg identifiers (`BBG: SPTR Index`) and "History: Jan 1990–present". The earlier statement "no vendor is named" was wrong; no *dataset* is provided (ANG-34) | `VERIFIED-SOURCE` |
 | Q Group lecture (Oct 2026), slides and speaker notes | No vendor is named. Slide 40 ("Where to get started") includes "In-house: no new data or models to buy". Slide 38 lists "Data leakage" as a risk | `VERIFIED-SOURCE` |
-| Third-party code (chirindaopensource, v1) | **Runs on synthetic data.** README badge: "Bloomberg \| Apex Data \| FRED". "Live API Integration: … Bloomberg (B-PIPE) or FactSet" is listed only as a future extension. Universe of 18 asset classes keyed by Bloomberg codes: SPTR, RTY, SPVU, SPYG, MXEA, MXEF and 12 US ETFs (SHY, IEF, TLT, LQD, HYG, BWX, PICB, EMB, VNQ, GLD, PDBC, BIL). Web-search allowlist: fred.stlouisfed.org, bis.org | `VERIFIED-REPO` |
+| Third-party code (chirindaopensource, v1) | **Runs on synthetic data.** README badge: "Bloomberg \| Apex Data \| FRED". "Live API Integration: … Bloomberg (B-PIPE) or FactSet" is listed only as a future extension. Universe of 18 asset classes keyed by Bloomberg codes: SPTR, RTY, SPVU, SPYG, MXEA, MXEF and 12 US ETFs (SHY, IEF, TLT, LQD, HYG, BWX, PICB, EMB, VNQ, GLD, PDBC, BIL). Web-search allowlist: fred.stlouisfed.org, bis.org | `VERIFIED-SOURCE` (code read) *[re-tagged 2026-10-29, ADR-0028]* |
 
 **Use of the third-party list:** its 10 input tables are a checklist of the data the ANG pipeline consumes.
 1. Monthly macro.
@@ -152,7 +153,7 @@ Limits and prices were observed on 2026-10-08. "Personal" means the free or entr
 - A Norwegian commercial product evidently covers ≈1,400–1,450 Nordic stocks and fund series from EODHD. This is **practical evidence of EODHD's Nordic coverage**; S6 still measures it independently.
 - Investwiser computes quality/value/momentum percentile ranks (`qvm_pct`, `quality_pct`, `value_pct`, `momentum_pct`, plus "Magic Formula" and "O'Shaughnessy" ranks). It back-tests a top-20 equal-weight quarterly portfolio "på data tilbake til 1996".
   - This is a **peer example** for S9c (`S4_SCORING_SORENSEN.md`), not a source.
-  - Their back-test history is subject to the point-in-time and survivorship questions in O-5 (`UNVERIFIED` whether they handle them).
+  - Their back-test history is subject to the point-in-time and survivorship questions in O-5 (whether they handle them is `OPEN`: O-5 in `research/s4/S4_SCORING_SORENSEN.md`, RQ-08, S6) *[re-tagged 2026-10-29, ADR-0028]*.
 - The service is licensed for personal use (Terms 1.6), so it is **not usable as a data source**.
 
 ### 4.3 Norges Bank Datatorg · `VERIFIED-SOURCE`
@@ -173,7 +174,7 @@ The owner's link (an advertising URL) was opened **without its tracking paramete
 | Alpha Picks "about" page | A **rules-based model portfolio**, two picks a month (around the 1st and 15th) from Quant "Strong Buy" ratings. Buy criteria: Strong Buy for ≥ 75 consecutive days; US common stock; not a REIT; 3-month average market cap > $500M; price > $10; not recommended in the past year. Sell rules: rating falls to Sell/Strong Sell; or Hold for 180 days (winners: sell the initial stake only); M&A target; trim at 15% → 10%. Proceeds equal-weighted; dividends reinvested. Performance: open prices until 30 Jul 2024, VWAP after; time-weighted. "Not an investment product run with real money" and "Nor is it an audited GIPS compliant investment product" | seekingalpha.com/alpha-picks/about |
 | Quant performance page | Grades on "value, growth, profitability, EPS Revisions, and price momentum metrics **vs. the peer sector**", "weighted to maximize the predictive value". Performance includes **backtested** results | seekingalpha.com/performance/quant |
 | Pricing (secondary) | Premium ≈$299/year; Alpha Picks ≈$499/year list (promotions vary); bundle offers; PRO ≈$8,200/year (undated trade-press report) | financer.com; waterstechnology.com |
-| API | No official public data API or enterprise data licence page found. A RapidAPI "Seeking Alpha API" exists; its official status is unclear (`UNVERIFIED`) | rapidapi.com blog |
+| API | No official public data API or enterprise data licence page found. A RapidAPI "Seeking Alpha API" exists; its official status is unclear (`OPEN`, → S6) *[re-tagged 2026-10-29, ADR-0028]* | rapidapi.com blog |
 
 **Implications:**
 - **Not a data source.** Data is licensed from S&P and Quodd with no redistribution.
@@ -209,7 +210,7 @@ The owner's link (an advertising URL) was opened **without its tracking paramete
 | Paid (personal) | Annual billing:<br>- **Starter $19/month:** US coverage, 5 years;<br>- **Premium $49/month:** + UK, Canada, 30 years;<br>- **Ultimate $99/month:** **global coverage**, transcripts, ETF and 13F holdings, bulk | **Elite $299.50/year** ($39.50 monthly): real-time, 8 years of statements, Excel/CSV export "to setup your own Automated Workflow / AI Agents" |
 | Commercial | **Enterprise** (contact sales). "Displaying or redistributing data sourced from FMP requires a specific Data Display and Licensing Agreement" | Not offered on the pricing page. Scraping is generally reported as prohibited (secondary); the terms page was not retrievable |
 | Licence | Personal plans: one **individual**, private and non-commercial use. Sharing, display or building into tools others can use needs written consent (ToS §2.2, via secondary excerpts) | Personal subscription |
-| Where its data comes from | FMP states direct relationships with Nasdaq, LSEG, Cboe and TMX (Trust page, secondary). Fundamentals are serialised from **SEC filings**; international fundamentals are reported to be patchier (secondary) | Upstream provider not stated publicly (`UNVERIFIED`) |
+| Where its data comes from | FMP states direct relationships with Nasdaq, LSEG, Cboe and TMX (Trust page, secondary). Fundamentals are serialised from **SEC filings**; international fundamentals are reported to be patchier (secondary) | Upstream provider not stated publicly (`OPEN`, → S6) *[re-tagged 2026-10-29, ADR-0028]* |
 | Coverage relevant to us | Oslo/Nordic coverage **unconfirmed**: the exchange list needs an API call; a plain `EQNR` resolves to the NYSE ADR. Global coverage only in Ultimate | **US-listed only.** No Nordic or UCITS instruments |
 | Point-in-time | Not advertised; statements as currently stored; estimates history not described as snapshots | No history of screener values; current snapshot only |
 
@@ -294,7 +295,7 @@ The owner's link (an advertising URL) was opened **without its tracking paramete
 |---|---|---|
 | F-1 | No researcher material provides a dataset. ANG's data is not public. **ANG names FMP and Finviz** as the data skill's sources (Exh. A.1; corrected 2026-10-08); FMP is in the source table (§3). Vendor selection is ours (S6) | `VERIFIED-SOURCE` |
 | F-2 | **Licence, not price, is the binding constraint.** Every free or entry tier reviewed is personal or non-commercial, and the consumer platforms forbid reuse. The compliant architecture for a reusable, multi-user local engine is **per-user credentials and local storage, with no redistribution between users** (DR-7 refinement, §6; CB-19; ADR-0014) | `INFERENCE` from verified terms |
-| F-3 | **Research data ≠ implementation data.** D-A can use long US proxy series from free sources. D-F needs European-listed UCITS instruments, which no free tier reliably covers; EODHD (≈$20/month, personal) is the cheapest verified option | Mixed; per-instrument KID availability `UNVERIFIED` |
+| F-3 | **Research data ≠ implementation data.** D-A can use long US proxy series from free sources. D-F needs European-listed UCITS instruments, which no free tier reliably covers; EODHD (≈$20/month, personal) is the cheapest verified option | Mixed; per-instrument KID availability `OPEN` (→ S6) *[re-tagged 2026-10-29, ADR-0028]* |
 | F-4 | **Sørensen value score:** point-in-time consensus forward P/E exists only at vendor level: **S&P Capital IQ Estimates Snapshot (PIT since Aug 2016, every 2 h)** and LSEG I/B/E/S (often via WRDS). Both are paid or academic; no free source exists, because the primary data is broker contributions. The options are owner decisions at S6/S9c, not blockers: (a) academic access for validation only; (b) collect consensus snapshots forward from now; (c) a declared trailing-P/E/B variant from **as-filed primary data** (EDGAR for the US; **ESEF via filings.xbrl.org** for Norway and the EU), point-in-time by filing date. The momentum leg needs only prices | `VERIFIED-SOURCE` (S&P pages) and `VERIFIED-SECONDARY` |
 | F-5 | Commercial Nordic analytics products are built on EODHD (Investwiser) and S&P Capital IQ (Simply Wall St). Practical coverage evidence; neither is a usable source | §4 |
 | F-6 | **EODHD's own disclaimer:** "We are not using exchanges data feeds for the pricing data, we are using OTC, peer to peer trades and trading platforms over 100+ sources … aggregating … via VWAP method". Prices are "indicative and not appropriate for trading purposes". Adjusted close is "recomputed, not stored". So EODHD is **research-grade**; execution prices come from the broker at S13. Adjusted series require snapshotting (S6) | `VERIFIED-SOURCE` (eodhd.com, 2026-10-08) |

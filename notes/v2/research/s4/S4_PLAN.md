@@ -364,6 +364,8 @@ No source type automatically establishes an investment method.
 - `HYPOTHESIS`, needing empirical analysis;
 - `UNVERIFIED`.
 
+*[2026-10-29, ADR-0028]* Superseded by 02 §A as extended by ADR-0028: `VERIFIED-SECONDARY` and `INFERENCE` are governed tags; `HYPOTHESIS` → `ASSUMED` (with its falsifier) or `OPEN`; `UNVERIFIED` → a labelled candidate source (references) or `OPEN`. The list above is kept as history.
+
 ADRs additionally mark statements as [SRC] / [AD] / [GR] / [DEF] (ADR-0026).
 
 ### E.2 Selectivity (amendment 12)
