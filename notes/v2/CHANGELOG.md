@@ -4,6 +4,10 @@
 
 - **Owner decisions of 2026-10-29** on the sequential repository audit (Step 0 and Section 1).
 - **Charter P5 annotated (ADR-0025).** "Empirical admissibility" in P5 is superseded and kept as history; ADMISSIBLE is methodological admission (ADR-0025 §2), and empirical evaluation is a separate S7 axis (§3). ADR-0025's consequences named 02 and 06 but not the charter. P7 is not annotated: ADR-0025 does not address whether a method remains enabled; P7's interplay with ADR-0027 D2 (PROPOSED) belongs to the ADR-0027 review.
+- **HANDOFF:**
+  - §2.2: the correction-routing rule (owner decision 0.1; every stage);
+  - §10.1: ADRs accepted on `main` (0001–0022) are separated from those accepted on the S4 branch (0023–0026), which bind Track A on the branch and give Track B interfaces and stubs only until the G4 merge;
+  - §6 items 27 (status labels of S4 documents, mapped at G4) and 28 (whether 01 §2 needs a branch-acceptance clause, decided at G4).
 
 ## 2026-10-28 (third) — HANDOFF fully refreshed (branch `stage/s04-method-library`)
 

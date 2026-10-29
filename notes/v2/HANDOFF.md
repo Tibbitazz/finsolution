@@ -61,6 +61,7 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 - *[2026-10-21]* **Read-only reviews stay read-only.** When the owner asks for a review or a plan, change nothing until the owner authorises the plan.
 - *[2026-10-25]* **No product name in developer UX documents.** Documents for the developer that are built from a commercial product's interface describe the layout ideas without naming the product (owner, for the S8 UX lead). Investwiser is UX inspiration only (OB-2 amended); its scores, data and text are never copied.
 - *[2026-10-26]* **Investwiser's AI assistant** is out of scope as a product or interface feature. Evidence the owner gathers through it about Investwiser's methods is a review input, labelled owner-reported, not an audit (one such review was set aside by the owner; §6 item 26).
+- *[2026-10-29]* **Where corrections land (owner decision 0.1; every stage).** A correction goes to `main` through a small PR when the defect exists on `main` and the fix cites nothing that exists only on an unmerged branch; otherwise it goes on the current stage branch and merges with that stage's gate PR. The `main` fix is prepared in a separate worktree so the stage working tree is untouched; push, PR and merge each need owner authorisation; after the merge, `main` is merged back into the stage branch.
 
 ### 2.3 Security and isolation (never violate)
 - **No personal financial data in the repository.** The local profile lives in git-ignored `local/`. Use synthetic data for tests. Do not resume the owner's questionnaire unless asked. Illustrations use synthetic capital values.
@@ -348,6 +349,8 @@ Frontier models make highly correlated errors even across providers (Kim et al.,
 | 24 | *[2026-10-28]* **S4.14 decisions S414-D1 … D12:** Adversarial Diversifier formulation (bounds; Sharpe definition; the floor k (ANG's 75% not adopted: ADR-0023 §8, X-21; value open); SR_max; centroid; weights compared; scaling under S47-D6; solver and determinism) and the Researcher specification (scope; cadence and cap; candidate origin; worked example) | After steps 1–3 (memo and verification) | §11.12 |
 | 25 | *[2026-10-28]* **S4.14 go-ahead:** start steps 1–3 (read-only reconciliation, AdvDiv memo, scratch verification); *[2026-10-29]* Bera & Park (2008) supplied (§9) | Owner | §11.12 |
 | 26 | *[2026-10-26]* **Held by the owner:** the review of owner-gathered evidence from Investwiser's AI assistant on its "Trend" score (fit PARTIAL; proposals P-A1 … P-A3 not made) | Owner: "disregard the Aurora part for now" | §11.10 |
+| 27 | *[2026-10-29; **decided**: option (a), acted on at G4]* **Status labels of S4 documents.** 01 §5 allows `DRAFT`, `UNDER REVIEW`, `STABLE`, `SUPERSEDED`; S4 documents use REVIEWED, LIVING, DONE and "APPROVED IN PRINCIPLE". 01 §5 binds them once merged | At the G4 merge, map each S4 document to a 01 §5 label and keep the detail in the status-line qualifier, e.g. "STABLE (S4; owner-reviewed 2026-10-18)" | 01 §5; G4 |
+| 28 | *[2026-10-29; **decided**: option (a), clause decided at G4]* **Authority of ADRs accepted on an unmerged stage branch.** 01 §3 assumes acceptance at the gate PR; ADR-0023 … ADR-0026 were accepted mid-stage (`decisions/README.md`, acceptance note). 01 §2 item 3 calls open branches "proposals, not authority", while 01 §7 says to build against ACCEPTED ADRs | §10.1 now separates the two cases. At G4, decide whether 01 §2 needs a branch-acceptance clause (an ADR amending ADR-0002) | 01 §2–§3, §7; G4 |
 
 **Resolved on 2026-10-28:** S4.13 accepted (scope: the inventory; ADR-0027 stays PROPOSED; items handed forward stay open); the Renshaw alignment and five source corrections (2026-10-26); F-1 = option (a) ("demeaned" = each asset's excess return minus its own mean, centred on zero, cash rate not added back; μ-consuming methods declare their basis at S4.20); return basis and F-8 added to the ADR-0027 review; bookkeeping item 13; push of `828e0e7`, `22b384c` and the bookkeeping commit; later the same day, the Hecht (2014) fixes (§9.8 wording, CHS-1).
 
@@ -500,7 +503,8 @@ The session reviews of 2026-10-02 (previous handoff §10) are now reflected in t
 
 | Status | What | Build against it? |
 |---|---|---|
-| **ACCEPTED ADRs** | ADR-0001 … ADR-0026 (`decisions/README.md`) | **Yes** |
+| **ACCEPTED ADRs on `main`** | ADR-0001 … ADR-0022 (`decisions/README.md`) | **Yes** |
+| **ACCEPTED on the S4 branch, merged at G4** | ADR-0023 … ADR-0026 (owner-accepted 2026-10-02 … 2026-10-08) | Track A: binding on this branch. Track B: interfaces and stubs only until merged (01 §2; ADR-0022 §4; §6 item 28) |
 | **PROPOSED ADR** | ADR-0027 (governed learning L-1 … L-7; no auto-culling; one authoritative risk model per problem; runtime diagnostics; declared units). Owner review at G4 or earlier | Interfaces only |
 | **STABLE documents** | 00–10 (open parts marked inside); `research/S1_INPUT_SPECIFICATION.md`, `S2_CONFIGURATION_MACHINERY.md`, `S2_G2_DECISIONS.md`, `S3_REGISTRY_ARCHITECTURE.md`, `S3_FINDINGS.md`, `S3_G3_PACKAGE.md`; the S1–S3 synthetic fixtures; `facts/` (registry v1, accepted at G3) | **Yes** |
 | **S4 documents** (`research/s4/`) | DRAFT or REVIEWED; owner decisions recorded per step; nothing is a Method Library baseline until G4 (library manifest v1) | Interfaces and stubs only (ADR-0022 §4); reference implementations are oracles |
