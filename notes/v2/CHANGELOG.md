@@ -1,5 +1,23 @@
 # Changelog — notes/v2
 
+## 2026-10-28 (latest) — HANDOFF fully refreshed (branch `stage/s04-method-library`)
+
+- **Owner request:** every HANDOFF section was checked against the repository and stale statements were updated:
+  - §2.2: developer UX documents name no product; Investwiser's AI assistant;
+  - §2.4: tooling;
+  - §3.1 and §3.3: commits and file rows;
+  - §4.1 and §4.6: the Renshaw composite, the score table and F-1;
+  - §5: status and the recommended order;
+  - §6: items 1, 3, 10, 11 and 13; new items 24–26;
+  - §7–§9: sources, results and local paths;
+  - §10: the developer guide;
+  - §11: including the new §11.12, the S4.14 layout.
+- *[2026-10-29]* **Before commit, three factual corrections** (owner decision 0.2, audit of 2026-10-29):
+  - the 75% Sharpe floor is governed by ADR-0023 §8 (accepted; not a draft to reconcile) and X-21; k is open (§3.3 S4.2 row, §6 item 24, §11.12);
+  - the SCP convergence claim and the second-order-cone claim now state their conditions (§11.12);
+  - Bera & Park (2008) is supplied (§5, §6 items 3 and 25, §9, §11.12).
+- No governing document changed.
+
 ## 2026-10-28 (later) — Hecht (2014) record fixes (branch `stage/s04-method-library`)
 
 - **Owner approval:**
@@ -30,7 +48,7 @@
   - verification README;
   - HANDOFF (§3.1, §3.3, §5, §6 items 0, 10–13 and 15, §10, §11.3, §11.4, §11.11).
 
-## 2026-10-25 (latest) — Momentum and interface review decisions; combined interface reference; S8 UX lead (branch `stage/s04-method-library`)
+## 2026-10-25 (third) — Momentum and interface review decisions; combined interface reference; S8 UX lead (branch `stage/s04-method-library`)
 
 - **Owner approvals (2026-10-25)** of the read-only momentum and interface review:
   - **P1:** `research/s4/S4_SCORING_PEER_METHODS.md` §9.1. The Sørensen REFERENCE rows are replaced by the four Renshaw factor rows. A trend-state (SIG-2) context column is added; the multifactor score is a labelled aggregation; the Sørensen 12–1 moves to the drill-down.

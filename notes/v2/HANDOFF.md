@@ -2,7 +2,7 @@
 
 **Document status:** DRAFT (living; owner-approved location, 2026-10-07) · **State as of:** 2026-10-28 · **Branch:** `stage/s04-method-library` (this handoff pushed to origin 2026-10-28, owner-authorised; no PR) · **Supersedes:** the local files `ENGINE_V1/HANDOFF_2026-10-07.md` and `ENGINE_V1/FINSOL_HANDOFF_2026-10-02.md`.
 
-**Committed versus uncommitted work.** This handoff is committed. §11 records work done after `76068d8`: the methodological review, the Hecht check, the F-1 analysis, the S4.13 inventory (*[2026-10-24]* corrected and committed as a DRAFT; *[2026-10-28]* accepted by the owner), analyses delivered to the owner, and owner decisions, some still pending. Nothing in §11 is binding; the documents it points to still govern (01 §2). Updates inside §1–§10 are dated *[2026-10-21]* or later.
+**Committed versus uncommitted work.** This handoff is committed. §11 records work done after `76068d8`: the methodological review, the Hecht check, the F-1 analysis, the S4.13 inventory (*[2026-10-24]* corrected and committed as a DRAFT; *[2026-10-28]* accepted by the owner), analyses delivered to the owner, and owner decisions, some still pending. Nothing in §11 is binding; the documents it points to still govern (01 §2). Updates inside §1–§10 are dated *[2026-10-21]* or later. *[2026-10-28]* **Fully refreshed** at the owner's request: every section was checked against the repository on 2026-10-28 and stale statements were updated (§3.1, latest row).
 
 **What this file is.** The one document to read first, by the owner, a new assistant session, or the developer. It **indexes and summarises** the authoritative documents; it never overrides them. If this file and a document it points to disagree, the pointed-to document wins:
 - `ACCEPTED` ADRs win over `STABLE` documents, which win over `DRAFT` documents (01 §2);
@@ -59,6 +59,8 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 - *[2026-10-21]* **Check coverage before proposing (2026-10-19).** Before labelling any research-derived enhancement "Adopt", check the actual governance text (ADRs, 06 §5 contract fields, RQ notes, S4_PLAN rows, the S4.15b inventory, equation lists), not titles. On 2026-10-19 nearly all of eight proposals (E-1 … E-8) duplicated existing rules, and some were bans on things nobody had proposed.
 - *[2026-10-21]* **Structural checks are not methodological validity (2026-10-20).** A passing registry checker or a complete table does not show that the methodological choices are right; verify definitions and mathematics first, and say what a checker cannot check.
 - *[2026-10-21]* **Read-only reviews stay read-only.** When the owner asks for a review or a plan, change nothing until the owner authorises the plan.
+- *[2026-10-25]* **No product name in developer UX documents.** Documents for the developer that are built from a commercial product's interface describe the layout ideas without naming the product (owner, for the S8 UX lead). Investwiser is UX inspiration only (OB-2 amended); its scores, data and text are never copied.
+- *[2026-10-26]* **Investwiser's AI assistant** is out of scope as a product or interface feature. Evidence the owner gathers through it about Investwiser's methods is a review input, labelled owner-reported, not an audit (one such review was set aside by the owner; §6 item 26).
 
 ### 2.3 Security and isolation (never violate)
 - **No personal financial data in the repository.** The local profile lives in git-ignored `local/`. Use synthetic data for tests. Do not resume the owner's questionnaire unless asked. Illustrations use synthetic capital values.
@@ -72,7 +74,8 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 
 ### 2.4 Tooling (this Mac)
 - No `gh` CLI; PRs are made via a compare URL in the browser.
-- No `pdftoppm`; for PDFs use `pypdf` plus single-page split plus `sips`; NFKC-normalise text before searching.
+- No `pdftoppm`, so the file reader cannot render PDF pages. For PDF text use PyMuPDF (`fitz`) or `pypdf` from the user site-packages; for page images, a single-page split plus `sips`. NFKC-normalise text before searching.
+- *[2026-10-28]* The shell locale is `C`: a Python script file containing non-ASCII text needs `# -*- coding: utf-8 -*-` (and `PYTHONUTF8=1`).
 - System Python 3.9.6. numpy, scipy and pypdf are in the user site-packages, which `python3 -I` hides: append `~/Library/Python/3.9/lib/python/site-packages` to `sys.path` explicitly.
 - Direct downloads (curl) may be blocked by the permission system. The two retrievals permitted on 2026-10-07 used a web-fetch tool, which returns summaries and archives nothing.
 - Commit messages end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
@@ -84,7 +87,7 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 
 ### 3.1 Gates and commits
 - G0 … G3 closed (PRs #1–#4; tags `gate-G0` … `gate-G3`). `main` = `dcce874`.
-- Branch `stage/s04-method-library`, first pushed 2026-10-08, **last pushed 2026-10-19** (owner authorisation each time; no PR):
+- Branch `stage/s04-method-library`, first pushed 2026-10-08, **last pushed 2026-10-28** (owner authorisation each time; no PR):
 
 | Commit | Content |
 |---|---|
@@ -147,7 +150,8 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 | `828e0e7` | *[2026-10-26]* **S4.13 aligned with the Renshaw record** (owner authorisation): SIG-1/R row for idiosyncratic momentum (signal 7) on RO-8; cross-cutting rows for the construction (EQ-MAP-5 on RO-2) and the timing models (internal, shadow mode); findings F-12 and F-13; evidence sweep (119 established markers, 114 matched, five misattributions corrected); the checker accepts REN-Dx; Renshaw record §4 cross-reference; S4_PLAN amendment 21 note. Pushed 2026-10-28 (owner authorisation) |
 | `22b384c` | *[2026-10-28]* **F-1 decided, option (a)** (owner decision): "demeaned" = each asset's excess return minus its own mean, centred on zero, cash rate not added back (D1 V0, D3); μ-consuming methods declare their basis at S4.20 (defaults: D2 total; B5 total with MAR = the cash rate; D1 V1 the target's basis); dated notes on S412-D6, EQ-SCN-1 and R-3; seven S4.13 cells updated; return basis proposed for ADR-0027 D5. Pushed 2026-10-28 (owner authorisation) |
 | `f49f429` | *[2026-10-28]* **S4.13 accepted; bookkeeping** (owner authorisation): S4.13 DONE (ADR-0027 stays PROPOSED); S4_PLAN C.2 (S4.13 DONE; Option D notes on S4.16 and S4.18); outline tracker (S4.12b, S4.13); RQ-14 note; source inventory §24 (Wang, Chen & Wu 2025; Hecht 2014); verification README; CHANGELOG; this handoff. Pushed 2026-10-28 with `828e0e7` and `22b384c` (owner authorisation) |
-| (latest) | *[2026-10-28]* **Hecht (2014) record fixes** (owner approval): the §9.8 Cavaglia row corrected (the practitioners extend the candidate; the base-to-reference analogy is Cavaglia et al.'s own, p. 76); citation issue CHS-1 recorded in `ANG_ISSUES_REGISTER.md`; source-inventory cross-references; CHANGELOG; this handoff (§3.1, §5, §6 item 12, §11.2, §11.6, §11.11). Pushed 2026-10-28 (owner authorisation) |
+| `0bd9bd5` | *[2026-10-28]* **Hecht (2014) record fixes** (owner approval): the §9.8 Cavaglia row corrected (the practitioners extend the candidate; the base-to-reference analogy is Cavaglia et al.'s own, p. 76); citation issue CHS-1 recorded in `ANG_ISSUES_REGISTER.md`; source-inventory cross-references; CHANGELOG; this handoff (§3.1, §5, §6 item 12, §11.2, §11.6, §11.11). Pushed 2026-10-28 (owner authorisation) |
+| (latest) | *[2026-10-28]* **HANDOFF fully refreshed** (owner request): every section checked against the repository; §2.2 (no product name in developer UX documents; Investwiser's AI assistant), §2.4 tooling, §3.3 file rows, §4.1 and §4.6 (Renshaw composite, score table, F-1), §5 status and recommended order, §6 (items 1, 3, 10, 11, 13; new items 24–26), §7 sources, §8 results, §9 paths, §10 (binding table, reading path, ASK v2, method-library status, cross-cutting rules, open items), §11 (title, §11.6–§11.8, §11.10, new §11.12 S4.14 layout); CHANGELOG. Only `HANDOFF.md` and `CHANGELOG.md` changed. Push on owner authorisation |
 
 ### 3.2 Decisions (ADRs; `decisions/README.md`)
 - 0001–0022 accepted at G0–G3. 0023 (ANG baseline) and 0024 (S4 method governance) ACCEPTED.
@@ -164,7 +168,7 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 |---|---|
 | `S4_PLAN.md` | Plan, amendments 1–21, G4 criteria 1–24 |
 | `S4_ANG_BASELINE.md` | **S4.1 (DRAFT, awaiting owner review):** canonical page-cited reconstruction of ANG v2. Stage table; roster reconciliation (44); agent anatomy and skills; data (FMP, Finviz); determinism; IPS governance; limitations; verified exhibit arithmetic (V-1 … V-8; effective N = inverse HHI); lecture cross-check; new issues ANG-28 … ANG-36 |
-| `S4_ANG_ADAPTATION.md` | **S4.2 (DRAFT, awaiting owner review):** every baseline element classified U/G/A/D/N (B-1 … B-45); conflicts C-1 … C-14; ANG-01 … ANG-37 dispositioned; developer summary (SYNC-1); companion ADR-0027 PROPOSED |
+| `S4_ANG_ADAPTATION.md` | **S4.2 (DRAFT, awaiting owner review):** every baseline element classified U/G/A/D/N (B-1 … B-45); conflicts C-1 … C-14; ANG-01 … ANG-37 dispositioned; developer summary (SYNC-1); companion ADR-0027 PROPOSED. *[2026-10-28; corrected 2026-10-29]* B-10 says ANG's 75% Sharpe floor "is not adopted", as ADR-0023 §8 decides (accepted 2026-10-02); X-21 bars ANG parameters as defaults. The value of k is open (S4.14, §11.12) |
 | `S4_TAXONOMY.md` | **S4.3 (REVIEWED 2026-10-08; O-1 … O-4 confirmed; SYNC-2):** six kinds (Method, Artefact, Role, Control, Record, Input); method types as plugin categories; artefact, role, control, record and input types; relations; method vs configuration vs parameter; identity and versioning; inventory pass with findings F-1 … F-10 |
 | `S4_PC_SOURCE_MAP.md` | **S4.4 (DRAFT, owner decisions recorded):** governing primary, supporting sources and access route per roster method; **all 22 SOURCE LOCATED** (PC-C5 identity confirmed; PC-B4 governed by Michaud & Michaud 2008); ANG-vs-source differences; acquisition list (six SSRN items for the owner, four BI items) |
 | `S4_SOURCE_REVIEWS_2026-10-08.md` | **Reviews of the six SSRN sources** (He & Litterman, Idzorek, Spinu, López de Prado, Chekhlov–Uryasev–Zabarankin, Boudt–Carl–Peterson): what each specifies, exact reproductions, findings (BL-1 Σ vs Σ̄; IDZ-1 closed-form Ω; HRP-1 order dependence; CDD-1 drawdown definition; BCP-1 MCC vs ERC) |
@@ -172,26 +176,26 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 | `S4_HEURISTICS.md` | **S4.5 (REVIEWED; owner decisions accepted 2026-10-08):** method records for PC-A1 … A5 (sources, equations, inputs, parameter authority, invariants, agent-readable summary); ANG vs source; decisions S45-D1 (volatility-targeting specification), D2 (fixed exponents), D3 (capitalisation data requirements), D4 (cash and universe) |
 | `S4_MVO_FOUNDATION.md` | **S4.6 (REVIEWED; S46-D1 decided 2026-10-08):** the shared mean–variance mathematics (problem, closed forms, riskless asset and separation, GMV, long-only variants, estimation error with Jorion reproduced); ANG-47; decision S46-D1 (numéraire cash as the riskless asset) |
 | `S4_MVO_FAMILY.md` | **S4.7 (REVIEWED; S47-D1 … D6 decided 2026-10-08; S47-D7, Michaud patent family closed, 2026-10-15):** maximum Sharpe (constrained convex form), Black–Litterman (BL 1992 conventions; BL-2), robust MV (Goldfarb–Iyengar; ANG-48), resampled frontier (Michaud; D-2; ANG-49), simple and anchored EPO (PBL; Props. 1–3); lineage; decisions S47-D1 … D6 |
-| `S4_MOMENTUM.md` | **S4.8 (REVIEWED 2026-10-15; scope = S4_PLAN amendment 19; decisions S48-D1, D2, D4, D5, D6; D3 → S4.9):** SIG-1 XSMOM and SIG-2 TSMOM construction records with variants (residual momentum, factor momentum, trend-filter family incl. Kalman = EWMA) and strategy-level scaling (constant volatility; DM dynamic); both signals in every domain with the skip by asset type; factor momentum for long-only users as time-varying blend weights |
-| `S4_SIGNAL_PC_COMPATIBILITY.md` | **S4.9 (DONE 2026-10-18; S49-D1 … D5):** objects O1–O6; compatibility matrix for the 23 methods (V / V1 / M / R / D / —); rules R-1 … R-7 (no unscaled scores into optimizers, EPO included; units; direction rules after the engine-level scaling; no double counting); transfer coefficient EQ-TC-1; research-lane constructions; composition rules fixed per run |
+| `S4_MOMENTUM.md` | **S4.8 (REVIEWED 2026-10-15; scope = S4_PLAN amendment 19; decisions S48-D1, D2, D4, D5, D6; D3 → S4.9):** SIG-1 XSMOM and SIG-2 TSMOM construction records with variants (residual momentum, factor momentum, trend-filter family incl. Kalman = EWMA) and strategy-level scaling (constant volatility; DM dynamic); both signals in every domain with the skip by asset type; factor momentum for long-only users as time-varying blend weights. *[2026-10-25]* S48-D6 annotated: factor-momentum V0 for composite-weight timing (REN-D4) |
+| `S4_SIGNAL_PC_COMPATIBILITY.md` | **S4.9 (DONE 2026-10-18; S49-D1 … D5):** objects O1–O6; compatibility matrix for the 23 methods (V / V1 / M / R / D / —); rules R-1 … R-7 (no unscaled scores into optimizers, EPO included; units; direction rules after the engine-level scaling; no double counting); transfer coefficient EQ-TC-1; research-lane constructions; composition rules fixed per run. *[2026-10-25]* R-1 refined (REN-D3): a score enters an optimiser only through a declared, accepted mapping; EQ-MAP-5 in tracking-error-constrained exposure maximisation. *[2026-10-28]* R-3: meaning of "demeaned" (F-1) |
 | `S4_ANCHOR_BENCHMARK.md` | **S4.10 (DONE 2026-10-18; S410-D1 … D6):** six objects (anchor slot, anchor source, benchmark definition, benchmark weights/returns, comparison benchmark, simple control); anchor contract AC-1 … AC-7; account and household feasibility (EQ-FEAS-1); tracking error (Roll 1992, Jorion 2003); GRS benchmark efficiency |
 | `S4_RISK_STRUCTURED.md` | **S4.11 (DONE 2026-10-18; S411-D1 … D5):** GMV, ERC, HRP (V1 tree split), MDP, MinCorr records; verified relations and implied beliefs; failure records |
-| `S4_NON_TRADITIONAL.md` | **S4.12a (DONE 2026-10-18; S412-D1, D2, D3, D5, D6, option (a)); S4.12b Part B (DONE 2026-10-19; S412-D4 option (a): TPA-R, distinctness test, gap memo, the three TPA papers §9.8):** CVaR, drawdown, tail-risk parity and mean–downside records; scenario location (NT-1) and the location rule (S412-D6, EQ-SCN-1); relations under normality (GMV, ERC, max Sharpe, MV frontier); convex relative drawdown (CDD-3); failure codes |
+| `S4_NON_TRADITIONAL.md` | **S4.12a (DONE 2026-10-18; S412-D1, D2, D3, D5, D6, option (a)); S4.12b Part B (DONE 2026-10-19; S412-D4 option (a): TPA-R, distinctness test, gap memo, the three TPA papers §9.8):** CVaR, drawdown, tail-risk parity and mean–downside records; scenario location (NT-1) and the location rule (S412-D6, EQ-SCN-1); relations under normality (GMV, ERC, max Sharpe, MV frontier); convex relative drawdown (CDD-3); failure codes. *[2026-10-28]* S412-D6 clarified by F-1 ("demeaned" = each asset's excess return minus its own mean, centred on zero, cash rate not added back; note under the §4 decision table); §9.8 Cavaglia wording corrected (CHS-1) |
 | `S4_RISK_DEPENDENCIES.md` | *[2026-10-24]* **S4.13 (*[2026-10-28]* DONE, accepted by the owner; corrected 2026-10-24; aligned with the Renshaw record 2026-10-26):** method → risk-input map (28 method records in 33 rows, plus 8 cross-cutting consumers); 3 provisional problems; 8 shared risk objects RO-1 … RO-8; 24 candidates COV-1 … COV-24 in seven kinds (including MEASURE, for modified CVaR), none selected, no thresholds; findings F-1 … F-13 (F-1: exact ERC-CVaR existence condition in §6.1, *[2026-10-28]* decided, option (a); F-11: joint risk for mixed asset-class and security portfolios, unresolved; F-12: one S10 security model for PC-B3, Renshaw signal 7 and EQ-MAP-5; F-13: the reference level of a sleeve's total-risk constraint); status markers established / provisional / unresolved; ADR-0027 treated as PROPOSED |
-| `S4_EQUATION_REGISTER.md` | **LIVING (created at S4.5):** canonical notation; EQ-H (heuristics), EQ-MVO, EQ-EPO, EQ-BL, EQ-ROB, EQ-REF, EQ-SPLIT-1, EQ-SIG (momentum), EQ-MAP (signal → μ), EQ-TC-1, EQ-ANC/FEAS/TEV/GRS (anchors and benchmarks), EQ-RS (risk-structured), EQ-NT-1 … 3, EQ-DS, EQ-SCN-1 (scenario and downside methods, S4.12a), EQ-NT-4 (TPA-R, S4.12b); each with source page, assumptions, authority, limits and tests |
+| `S4_EQUATION_REGISTER.md` | **LIVING (created at S4.5):** canonical notation; EQ-H (heuristics), EQ-MVO, EQ-EPO, EQ-BL, EQ-ROB, EQ-REF, EQ-SPLIT-1, EQ-SIG (momentum), EQ-MAP (signal → μ), EQ-TC-1, EQ-ANC/FEAS/TEV/GRS (anchors and benchmarks), EQ-RS (risk-structured), EQ-NT-1 … 3, EQ-DS, EQ-SCN-1 (scenario and downside methods, S4.12a), EQ-NT-4 (TPA-R, S4.12b); each with source page, assumptions, authority, limits and tests. *[2026-10-25]* EQ-MAP-5 (REN-D3). *[2026-10-28]* EQ-SCN-1 annotated (F-1) |
 | `verification/` | **Reference implementations (oracles, not production code; ADR-0024 §8):** 32 committed self-asserting scripts that print PASS, including the S4.13 registry checker `s413_risk_dependencies.py` (*[2026-10-24]*) and `s4ren_multifactor_reference.py` (*[2026-10-25]*); index in `verification/README.md` |
-| `S4_0_SOURCE_INVENTORY.md`, `S4_0_ACQUISITION_CHECKLIST.md` | Sources |
-| `ANG_ISSUES_REGISTER.md` | ANG-01 … ANG-49; source issues ABD-1 … ABD-5, MCA-1 … MCA-4, MM-1, MM-2, BL-2, MCH-1, PBL-1 … PBL-3, PAL-1 … PAL-8, the S4.8 momentum set (HOP-1, DM-1/2, BHM-1, GK-1, EL-1/2, BRU-1/2), GRI-1, GRI-2, LEC-1, ROLL-1, GKA-1, and the S4.12 set (RU-1 … RU-3, SVDM-1, KS-1, BCP-4, BCP-5, CDD-3, CES-1, TB-1, TPA-1, TPA-2) |
+| `S4_0_SOURCE_INVENTORY.md`, `S4_0_ACQUISITION_CHECKLIST.md` | Sources (inventory §1–§24; *[2026-10-25]* §23: Renshaw et al., the STOXX whitepaper, the iSTOXX guide §118, Eisfeldt, Kim & Papanikolaou; *[2026-10-28]* §24: Wang, Chen & Wu 2025; Hecht 2014) |
+| `ANG_ISSUES_REGISTER.md` | ANG-01 … ANG-49; source issues ABD-1 … ABD-5, MCA-1 … MCA-4, MM-1, MM-2, BL-2, MCH-1, PBL-1 … PBL-3, PAL-1 … PAL-8, the S4.8 momentum set (HOP-1, DM-1/2, BHM-1, GK-1, EL-1/2, BRU-1/2), GRI-1, GRI-2, LEC-1, ROLL-1, GKA-1, and the S4.12 set (RU-1 … RU-3, SVDM-1, KS-1, BCP-4, BCP-5, CDD-3, CES-1, TB-1, TPA-1, TPA-2); *[2026-10-28]* CHS-1 (Cavaglia et al.'s Hecht citation) |
 | `S4_ACCOUNTABILITY.md` | Mandate schema F1–F19 + candidates F20–F21; stubs; *[2026-10-25]* security-sleeve review in the AC/CMA mandate (P6) |
 | `S4_DOWNSTREAM_INVENTORY.md` | T1–T12; FVG lead; simulation conventions; T6/T12 source leads (2026-10-19) |
 | `S4_INPUTS_2026-10-07.md` | Lecture, sandbox lessons, learning, correlated errors, derivations D1–D10, developer requirements DR-1 … DR-8 |
 | `S4_GITHUB_IMPL_REVIEW.md` | Third-party code: verdicts, mathematics, IPS constraints, invariants I-1 … I-9 |
-| `S4_SCORING_SORENSEN.md` | Owner-designated Sørensen/Storebrand value and momentum scores: specification, verified properties P-1 … P-5, open choices O-1 … O-10 |
+| `S4_SCORING_SORENSEN.md` | Owner-designated Sørensen/Storebrand value and momentum scores: specification, verified properties P-1 … P-5, open choices O-1 … O-10. *[2026-10-25]* Definitions superseded by REN-D2; kept as display transform, reproduction oracle and standalone SIG-1 |
 | `S4_SCORING_RENSHAW_ANG.md` | *[2026-10-25]* **Reference specification for the multifactor composite** (owner decisions REN-D1 … REN-D7): Renshaw, Gu, Candar & Ang (2026) and the iSTOXX methodology guide §118; 18 signals, four factor scores, base weights 1/3–1/3–1/6–1/6, maximum exposure under a tracking-error budget (EQ-MAP-5), three timing models in the research lane in shadow mode; construction only, FinSol's own universe and data; supersedes the Sørensen definitions |
 | `S4_SCORING_PEER_METHODS.md` | Investwiser scoring (Greenblatt, O'Shaughnessy, quality) traced to originals; Seeking Alpha factor grades; one generic score contract; fit verdicts (FITS / PARTIAL / DOES NOT FIT); results G-1 … G-3 *[2026-10-25]* §9: Renshaw factor rows and trend-state column (P1); T-9 vocabulary (P2); T-1 clarified, T-7 revised to colour-as-presentation (P3) |
 | `S4_EXTERNAL_REVIEWS_2026-10-08.md` | MongoDB Atlas agentic-portfolio demo (DOES NOT FIT as methodology; S8 infrastructure patterns only); Medium "vibe-coded portfolio" (a personal website, DOES NOT FIT) |
 | `S4_LIT_LOOKAHEAD_2026-10-07.md` | Look-ahead contamination and agent homogeneity: four papers (one duplicate removed), bias-direction correction, clean-window rule, diagnostics X-1 … X-5, DR-9, DR-10 |
-| `../s6/S6_LEAD_DATA_SOURCES_2026-10-08.md` | **S6 lead (early):** data needs D-A … D-H; source and licence table; Simply Wall St and Seeking Alpha = S&P Global Market Intelligence (stated; Seeking Alpha prices from Quodd); Investwiser = EODHD (inferred from fingerprints; *[2026-10-25]* owner-confirmed from Investwiser's FAQ); S&P Capital IQ Pro/Financials/Estimates (enterprise; PIT Estimates Snapshot since Aug 2016); data lineage to primary sources (filings, ESEF via filings.xbrl.org, exchanges, brokers); Norges Bank Datatorg verified; DR-7 refined; candidate stack (not adopted). *[2026-10-15]* §4.7 OpenBB: ODP v5 admitted as a data-access layer (OB-1); Workspace as the interface reference (OB-2) |
+| `../s6/S6_LEAD_DATA_SOURCES_2026-10-08.md` | **S6 lead (early):** data needs D-A … D-H; source and licence table; Simply Wall St and Seeking Alpha = S&P Global Market Intelligence (stated; Seeking Alpha prices from Quodd); Investwiser = EODHD (inferred from fingerprints; *[2026-10-25]* owner-confirmed from Investwiser's FAQ); S&P Capital IQ Pro/Financials/Estimates (enterprise; PIT Estimates Snapshot since Aug 2016); data lineage to primary sources (filings, ESEF via filings.xbrl.org, exchanges, brokers); Norges Bank Datatorg verified; DR-7 refined; candidate stack (not adopted). *[2026-10-15]* §4.7 OpenBB: ODP v5 admitted as a data-access layer (OB-1); Workspace as the interface reference (OB-2). *[2026-10-25]* OB-2 amended: combined Investwiser / OpenBB Workspace reference; §4.2 EODHD attribution owner-confirmed |
 | `../s8/S8_LEAD_UX_MARKET_FIND_ANALYSIS_2026-10-25.md` | *[2026-10-25]* **S8 lead (DRAFT): page layout and interaction design for Market, Find Investments and Analysis** (developer brief under OB-2 as amended): design principles UX-1 … UX-13; process-numbered navigation; shared components C-1 … C-16; the three areas page by page; agent assessment cards with citations instead of a chat; template-generated sentences; data contract per widget; what not to build; traceability to T-1 … T-9, R8, ADR-0017/0019/0025/0026. Names no product |
 
 ---
@@ -209,6 +213,7 @@ Principles P1–P13 and rules R1–R8 are in 00 §5 and 05 §1. Exclusions X-01 
 **Our extensions:**
 - Simple/Anchored EPO;
 - XSMOM/TSMOM signal objects;
+- *[2026-10-25]* the Renshaw multifactor composite as the reference specification for security sleeves (construction only; REN-D1);
 - deterministic-only mode (R2);
 - facts registry and tax/broker admissibility;
 - the accountability layer and the implementation chain (ADR-0026);
@@ -272,10 +277,11 @@ Frontier models make highly correlated errors even across providers (Kim et al.,
 - **XSMOM/TSMOM:** deterministic signal scripts (AC evidence; μ only through an accepted S9d mapping; TSMOM also usable as Trader timing evidence, logged).
 - **Simple/Anchored EPO:** family-B PC agents with the standard anatomy.
 - **TPA family (S412-D4, option (a), 2026-10-19):** TPA-R, our own funded, reference-relative, constrained specification (distinctness test passed), plus the funding report (β, α, appraisal ratio against `POL.benchmark`) on every candidate card (S4.16).
-- **Sørensen/Storebrand scores** (owner-designated, 2026-10-07):
-  - deterministic S9c descriptors SCORE-VAL and SCORE-MOM in the individual-security domain;
-  - V0 = the exact source method (reproduction oracle); V1 = a corrected variant, proposed;
-  - weights only through an accepted RQ-33 mapping, e.g. Anchored EPO with a rank signal (PBL p. 133).
+- **Security scores** *[updated 2026-10-25]*:
+  - **Renshaw et al. multifactor composite** (REN-D1 … REN-D7): 18 signals → four factor scores → the 1/3–1/3–1/6–1/6 score → maximum exposure under a tracking-error budget (EQ-MAP-5); timing models in shadow mode; FinSol's own universe and data;
+  - **Sørensen/Storebrand** (owner-designated 2026-10-07; definitions superseded by REN-D2): kept as the 0–100 display transform, the reproduction oracle and the standalone SIG-1 12–1 signal;
+  - one deterministic **Score Table** artefact serves the dashboard and the agents, under rules T-1 … T-9 (`S4_SCORING_PEER_METHODS.md` §9).
+- **Scenario basis (F-1, 2026-10-28):** μ-free scenario methods use demeaned excess returns (each asset's excess return minus its own mean, centred on zero), with the cash rate not added back; μ-consuming methods declare an excess or total basis at S4.20.
 
 ### 4.7 Look-ahead contamination (`S4_LIT_LOOKAHEAD_2026-10-07.md`)
 - **Direction:** cutoff-based evidence shows **inflated** in-sample accuracy. The earlier "unknown sign" applies only to named-vs-anonymised designs.
@@ -290,15 +296,19 @@ Frontier models make highly correlated errors even across providers (Kim et al.,
 | Stage | Status |
 |---|---|
 | S0–S3 | Done (G0–G3) |
-| S4 | S4.0 done. **S4.1 drafted and settled 2026-10-08** (`S4_ANG_BASELINE.md`, pushed). **S4.2 drafted 2026-10-08** (`S4_ANG_ADAPTATION.md`; ADR-0027 PROPOSED, D3 = r3, Option A, decided by the owner 2026-10-08; awaiting review). S4.2b and S4.15b drafted. **S4.3 reviewed 2026-10-08** (`S4_TAXONOMY.md`; owner confirmed O-1 … O-4; SYNC-2). **S4.4 DONE 2026-10-08** (`S4_PC_SOURCE_MAP.md`; all 22 sources located, 18 in hand; six SSRN sources reviewed and reproduced). **Section 2 (S4.5–S4.14) under way; orientation in `S4_METHODS_OUTLINE.md`.** **S4.5 DONE 2026-10-08** (`S4_HEURISTICS.md`; owner accepted S45-D1 … D4). **S4.6 DONE 2026-10-08** (`S4_MVO_FOUNDATION.md`; owner decided S46-D1). **S4.7 DONE 2026-10-08** (`S4_MVO_FAMILY.md`; owner decided S47-D1 … D6; engine-level risk target B-46; S47-D7 on 2026-10-15). **S4.8 DONE 2026-10-15** (`S4_MOMENTUM.md`; owner decided S48-D1, D2, D4, D5 in principle, D6; D3 → S4.9). **S4.9 DONE 2026-10-18** (`S4_SIGNAL_PC_COMPATIBILITY.md`; owner decided S49-D1 … D5). **S4.10 DONE 2026-10-18** (`S4_ANCHOR_BENCHMARK.md`; owner accepted S410-D1 … D6). **S4.11 DONE 2026-10-18** (`S4_RISK_STRUCTURED.md`; owner accepted S411-D1 … D5). **S4.12 split (amendment 20): S4.12a DONE 2026-10-18** (`S4_NON_TRADITIONAL.md`; owner accepted S412-D1, D2, D3, D5, D6). **S4.12b DONE 2026-10-19** (TPA-R; owner decided S412-D4, option (a)). *[2026-10-24]* **S4.13 drafted 2026-10-19, reviewed 2026-10-20, corrected and committed 2026-10-24 (owner-authorised corrections 1–21)**; *[2026-10-28]* **S4.13 DONE** (aligned with the Renshaw record 2026-10-26; F-1 decided, option (a); accepted by the owner; §11.11) |
+| S4 | S4.0 done. **S4.1 drafted and settled 2026-10-08** (`S4_ANG_BASELINE.md`, pushed). **S4.2 drafted 2026-10-08** (`S4_ANG_ADAPTATION.md`; ADR-0027 PROPOSED, D3 = r3, Option A, decided by the owner 2026-10-08; awaiting review). S4.2b and S4.15b drafted. **S4.3 reviewed 2026-10-08** (`S4_TAXONOMY.md`; owner confirmed O-1 … O-4; SYNC-2). **S4.4 DONE 2026-10-08** (`S4_PC_SOURCE_MAP.md`; all 22 sources located, 18 in hand; six SSRN sources reviewed and reproduced). **Section 2 (S4.5–S4.14) under way; orientation in `S4_METHODS_OUTLINE.md`.** **S4.5 DONE 2026-10-08** (`S4_HEURISTICS.md`; owner accepted S45-D1 … D4). **S4.6 DONE 2026-10-08** (`S4_MVO_FOUNDATION.md`; owner decided S46-D1). **S4.7 DONE 2026-10-08** (`S4_MVO_FAMILY.md`; owner decided S47-D1 … D6; engine-level risk target B-46; S47-D7 on 2026-10-15). **S4.8 DONE 2026-10-15** (`S4_MOMENTUM.md`; owner decided S48-D1, D2, D4, D5 in principle, D6; D3 → S4.9). **S4.9 DONE 2026-10-18** (`S4_SIGNAL_PC_COMPATIBILITY.md`; owner decided S49-D1 … D5). **S4.10 DONE 2026-10-18** (`S4_ANCHOR_BENCHMARK.md`; owner accepted S410-D1 … D6). **S4.11 DONE 2026-10-18** (`S4_RISK_STRUCTURED.md`; owner accepted S411-D1 … D5). **S4.12 split (amendment 20): S4.12a DONE 2026-10-18** (`S4_NON_TRADITIONAL.md`; owner accepted S412-D1, D2, D3, D5, D6). **S4.12b DONE 2026-10-19** (TPA-R; owner decided S412-D4, option (a)). *[2026-10-24]* **S4.13 drafted 2026-10-19, reviewed 2026-10-20, corrected and committed 2026-10-24 (owner-authorised corrections 1–21)**; *[2026-10-28]* **S4.13 DONE** (aligned with the Renshaw record 2026-10-26; F-1 decided, option (a); accepted by the owner; §11.11). *[2026-10-28]* **S4.14 next:** layout presented to the owner (§11.12); steps 1–3 await the go-ahead |
 | S8 (Track B) | May start after G3. Developer Architecture Brief (S4 plan §I) plus DR-1 … DR-11 registered as interface items (DR-11: OpenBB Workspace as the interface reference, OB-2; *[2026-10-25]* OB-2 amended to a combined Investwiser / OpenBB Workspace reference, page-level lead `research/s8/S8_LEAD_UX_MARKET_FIND_ANALYSIS_2026-10-25.md`); G8a not held |
 | S6 | Not started as a stage; **data-source lead recorded early** (2026-10-08); OpenBB ODP v5 admitted as a data-access layer (OB-1, 2026-10-15) |
 | S5, S7, S9–S18 | Not started (08_ROADMAP) |
 
-**Recommended order** *(refreshed 2026-10-24)*:
-1. **SYNC-3 reached** (S4.9 and S4.10 done): circulate the developer brief when the owner is ready.
-2. *[2026-10-24]* **S4.13 owner acceptance → owner decisions F-1, Hecht fixes and the remaining bookkeeping (§6 items 10–13) → S4.14** (agentic roles; read-only reconciliation first), then Sections 3–5 (S4.15–S4.27) → **G4**. *[2026-10-25]* The Renshaw reference composite (`S4_SCORING_RENSHAW_ANG.md`) is folded into S4.15; its contracts, fixtures, data and pre-registration follow at S4.20, S4.24, S6 and S7. *[2026-10-28]* Done: S4.13 accepted, F-1 decided, bookkeeping item 13. The remaining Hecht edits followed the same day (§6 item 12); S4.14 is next.
-3. **Owner items in parallel** (review S4.0, S4.1, S4.2/ADR-0027 before S4.16; developer brief after S4.10): G4 review of S4.2/ADR-0027 and the binding of B-46; S8 start with the developer brief (DR-1 … DR-11, incl. the OpenBB interface reference); sandbox key rotation; papers (§6 item 7).
+**Recommended order** *(refreshed 2026-10-28)*:
+1. **S4.14, agentic PC roles** (layout §11.12): (1) read-only reconciliation; (2) Adversarial Diversifier memo; (3) reference solver and verification in scratch; then owner decisions S414-D1 … D12; then the record `S4_AGENTIC_PC.md`, the S4.13 PC-E2 row and bookkeeping.
+2. **Sections 3–5 (S4.15–S4.27) → G4.** S4.15 folds in the Renshaw composite; its contracts, fixtures, data and pre-registration follow at S4.20, S4.24, S6 and S7. SYNC-4 follows S4.16–S4.18.
+3. **Owner items in parallel:**
+   - reviews of S4.0, S4.1 and S4.2/ADR-0027 before S4.16, with the D5 return-basis point and F-8 (§6 item 0); the B-46 binding at G4;
+   - the S8 start: the developer brief with DR-1 … DR-11 and, after review, the S8 UX lead (§6 items 1, 23);
+   - sandbox key rotation (§6 item 2);
+   - papers: Stewart 2009, Lev & Sougiannis 1996, Sloan 1996 (Renshaw record); Levine & Pedersen 2016, Ehsani & Linnainmaa 2022 (§6 items 3, 7, 9). *[2026-10-29]* Bera & Park 2008 supplied (§9).
 4. **Per step:** mathematics and the agent-readable contract are reviewed together per method; reference implementations go in `research/s4/verification/` with invariants I-1 … I-9.
 5. **Discipline:**
    - no architecture expansion without a genuine contradiction;
@@ -313,18 +323,18 @@ Frontier models make highly correlated errors even across providers (Kim et al.,
 | # | Decision | Recommendation | Where |
 |---|---|---|---|
 | 0 | **S4.2 review:** accept `S4_ANG_ADAPTATION.md`; accept, amend or defer **ADR-0027** (governed learning; no auto-culling; one authoritative risk model per problem (r3, Option A, decided by the owner 2026-10-08); runtime diagnostics; declared units). *[2026-10-28]* At the review also: add the return basis (excess or total) to D5's declared units (F-1); confirm that PC-A5's long-horizon problem is P-STRAT (S4.13 F-8). Review before S4.16, the first step that consumes the risk-object IDs | Accept ADR-0027 at G4 or earlier | S4.2 |
-| 1 | **S8 start:** circulate the Developer Architecture Brief (S4 plan §I) with DR-1 … DR-11 as interface-only items | After the push | S4 plan §H–§I |
+| 1 | **S8 start:** circulate the Developer Architecture Brief (S4 plan §I) with DR-1 … DR-11 as interface-only items; *[2026-10-28]* with the S8 UX lead after its review (item 23) | When the owner is ready; SYNC-3 has been reached | S4 plan §H–§I |
 | 2 | **Sandbox keys:** regenerate/revoke the EODHD and Tiingo keys | Do (owner action) | sandbox D7 |
 | 2b | **Data access (owner, when S6 starts):** free FRED, OpenFIGI and Tiingo keys; whether to take EODHD All World (+ fundamentals); whether the university licence (Bloomberg / FactSet / I/B/E/S) allows personal research use for validation | Decide at S6; nothing needed now | S6 lead §7–§8 |
-| 3 | **Papers to supply** (§5 step 4) | — | S4.0 checklist |
+| 3 | **Papers to supply:** *[2026-10-28]* Stewart 2009, Lev & Sougiannis 1996, Sloan 1996 (Renshaw record). *[2026-10-29]* Bera & Park 2008 supplied (§9) | When convenient; not blocking | Source inventory §23; S4.0 checklist |
 | 4 | *[superseded 2026-10-25 by REN-D2: Renshaw definitions; Sørensen V0 kept as oracle]* **Sørensen production default:** V0 (exact) vs V1 (corrected) | V1 as a pre-registered candidate; V0 kept as the oracle; decide at G9 or earlier | S4_SCORING_SORENSEN §4 |
 | 5 | **G4 binding of B-46** (engine-level risk target, S47-D6): record by ADR at G4 together with the S4.2 adaptation review | Bind at G4 | `S4_ANG_ADAPTATION.md` B-46 |
 | 7 | **Papers:** Levine & Pedersen 2016 (open); Ehsani & Linnainmaa *JF* 2022 (newer than the NBER version in hand; EL-1) | Supply when convenient; not blocking | `S4_0_SOURCE_INVENTORY.md` §16 |
 | 9 | **Optional papers (S4.12a):** R&U 2002 (discrete distributions; RU-2 verified numerically); Sortino & Price 1994 (the Sortino ratio); Boudt, Peterson & Croux 2008 (modified ES) | Not blocking | `S4_0_SOURCE_INVENTORY.md` §19 |
-| 10 | *[2026-10-24; **accepted 2026-10-28**, scope: the inventory; ADR-0027 stays PROPOSED]* **S4.13 acceptance.** Corrections 1–21 and the MEASURE kind were authorised and applied on 2026-10-24 and committed (§11.4) | Accept the corrected inventory; F-1 stays open (item 11) | `S4_RISK_DEPENDENCIES.md` §10 |
-| 11 | *[2026-10-21; **decided 2026-10-28: option (a)**; dated notes on S412-D6, EQ-SCN-1 and R-3]* **F-1 scenario return basis** (clarify S412-D6 / EQ-SCN-1) | Option (a): zero-location excess-return scenarios for μ-free methods (D1 V0, D3); every μ-consuming method declares its basis. Evidence supports (a); not yet decided | §11.3 |
+| 10 | *[2026-10-24; **accepted 2026-10-28**, scope: the inventory; ADR-0027 stays PROPOSED]* **S4.13 acceptance.** Corrections 1–21 and the MEASURE kind were authorised and applied on 2026-10-24 and committed (§11.4) | — (accepted) | `S4_RISK_DEPENDENCIES.md` §10 |
+| 11 | *[2026-10-21; **decided 2026-10-28: option (a)**; dated notes on S412-D6, EQ-SCN-1 and R-3]* **F-1 scenario return basis** (clarify S412-D6 / EQ-SCN-1) | — (decided: option (a); "demeaned" = each asset's excess return minus its own mean; μ-consuming methods declare their basis at S4.20) | §11.3 |
 | 12 | *[2026-10-21; **done 2026-10-28**]* **Hecht (2014) record fixes:** S4.12b §9.8 wording; source-inventory entry; Cavaglia citation issue. *[2026-10-28]* The source-inventory entry is done (§24, with the bookkeeping); the §9.8 wording and CHS-1 followed later the same day (owner approval) | — | §11.2 |
-| 13 | *[2026-10-24; **done 2026-10-28**]* **Remaining bookkeeping after S4.13:** outline tracker; source inventory (Wang, Chen & Wu 2025; Hecht 2014); RQ-14 note; CHANGELOG; Option D as dated notes on S4_PLAN S4.16 and S4.18. Done on 2026-10-24: S4_PLAN C.2 row, verification README (31 scripts), this handoff | Approve; can follow in a later commit | §11.4 |
+| 13 | *[2026-10-24; **done 2026-10-28**]* **Remaining bookkeeping after S4.13:** outline tracker; source inventory (Wang, Chen & Wu 2025; Hecht 2014); RQ-14 note; CHANGELOG; Option D as dated notes on S4_PLAN S4.16 and S4.18. Done on 2026-10-24: S4_PLAN C.2 row, verification README (31 scripts), this handoff | — | §11.4 |
 | 14 | *[2026-10-21]* **Admission route for internally discovered signals** (E-3; ADR-0025's "primary source" criterion is undefined for them) | Owner decision at S4.21/G4; not recorded here until then | §11.1 |
 | 15 | *[2026-10-24]* **Chief Total Portfolio Agent alongside the CIO? Decided 2026-10-24: Option D.** No new agent; the CIO's total-portfolio responsibility goes into its Agent Mandate (S4.18/S4.20); S4.16 adds a deterministic total-portfolio evidence packet (the CRO diagnostic contract and the funding report applied to the CIO's final ensemble and current holdings) | Recorded as dated notes on S4_PLAN S4.16/S4.18 (2026-10-28); already handed forward in `S4_RISK_DEPENDENCIES.md` §8 | §11.8 |
 | 16 | *[2026-10-24]* **Historical means combined with momentum as expected returns? Closed 2026-10-24:** the owner kept the current design; nothing is recorded | — | §11.8 |
@@ -335,6 +345,9 @@ Frontier models make highly correlated errors even across providers (Kim et al.,
 | 21 | *[2026-10-25; **decided**: P6]* **Security-sleeve review:** the host class's AC/CMA reviews its security sleeve; no new agent | Set the mandate fields (F4–F7) at S4.18/S4.20 | `S4_ACCOUNTABILITY.md` §2 |
 | 22 | *[2026-10-25]* **`S3_FINDINGS.md` line 48** (STABLE, accepted at G3) still summarises ASK holdings as "EEA-listed shares". The registry record is corrected (`@2`), but an accepted document is annotated only by ADR | Leave it unchanged, or annotate it at the next registry ADR. The registry record governs | §11.10 |
 | 23 | *[2026-10-25]* **Review of the S8 UX lead** (`research/s8/S8_LEAD_UX_MARKET_FIND_ANALYSIS_2026-10-25.md`) before it goes to the developer with the brief (item 1) | Owner review; then circulate with DR-1 … DR-11 | §11.10 |
+| 24 | *[2026-10-28]* **S4.14 decisions S414-D1 … D12:** Adversarial Diversifier formulation (bounds; Sharpe definition; the floor k (ANG's 75% not adopted: ADR-0023 §8, X-21; value open); SR_max; centroid; weights compared; scaling under S47-D6; solver and determinism) and the Researcher specification (scope; cadence and cap; candidate origin; worked example) | After steps 1–3 (memo and verification) | §11.12 |
+| 25 | *[2026-10-28]* **S4.14 go-ahead:** start steps 1–3 (read-only reconciliation, AdvDiv memo, scratch verification); *[2026-10-29]* Bera & Park (2008) supplied (§9) | Owner | §11.12 |
+| 26 | *[2026-10-26]* **Held by the owner:** the review of owner-gathered evidence from Investwiser's AI assistant on its "Trend" score (fit PARTIAL; proposals P-A1 … P-A3 not made) | Owner: "disregard the Aurora part for now" | §11.10 |
 
 **Resolved on 2026-10-28:** S4.13 accepted (scope: the inventory; ADR-0027 stays PROPOSED; items handed forward stay open); the Renshaw alignment and five source corrections (2026-10-26); F-1 = option (a) ("demeaned" = each asset's excess return minus its own mean, centred on zero, cash rate not added back; μ-consuming methods declare their basis at S4.20); return basis and F-8 added to the ADR-0027 review; bookkeeping item 13; push of `828e0e7`, `22b384c` and the bookkeeping commit; later the same day, the Hecht (2014) fixes (§9.8 wording, CHS-1).
 
@@ -405,8 +418,8 @@ The session reviews of 2026-10-02 (previous handoff §10) are now reflected in t
 
 | Verdict | Sources |
 |---|---|
-| **FITS** | *[2026-10-21]* **Hecht (2014)**, "Evaluating Hedge Funds – Alphas, Sharpe Ratios & the Underappreciated Appraisal Ratio" (Evanston Capital Management; hedgefundinsight.org, 18 Dec 2014; read in full): secondary practitioner source, no new mathematics (§11.2). **Ledoit & Wolf 2003** (*JEF* 10:603–621) and **2004** (*JMVA* 88:365–411): abstracts and the shrinkage-intensity lemmas checked (S4.13 review). **Grinold, *Advances* ch. 32 p. 671:** eq. (10) is a total-return scenario (§11.3). *[2026-10-19]* **Cavaglia, Han & Seshadri 2026** (appraisal ratio against a reference portfolio: supports the funding-report lens; their single-candidate weight is Treynor & Black's one-asset case, verified). *[2026-10-18]* S4.12 governing sources, reproduced: **Rockafellar & Uryasev 2000**; **Chekhlov, Uryasev & Zabarankin 2005**; **Boudt, Carl & Peterson 2013**; **Sortino & van der Meer 1991** with Markowitz, Todd, Xu & Yamane 1993; **Cesarone et al. 2026**; Grinold & Kahn *Advances* ch. 27 (Kahn & Stefek) and ch. 32 (Grinold); **Treynor & Black 1973**. **Roll 1992** (tracking-error optimisation; ROLL-1 sign slip only); **Jorion 2003** (total-risk constraint; Tables 1–3 reproduced). **Grinold 1994** (alpha = volatility × IC × score; GRI-1, GRI-2 rounding only); **Grinold & Kahn, *Advances in Active Portfolio Management*** (governing version of the forecasting rule and the fundamental law with the transfer coefficient; ch. 9 for S9d); **Clarke, de Silva & Thorley 2002** (transfer coefficient; long-only TC ≈ 0.58). *[2026-10-15]* **Paleologo 2025** (ch. 2, 5, 6; textbook, secondary for the original papers; PAL-1 … PAL-8); **Michaud & Michaud 2008** (read in full; resampling family free of patents, S47-D7); **OpenBB ODP v5** (data-access layer, OB-1) and **OpenBB Workspace** (interface reference, OB-2). ANG v2 (architecture only); Sharpe 1981 (narrow: diversification of judgement); Sensoy 2009 (narrow: controls set in advance); Perold 1988 (shortfall identity); Perold & Sharpe 1988 (rebalancing rule reflects risk tolerance); Nordnet price list 2026-10-07 (facts); **Norges Bank Datatorg** (NOK FX and rates; keyless; attribution); public macro and factor sources (FRED, SSB, ECB, French, AQR, Shiller, Damodaran; S6 lead); **Gao, Jiang & Yan 2026 v2** + procedure file (contamination test); **Didisheim, Fraschini & Somoza 2025** (memorisation; q-trimming; rewording dispersion); **Sørensen 2026 / Storebrand 2025** (secondary; owner-designated reference scoring specification) |
-| **PARTIAL** | *[2026-10-19]* **Gilmore & Simonian 2025** (TPA as a framework; their multi-objective candidate would duplicate the CIO and lacks stated objectives and weights); **Elkamhi & Lee 2025** (TPA as a mindset; guardrails map to Policy Statement bounds; no method). *[2026-10-18]* Gallego, Columbia IEOR4706 Lecture 7 (2000; secondary teaching note on Grinold & Kahn; LEC-1). Q Group lecture Oct 2026 (secondary; learning design, candidate cards, skills, verifiability); BCD 2022 (accountability); **ABD 2014** (funding/benchmarking TPA; rebalancing rule upstream; implementation leeway; verification horizons); **AQR 2026** (TPA weight mechanics per D-5; assumes leverage/shorting); van Binsbergen–Brandt–Koijen 2008; Jegadeesh 1990 and Lehmann 1990 (individual-stock reversal only); Glasserman & Lin 2023 (named vs anonymised only; see §4.7); **Henning et al. 2025 v3** (same-model homogeneity; forecast-rationality battery); **Liang 2026** (pre/post-cutoff magnitudes; weak identification); correlated-error literature (Kim et al. 2025; Kleinberg & Raghavan 2021; Panickssery et al. 2024; Liang et al. 2024); **third-party GitHub code** (patterns and verified pieces only); ML specification (candidates only); z-score screenshot (lead) |
+| **FITS** | *[2026-10-25]* **Renshaw, Gu, Candar & Ang 2026** (July paper), the **August 2026 STOXX whitepaper** and the **iSTOXX methodology guide §118** (13 Oct 2026): reference specification for the multifactor composite, construction only (REN-D1); **Eisfeldt, Kim & Papanikolaou** (NBER WP 28056; O-R5). *[2026-10-28]* **Wang, Chen & Wu 2025** (*FRL* 85; abstract level; COV-21); **ANG v2 (21 Sep 2026)** re-read for S4.14 (p. 10; pp. 18–22). *[2026-10-21]* **Hecht (2014)**, "Evaluating Hedge Funds – Alphas, Sharpe Ratios & the Underappreciated Appraisal Ratio" (Evanston Capital Management; hedgefundinsight.org, 18 Dec 2014; read in full): secondary practitioner source, no new mathematics (§11.2). **Ledoit & Wolf 2003** (*JEF* 10:603–621) and **2004** (*JMVA* 88:365–411): abstracts and the shrinkage-intensity lemmas checked (S4.13 review). **Grinold, *Advances* ch. 32 pp. 669–673:** eq. (10) is a total-return scenario because the objective is expected utility of total return (§11.3; *[2026-10-28]* the basis of F-1). *[2026-10-19]* **Cavaglia, Han & Seshadri 2026** (appraisal ratio against a reference portfolio: supports the funding-report lens; their single-candidate weight is Treynor & Black's one-asset case, verified; *[2026-10-28]* citation issue CHS-1). *[2026-10-18]* S4.12 governing sources, reproduced: **Rockafellar & Uryasev 2000**; **Chekhlov, Uryasev & Zabarankin 2005**; **Boudt, Carl & Peterson 2013**; **Sortino & van der Meer 1991** with Markowitz, Todd, Xu & Yamane 1993; **Cesarone et al. 2026**; Grinold & Kahn *Advances* ch. 27 (Kahn & Stefek) and ch. 32 (Grinold); **Treynor & Black 1973**. **Roll 1992** (tracking-error optimisation; ROLL-1 sign slip only); **Jorion 2003** (total-risk constraint; Tables 1–3 reproduced). **Grinold 1994** (alpha = volatility × IC × score; GRI-1, GRI-2 rounding only); **Grinold & Kahn, *Advances in Active Portfolio Management*** (governing version of the forecasting rule and the fundamental law with the transfer coefficient; ch. 9 for S9d); **Clarke, de Silva & Thorley 2002** (transfer coefficient; long-only TC ≈ 0.58). *[2026-10-15]* **Paleologo 2025** (ch. 2, 5, 6; textbook, secondary for the original papers; PAL-1 … PAL-8); **Michaud & Michaud 2008** (read in full; resampling family free of patents, S47-D7); **OpenBB ODP v5** (data-access layer, OB-1) and **OpenBB Workspace** (interface reference, OB-2). ANG v2 (architecture only); Sharpe 1981 (narrow: diversification of judgement); Sensoy 2009 (narrow: controls set in advance); Perold 1988 (shortfall identity); Perold & Sharpe 1988 (rebalancing rule reflects risk tolerance); Nordnet price list 2026-10-07 (facts); **Norges Bank Datatorg** (NOK FX and rates; keyless; attribution); public macro and factor sources (FRED, SSB, ECB, French, AQR, Shiller, Damodaran; S6 lead); **Gao, Jiang & Yan 2026 v2** + procedure file (contamination test); **Didisheim, Fraschini & Somoza 2025** (memorisation; q-trimming; rewording dispersion); **Sørensen 2026 / Storebrand 2025** (secondary; owner-designated reference scoring specification) |
+| **PARTIAL** | *[2026-10-25]* **Investwiser** as UX inspiration for Market, Find Investments and Analysis (OB-2 amended; analysed and rebuilt, nothing copied). *[2026-10-19]* **Gilmore & Simonian 2025** (TPA as a framework; their multi-objective candidate would duplicate the CIO and lacks stated objectives and weights); **Elkamhi & Lee 2025** (TPA as a mindset; guardrails map to Policy Statement bounds; no method). *[2026-10-18]* Gallego, Columbia IEOR4706 Lecture 7 (2000; secondary teaching note on Grinold & Kahn; LEC-1). Q Group lecture Oct 2026 (secondary; learning design, candidate cards, skills, verifiability); BCD 2022 (accountability); **ABD 2014** (funding/benchmarking TPA; rebalancing rule upstream; implementation leeway; verification horizons); **AQR 2026** (TPA weight mechanics per D-5; assumes leverage/shorting); van Binsbergen–Brandt–Koijen 2008; Jegadeesh 1990 and Lehmann 1990 (individual-stock reversal only); Glasserman & Lin 2023 (named vs anonymised only; see §4.7); **Henning et al. 2025 v3** (same-model homogeneity; forecast-rationality battery); **Liang 2026** (pre/post-cutoff magnitudes; weak identification); correlated-error literature (Kim et al. 2025; Kleinberg & Raghavan 2021; Panickssery et al. 2024; Liang et al. 2024); **third-party GitHub code** (patterns and verified pieces only); ML specification (candidates only); z-score screenshot (lead) |
 | **DOES NOT FIT** | **Simply Wall St** (S&P Capital IQ data; personal use, no retransmission), **Seeking Alpha** (S&P + Quodd data; no redistribution) and **Investwiser** (EODHD data; personal use) as data sources (peer references only); **S&P Capital IQ** for a distributed engine (enterprise; owner-only validation via university at most); Yahoo/yfinance; Nordnet External API (closed to new subscribers); Tinbergen; Grinold (not needed at the time; superseded 2026-10-18, see FITS); misidentified uploads (Jones & Wermers 2011; NBIM news page); Altbridge benchmark; podcast; news items (illustration only) |
 
 ---
@@ -450,6 +463,11 @@ The session reviews of 2026-10-02 (previous handoff §10) are now reflected in t
 | HRP (López de Prado 2016) | Exhibit 7 reproduced exactly; the published algorithm is order-dependent (weights changed in 127/200 random reorderings; up to 52% of the portfolio); the tree-split variant is invariant | Source reviews §4 |
 | TPA (S4.12b; TB-1, TPA-2) | Squared ratios add: SR²(reference + active) = SR²(reference) + AR², and long-only halves the squared ratio (T&B p. 78). The funding set changes the alpha: an absolute-return asset's alpha is 2.0% with cash in the funding set and 0.05% with stocks and bonds only. TPA-R is distinct at TE 3% (max \|Δw\| 0.21–0.44 against B1, B1 + TE, Roll and Anchored EPO) and equals the tangency portfolio only unconstrained, cash-funded, with a factor-efficient reference | `s412b_tpa.py` |
 | Idzorek confidence method | Closed form ω = (1−C)/C·τ·pΣp′ equals the paper's numerical search (1.6 × 10⁻⁸) | Source reviews §2 |
+| ERC-CVaR with the cash rate in the scenario location (F-1) | Exists only if the long-only minimum CVaR on demeaned scenarios exceeds the period cash return; under normality the long-only GMV volatility must exceed r_F√Δt/2.0627 (1.94% a year at r_F = 4%). D1 V0's weights are unchanged by the shift | `S4_RISK_DEPENDENCIES.md` §6.1; `s413_risk_dependencies.py` |
+| The cash rate under Grinold's objective vs ERC-CVaR (F-1; one synthetic case, r_F = 4%, annual) | Power utility (γ = 2.25): weights (0.585, 0.415, 0) → (0.605, 0.395, 0); ERC-CVaR: no solution (the objective diverges) | `S4_RISK_DEPENDENCIES.md` §6.1 (scratch check, 2026-10-28) |
+| Renshaw composite (P-R3, P-R5, P-R6) | One available signal vs six at ρ = 0.3: 1.55× the dispersion; EQ-MAP-5 positions ∝ z/ω² vs EQ-MAP-3 z/ω (4:1 vs 2:1 at 20% vs 40% residual volatility); effective number of factors 3.6 static, 2.58 at the timing extreme | `s4ren_multifactor_reference.py` |
+| Renshaw timing models under no predictability (scratch study) | Market similarity tilts in 74–86% of months; without the label embargo AUC 0.57–0.61 and a spurious +0.17%/yr; factor momentum (18-month IR, 0.15 margin) tilts in about 97% of months | `S4_SCORING_RENSHAW_ANG.md` §7 |
+| S4.13 evidence sweep (2026-10-26) | 119 `[established]` markers checked; 114 matched, 5 misattributed (corrected) | `S4_RISK_DEPENDENCIES.md` §11 |
 
 ---
 
@@ -458,6 +476,12 @@ The session reviews of 2026-10-02 (previous handoff §10) are now reflected in t
 | Item | Path |
 |---|---|
 | Papers | `DOC` = `~/Documents/Documents - Oliver’s MacBook Pro/Portfolio Optimization/Portfolio Optimization/` (incl. `Finsol Research Papers/`: ABD 2014, AQR TPA, Glasserman & Lin, S4 papers zip, the 2026-10-07 look-ahead paper zips); `RPT` = `~/Desktop/Research Papers Thesis/` |
+| ANG v2 (21 Sep 2026, 40 pp.; governing version) | `DOC/Self-Driving Portfolio.pdf` |
+| Grinold & Kahn, *Advances* (801 pp.) | `DOC/Finsol Research Papers/Advances in Active Portfolio Management.pdf` (and `.pdf.zip`) |
+| Renshaw et al. July paper; TPA, S4.8 and other S4 papers | `DOC/Finsol Research Papers/` |
+| Bera & Park (2008), *Econometric Reviews* 27(4–6): 484–512 (version of record; supplied 2026-10-29) | `DOC/Finsol Research Papers/Optimal Portfolio Diversification Using the Maximum Entropy Principle.pdf.zip` |
+| Wang, Chen & Wu (2025) | `RPT/Correlation Shrinkage/` |
+| Owner-facing reviews (outside the repository) | `ENGINE_V1/RENSHAW_2026_DIVERSIFICATION_ASSESSMENT.md`; `ENGINE_V1/RENSHAW_2026_IMPLEMENTATION_ASSESSMENT_v2.md`; `ENGINE_V1/MOMENTUM_AND_INTERFACE_REVIEW_2026-10-25.md` |
 | Course slides (Sørensen/Storebrand) | `COURSE` = `~/Documents/Documents - Oliver’s MacBook Pro/MSc Finance/Semester 2/Res. Meths. Finance/` (`Constructing value and momentum scores.pdf`; `Factor investing Storebrand.pdf`) |
 | Lecture | `~/Downloads/Self driving portfolioPP.pdf`; `~/Downloads/Q Group Oct 2026.pptx` |
 | BCD 2022 | `~/Downloads/Evaluation_GPFG.pdf` |
@@ -480,7 +504,8 @@ The session reviews of 2026-10-02 (previous handoff §10) are now reflected in t
 | **PROPOSED ADR** | ADR-0027 (governed learning L-1 … L-7; no auto-culling; one authoritative risk model per problem; runtime diagnostics; declared units). Owner review at G4 or earlier | Interfaces only |
 | **STABLE documents** | 00–10 (open parts marked inside); `research/S1_INPUT_SPECIFICATION.md`, `S2_CONFIGURATION_MACHINERY.md`, `S2_G2_DECISIONS.md`, `S3_REGISTRY_ARCHITECTURE.md`, `S3_FINDINGS.md`, `S3_G3_PACKAGE.md`; the S1–S3 synthetic fixtures; `facts/` (registry v1, accepted at G3) | **Yes** |
 | **S4 documents** (`research/s4/`) | DRAFT or REVIEWED; owner decisions recorded per step; nothing is a Method Library baseline until G4 (library manifest v1) | Interfaces and stubs only (ADR-0022 §4); reference implementations are oracles |
-| **S6 lead** | `research/s6/S6_LEAD_DATA_SOURCES_2026-10-08.md` (DRAFT); OB-1, OB-2 owner decisions | Design input for data adapters and the UI reference |
+| **S6 lead** | `research/s6/S6_LEAD_DATA_SOURCES_2026-10-08.md` (DRAFT); OB-1, OB-2 owner decisions (OB-2 amended 2026-10-25) | Design input for data adapters and the UI reference |
+| **S8 UX lead** | `research/s8/S8_LEAD_UX_MARKET_FIND_ANALYSIS_2026-10-25.md` (DRAFT; owner review pending) | Design input for Market, Find Investments and Analysis; the score-table rules govern |
 | **Legacy** | Repository-root `SPECIFICATION.md`, `MATHEMATICAL_APPENDIX.md`, everything in `ENGINE_V1/` | **Never** (ADR-0001; 09) |
 
 If a build step needs a choice no accepted decision covers, raise a spec question; never decide methodology in code (README; ADR-0022 §3–§5).
@@ -503,7 +528,7 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 4. `08_ROADMAP.md` (two tracks; what each gate delivers to Track B) and `10_SCOPE_EXCLUSIONS.md`.
 5. The platform ADRs: 0004 (layers), 0006 (configuration hierarchy and registries), 0014 (reusable engine, local user layer, data classes, value origins), 0015 (configuration machinery), 0016 (interaction taxonomy), 0017 (authority model), 0019 (external-fact registry), 0022 (parallel track), 0023 (ANG baseline), 0024 (method governance), 0025 (admission ≠ evaluation), 0026 (mandates and decision chain).
 6. The STABLE S1–S3 specifications and `facts/`.
-7. For the investment process: `S4_ANG_BASELINE.md` (the pipeline), `S4_ANG_ADAPTATION.md` §5 (**SYNC-1 developer summary**), `S4_TAXONOMY.md` §1 and §14 (**SYNC-2**: six kinds and registries), `S4_SIGNAL_PC_COMPATIBILITY.md` and `S4_ANCHOR_BENCHMARK.md` (**SYNC-3**), `S4_ACCOUNTABILITY.md`, `S4_GITHUB_IMPL_REVIEW.md` §10 (invariants I-1 … I-9), `S4_EQUATION_REGISTER.md` and `verification/README.md`.
+7. For the investment process: `S4_ANG_BASELINE.md` (the pipeline), `S4_ANG_ADAPTATION.md` §5 (**SYNC-1 developer summary**), `S4_TAXONOMY.md` §1 and §14 (**SYNC-2**: six kinds and registries), `S4_SIGNAL_PC_COMPATIBILITY.md` and `S4_ANCHOR_BENCHMARK.md` (**SYNC-3**), `S4_ACCOUNTABILITY.md`, `S4_GITHUB_IMPL_REVIEW.md` §10 (invariants I-1 … I-9), `S4_EQUATION_REGISTER.md` and `verification/README.md`; *[2026-10-28]* the score-table rules (`S4_SCORING_PEER_METHODS.md` §9), `S4_SCORING_RENSHAW_ANG.md`, `S4_RISK_DEPENDENCIES.md` (risk objects RO-1 … RO-8) and the S8 UX lead.
 
 ### 10.4 What the engine is (accepted architecture)
 
@@ -533,7 +558,7 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 
 ### 10.5 Build order (Track B, ADR-0022; S4_PLAN §H–§I; 08 S18)
 
-1. **S8a, now:** circulate the Developer Architecture Brief (S4_PLAN §I) with interface items DR-1 … DR-11 → developer feedback → architecture alternatives → owner decisions → **G8a** (architecture, stack, data boundaries, change control). Not yet done.
+1. **S8a, now:** circulate the Developer Architecture Brief (S4_PLAN §I) with interface items DR-1 … DR-11 → developer feedback → architecture alternatives → owner decisions → **G8a** (architecture, stack, data boundaries, change control). Not yet done. *[2026-10-28]* The S8 UX lead goes with the brief after the owner's review.
 2. **Foundation slice (after G8a; 08 S18 "first slice"):** Policy Statement editor (S1 fields, S2 validation and Declared → Effective resolution, conflict records); registries (facts v1, point-in-time queries, staleness); Feasibility Engine with exclusion report (06; ADR-0019 admissibility layers); one deterministic path to a report (deterministic-only mode); run manifest and replay (04); local user layer and privacy boundary (ADR-0014); authority grants (ADR-0017). From the first slice also: learning capture (Forecast/Outcome Records, DR-2), mode stamp (DR-5), as-of gate with a look-ahead test (DR-1), model provenance on agent outputs (DR-9).
 3. **Progressive contracts by sync point:**
 
@@ -554,7 +579,7 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 - **Data access (OB-1):** OpenBB ODP v5 (Apache-2.0; pinned; never the AGPL v4 or earlier) may be wrapped behind our own data-access adapters; each provider's licence governs (DR-7, CB-19). Installing or running it needs owner permission per item.
 - **Identity and credentials (DR-7):** ISIN/FIGI identity with vendor symbology mapped; user-supplied keys only in the local layer; licence class and provenance stamp per datum; no cross-user sharing.
 - **Cost model (DR-8; CB-17, CB-18):** account price class and currency-account flags; FX conversion flows.
-- **Accounts:** one target portfolio at portfolio level, placed across accounts by asset location (07 §2; S13a). Feasibility of a target, anchor or benchmark across accounts is a transportation check (EQ-FEAS-1). ASK eligibility comes from the registry (`no.wrapper.ask.eligible_holdings`).
+- **Accounts:** one target portfolio at portfolio level, placed across accounts by asset location (07 §2; S13a). Feasibility of a target, anchor or benchmark across accounts is a transportation check (EQ-FEAS-1). ASK eligibility comes from the registry (`no.wrapper.ask.eligible_holdings@2`: listed shares of EEA-domiciled companies; EEA-domiciled funds with more than 80% shares). Unknown eligibility is never shown as ineligible (ADR-0019).
 
 ### 10.7 Method Library status (S4; specification decided by the owner, not yet admitted)
 
@@ -563,15 +588,15 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 | A heuristics | 1/N, market cap, 1/σ, 1/σ², volatility targeting | `S4_HEURISTICS.md` | EQ-H-1 … 4, EQ-H-T | `s45_*` | S45-D1 … D4 |
 | MVO foundation | problem, closed forms, riskless asset, GMV, estimation error | `S4_MVO_FOUNDATION.md` | EQ-MVO-1 … 5, E1, E2 | `s46_*` | S46-D1 |
 | B MVO family | max Sharpe, Black–Litterman, robust MV, resampled frontier, simple and anchored EPO | `S4_MVO_FAMILY.md` | EQ-MVO-3b, EQ-BL, EQ-ROB, EQ-REF, EQ-EPO, **EQ-SPLIT-1** | `s47_*` | S47-D1 … D7 |
-| Signals | XSMOM, TSMOM (+ residual, factor, trend-filter variants) | `S4_MOMENTUM.md` | EQ-SIG-1 … 5 | `s48_*` | S48-D1 … D6 |
-| Signal × PC | objects O1–O6; rules R-1 … R-7; EQ-MAP-1 … 4 (registered for S9d); EQ-TC-1 | `S4_SIGNAL_PC_COMPATIBILITY.md` | EQ-MAP, EQ-TC-1 | `s49_*` | S49-D1 … D5 |
+| Signals | XSMOM, TSMOM (+ residual, factor, trend-filter variants) | `S4_MOMENTUM.md` | EQ-SIG-1 … 5 | `s48_*` | S48-D1 … D6 (S48-D6 annotated 2026-10-25, REN-D4) |
+| Signal × PC | objects O1–O6; rules R-1 … R-7 (R-1 refined 2026-10-25, REN-D3); EQ-MAP-1 … 4 (registered for S9d); EQ-MAP-5 (V0 for the Renshaw construction); EQ-TC-1 | `S4_SIGNAL_PC_COMPATIBILITY.md` | EQ-MAP, EQ-TC-1 | `s49_*` | S49-D1 … D5 |
 | Anchors, benchmarks | anchor contract; feasibility; tracking error | `S4_ANCHOR_BENCHMARK.md` | EQ-ANC-1, EQ-FEAS-1, EQ-TEV-1/2, EQ-GRS-1 | `s410_*` | S410-D1 … D6 |
 | C risk-structured | GMV, ERC, HRP (tree split), MDP, MinCorr | `S4_RISK_STRUCTURED.md` | EQ-RS-1 … 5 | `s411_*`, `s44_*` | S411-D1 … D5 |
-| D non-traditional | CVaR, drawdown, tail-risk parity (S4.12a done); TPA-R (S4.12b done) | `S4_NON_TRADITIONAL.md` | EQ-NT-1 … 4, EQ-SCN-1 | `s412_cvar_ru.py`, `s412_drawdown_tail.py`, `s412b_tpa.py`, `s44_cvar_budgets_bcp.py`, `s44_drawdown_cdd.py` | S412-D1, D2, D3, D6; S412-D4 (a) |
+| D non-traditional | CVaR, drawdown, tail-risk parity (S4.12a done); TPA-R (S4.12b done) | `S4_NON_TRADITIONAL.md` | EQ-NT-1 … 4, EQ-SCN-1 | `s412_cvar_ru.py`, `s412_drawdown_tail.py`, `s412b_tpa.py`, `s44_cvar_budgets_bcp.py`, `s44_drawdown_cdd.py` | S412-D1, D2, D3, D6 (S412-D6 clarified by F-1, 2026-10-28); S412-D4 (a) |
 | B5 mean–downside | max Sortino / mean–target-semivariance | `S4_NON_TRADITIONAL.md` | EQ-DS-1, EQ-DS-2 | `s412_downside_b5.py` | S412-D5, D6 |
 | Risk dependencies (S4.13) | Method → risk-object map; 24 candidates registered (estimators, transformations, compositions, generators, data preparation, one risk measure), none selected | `S4_RISK_DEPENDENCIES.md` (DONE, accepted 2026-10-28) | — | `s413_risk_dependencies.py` | F-1 decided 2026-10-28, option (a); return bases declared at S4.20 |
 | Multifactor composite (reference) | 18 signals → cyclical value, enhanced value, momentum, quality → 1/3–1/3–1/6–1/6 score (timing in shadow mode) → maximum exposure under a tracking-error budget | `S4_SCORING_RENSHAW_ANG.md` | EQ-MAP-5 | `s4ren_multifactor_reference.py` | REN-D1 … REN-D7 |
-| E agentic | Researcher (research lane), Adversarial Diversifier | S4.14 | — | — | — |
+| E agentic | Researcher (research lane), Adversarial Diversifier | S4.14 (next; layout §11.12) | EQ-AG-1 … 4 (planned) | `s414_adversarial_diversifier.py` (planned) | S414-D1 … D12 (pending) |
 
 **Using the oracles:** the scripts in `research/s4/verification/` reproduce each source's published examples and assert invariants on synthetic data. They are reference implementations for testing production code (04 §3), not production code (ADR-0024 §8). Environment used: Python 3.9.6, numpy 2.0.2, scipy 1.13.1, pandas 2.3.3; run each script with `python3 <script>`; every script prints a line starting with `PASS`. The production stack is the developer's choice after G8a.
 
@@ -581,11 +606,12 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 |---|---|---|
 | I-1 … I-9 | numbers pass by reference; typed failure records, no silent fallback; duplicate detection by portfolio distance; one declared CMA basis; one Sharpe definition per use; missing returns never filled; invariance fixtures (e.g. permutation); revisions only within contract authority; in-sample labels | `S4_GITHUB_IMPL_REVIEW.md` §10 |
 | EQ-SPLIT-1 | One engine-level risk target σ* and leverage cap; μ-free methods scaled, return-based methods along their frontier, ensemble rescaled. Notes binding at G4: direction rules act after the scaling (S49-D3); benchmark-relative candidates carry the total-risk constraint inside (S410-D6) | `S4_EQUATION_REGISTER.md`; S47-D6 |
-| R-1 … R-7 | No unscaled score into any μ-consuming method (EPO included); units; μ-free methods use signals only by selection, direction (separable bases) or sleeve; direction after scaling; sleeves only where permitted; overlays never change w*; no double counting (sleeves inside the host class; look-through risk; one channel per signal) | `S4_SIGNAL_PC_COMPATIBILITY.md` §4 |
+| R-1 … R-7 | No score into an optimiser except through a declared mapping accepted at S9d (R-1 as refined by REN-D3; EQ-MAP-5 only in budget-neutral, tracking-error-constrained exposure maximisation); units; μ-free methods use signals only by selection, direction (separable bases) or sleeve; direction after scaling; sleeves only where permitted; overlays never change w*; no double counting (sleeves inside the host class; look-through risk; one channel per signal) | `S4_SIGNAL_PC_COMPATIBILITY.md` §4 |
 | Composition rules | V/V1 compositions are separate candidates declared before the run; never toggled by an agent | S49-D5 |
 | Anchor contract | AC-1 … AC-7; no hard-coded index; benchmark only from `POL.benchmark` | S410-D1 … D5 |
-| Scenario location | Scenario sets combine S10's dependence and scale with a location: zero (demeaned) for μ-free methods, S9's μ for μ-consuming ones (EQ-SCN-1); raw historical means are never the location; CVaR by the LP or quantile integral, never the naive tail mean | S412-D6; RU-2 |
+| Scenario location | Scenario sets combine S10's dependence and scale with a location: demeaned for μ-free methods, meaning each asset's excess return minus its own mean, centred on zero, with the cash rate not added back; S9's μ for μ-consuming methods, which declare an excess or total basis (EQ-SCN-1; F-1, 2026-10-28); raw historical means are never the location; CVaR by the LP or quantile integral, never the naive tail mean | S412-D6 (clarified by F-1); RU-2 |
 | Funding report | Every candidate card carries the funding report against `POL.benchmark`: per-asset β (ABD sum-to-one funding over the reference's assets), α and appraisal ratio, with the funding set stated, since it changes the alpha (TPA-2) | S412-D4; S4.16 |
+| Score table | One deterministic Score Table artefact per (universe, as-of, method versions) for both the dashboard and the agents; no default total and no "strongest" banner; display ≠ signal; explicit comparison universe; agents cite, never compute; colour is presentation only and never an agent input; "Momentum" = cross-sectional, "Trend" = time-series state | `S4_SCORING_PEER_METHODS.md` §9.4 (T-1 … T-9) |
 | Constraints | Methods without native constraints get Policy Statement bounds by a declared post-processing step (S4.20) with the distance moved reported | S45-D4; S411-D4 |
 | Failure records | Typed reason codes (e.g. `DEGENERATE_CORRELATION`, `NOT_POSITIVE_DEFINITE`, `INFEASIBLE_CONSTRAINTS`, `CONSTRAINT_CONFLICT`) | S411-D5; I-2 |
 | Admission vs evaluation | Admission needs a primary source, clear mathematics, deterministic implementability, verified reproduction, explicit inputs, a role and an accepted contract; backtests are never admission evidence | ADR-0025 |
@@ -601,6 +627,7 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 - No personal data, credentials or real profiles in the repository or fixtures (ADR-0014).
 - No backtest result used to admit a method (ADR-0025); runtime backtest diagnostics are labelled in-sample (ADR-0027 D4, proposed).
 - No silent fallback to another method under a method's name (I-2).
+- No colour, layout or sort order passed to agents or used in analysis (T-7).
 - No Yahoo/yfinance or other sources whose licence does not fit (S6 lead).
 
 ### 10.10 Open items that affect the developer
@@ -613,12 +640,14 @@ If a build step needs a choice no accepted decision covers, raise a spec questio
 | *[2026-10-28: S4.13 accepted]* S4.14 – S4.27 (inventories, CRO/deliberation/CIO requirements, typed contracts, eligibility framework, verification, freeze, G4 audit) | Track A | S4_PLAN C.2 |
 | S5 universe and allocation hierarchy (account vs household problems); S6 data contracts; S7 evaluation protocol | Track A after G4 | 08 |
 | Regulatory status of the application (RQ-49) | Open | OPEN_QUESTIONS |
+| *[2026-10-28]* S8 UX lead: review before it goes to the developer | Owner | §6 item 23 |
+| *[2026-10-28]* S4.14 decisions (Adversarial Diversifier formulation; Researcher specification) | Owner, after the S4.14 memo | §6 items 24–25 |
 
 **Change control (ADR-0022 §5):** developer findings (ambiguities, impossible contracts, missing data types, security or performance constraints, schema changes) return through the process fixed at G8; material changes go through an ADR, schema change or gate, never silently in code.
 
 ---
 
-## 11. Work since `76068d8` (2026-10-19 → 2026-10-25)
+## 11. Work since `76068d8` (2026-10-19 → 2026-10-28)
 
 Nothing in this section is binding. *[2026-10-24]* The two S4.13 files described in §11.4 are now committed as DRAFT (awaiting owner acceptance; *[2026-10-28]* accepted, §11.11); every other item is a proposal, an analysis or an owner decision, recorded in a governing document only where this section says so.
 
@@ -842,15 +871,16 @@ Everything else checks the inventory against itself.
 
 1. *[2026-10-24]* Done: the owner authorised the corrections and the MEASURE kind; they were applied, checked (§11.4), committed and pushed.
 2. Owner: accept S4.13; decide F-1 (recommendation (a)); the Hecht fixes; the remaining bookkeeping (§6 items 10–13). *[2026-10-28]* Done, including the Hecht edits.
-3. S4.14 (agentic PC roles: Researcher research lane; Adversarial Diversifier formulation, ANG-16), starting with a read-only reconciliation, then S4.15–S4.27 → G4.
-4. Unchanged owner items in parallel (§6 items 0–9), including the S4.2/ADR-0027 review and sandbox key rotation.
+3. S4.14 (agentic PC roles; layout §11.12): steps 1–3 on the owner's go-ahead, then decisions S414-D1 … D12, then S4.15–S4.27 → G4.
+4. Owner items in parallel (§6 items 0–3, 7, 9, 23), including the S4.2/ADR-0027 review and sandbox key rotation.
 
 ### 11.7 Notes for the next assistant
 
-- **Scratch work is not persistent.** The F-1 reproduction and the mutation harnesses lived in the earlier session's scratchpad, `/private/tmp/claude-501/-Users-oliver-Desktop-ENGINE-V1/4750b449-c158-429d-a18a-0899ca2a7b6d/scratchpad/` (folders `s413` and `s413review`), and may be gone. *[2026-10-24]* The F-1 reproduction now lives in the committed checker `s413_risk_dependencies.py`; the 2026-10-24 mutation harness ran in a session scratchpad and is not kept.
+- **Scratch work is not persistent.** The F-1 reproduction and the mutation harnesses lived in the earlier session's scratchpad, `/private/tmp/claude-501/-Users-oliver-Desktop-ENGINE-V1/4750b449-c158-429d-a18a-0899ca2a7b6d/scratchpad/` (folders `s413` and `s413review`), and may be gone. *[2026-10-24]* The F-1 reproduction now lives in the committed checker `s413_risk_dependencies.py`; the 2026-10-24 mutation harness ran in a session scratchpad and is not kept. *[2026-10-28]* The same holds for the S4.13 evidence sweep and the 2026-10-26 mutation probes; the probes are listed in `828e0e7` and in the inventory's §11.
+- **PDF reading:** PyMuPDF (`fitz`) extracts text from the owner's PDFs; it was used for ANG, *Advances* ch. 32 and Cavaglia et al. The file reader cannot render pages (no `pdftoppm`).
 - **numpy 2.0.2 on this Mac:** `@` (matmul) can raise spurious floating-point warnings through Accelerate even though the results are finite. Use `einsum`, or check `isfinite`.
 - **Web reading:** the web-fetch tool fails on expired TLS certificates; reading the page over plain HTTP into the scratchpad worked for the Hecht article. Podcast transcripts that render with JavaScript were read in the built-in browser by extracting `window.__tx`.
-- **Repository state:** *[2026-10-25]* branch `stage/s04-method-library`, with the 2026-10-25 corrections commit as the latest, in sync with origin; no untracked files; no PR (gate PR at G4).
+- **Repository state:** *[2026-10-28]* branch `stage/s04-method-library`; this refresh is the latest commit (§3.1); no untracked files; no PR (gate PR at G4).
 - **Assistant memory files** (outside the repository) hold the protocol and feedback rules summarised in §2.1–§2.2. Current owner instructions always win over them.
 - **Security reminders (§2.3):**
   - no personal financial data in the repository;
@@ -859,14 +889,15 @@ Everything else checks the inventory against itself.
   - ADRs are append-only;
   - API keys are never printed;
   - the UI concept prototype stays outside GitHub;
-  - the owner's E-3 decision is recorded only when the owner authorises it (S4.21/G4).
+  - the owner's E-3 decision is recorded only when the owner authorises it (S4.21/G4);
+  - developer UX documents name no product (§2.2).
 
 ### 11.8 Analyses delivered 2026-10-24 (owner request) and the owner's decisions on them
 
 1. **A Chief Total Portfolio Agent (CTPA) alongside the CIO?**
    - **Current architecture:** ADR-0023 makes "CIO combination/selection with explanation" a baseline role. ADR-0026 makes the approved portfolio decision the CIO's, approved by the investor, and makes rebalancing determination deterministic. In S4_ACCOUNTABILITY, the CIO owns the ensemble choice, rationale, invalidation conditions and proposed rebalancing rule; the CRO owns independent risk assessment and whole-portfolio interim limits.
    - **Where the candidate CTPA functions already sit:** holistic view, imbalance detection, consistency with the Policy Statement, and cross-position interactions are covered by deterministic services (Portfolio Map PM-1, CRO diagnostics, the S412-D4 funding report, R-7 look-through, S16 monitoring, the R3/R4 predicates) plus the CIO. Top-down views are covered by the macro and asset-class/CMA roles and by S9.
-   - **Owner decision (2026-10-24): Option D accepted**, as recommended. Not yet noted in S4_PLAN S4.16/S4.18 (bookkeeping, §6 item 13); `S4_RISK_DEPENDENCIES.md` §8 already hands the evidence packet forward to S4.16.
+   - **Owner decision (2026-10-24): Option D accepted**, as recommended. *[2026-10-28]* Noted in S4_PLAN S4.16/S4.18 (bookkeeping); `S4_RISK_DEPENDENCIES.md` §8 already hands the evidence packet forward to S4.16.
    - **Recommendation (accepted):** no new agent. Make the CIO's total-portfolio responsibility explicit in its Agent Mandate (S4.18/S4.20). At S4.16, require a deterministic total-portfolio evidence packet: the CRO diagnostic contract and the funding report applied to the CIO's final ensemble and to current holdings. F-11 joint risk stays unresolved (S5/S10).
    - **Revisit if:** several goal portfolios run at once, household scope enters, or process evidence (RQ-55, S15) shows total-portfolio errors the packet misses.
 2. **Historical means combined with momentum as expected returns? (Michaud & Michaud 2008.)**
@@ -906,6 +937,7 @@ Everything else checks the inventory against itself.
 - **Left unchanged deliberately:**
   - `S3_FINDINGS.md` line 48 and `facts/README.md` ("82 records"), both accepted at G3. The README count remains true for registry v1; see §6 item 22.
   - `S4_SCORING_PEER_METHODS.md` §1 ("Fundamentals come from EODHD"), per P4.
+- *[2026-10-26]* **Owner-gathered evidence on Investwiser's "Trend" score** (from its AI assistant; HUNT.OL, 23 Oct 2026) was reviewed in the session. It describes a multi-horizon cross-sectional momentum composite: 3-month, 6-month and 12–1 returns, each ranked, averaged and re-ranked. That is SIG-1, not a time-series trend. Fit PARTIAL. The owner set it aside for now; nothing is recorded (§6 item 26).
 
 ### 11.11 S4.13 close-out and F-1 (2026-10-26 to 2026-10-28)
 
@@ -930,3 +962,50 @@ Everything else checks the inventory against itself.
     - complete portfolios add the cash return back: a constant when lending at one rate, a financing term under leverage. Account-dependent cash returns (cash in an ASK earns none) stay in implementation.
 - **S4.13 accepted** (2026-10-28), as the inventory only. ADR-0027 stays PROPOSED: review it before S4.16, add the return basis to D5, and confirm F-8. The items handed forward (§8) stay open.
 - **Next:** S4.14 (read-only reconciliation first). The two remaining Hecht edits were done later on 2026-10-28 (§9.8 wording; CHS-1).
+
+### 11.12 S4.14 layout (presented 2026-10-28; owner go-ahead pending)
+
+- **Scope** (S4_PLAN §G; outline §S4.14; G4 criterion 9): contracts for PC-E1 Researcher (a role, not a method; taxonomy F-1) and PC-E2 Adversarial Diversifier. Deliverable: `S4_AGENTIC_PC.md`.
+- **Already fixed:**
+  - the research lane, with no production CIO weight before admission (ADR-0024 §1; B-9);
+  - the admission criteria (ADR-0025);
+  - no auto-culling, the family floor and learning rules L-1 … L-7 (ADR-0027 D1–D2, proposed);
+  - the Researcher outputs a specification, never weights;
+  - invariants I-3 (distinct proposals) and I-5 (one Sharpe definition);
+  - the role stubs (`S4_ACCOUNTABILITY.md` §2).
+- **ANG** (21 Sep 2026, p. 10, re-read 2026-10-28):
+  - The Adversarial Diversifier maximises tracking variance against the centroid of all other PC weights, the Researcher's included, subject to a Sharpe floor of 75% of the maximum-Sharpe portfolio. It is not a standalone recommendation: voted last, 2.7% CIO weight.
+  - The Researcher proposed maximum entropy (Bera & Park 2008), which took 5.6% CIO weight in the same run. FinSol does not adopt same-run use.
+- **Mathematics:**
+  - Maximising (w − c)′Σ(w − c) is maximising a convex function: non-convex, with optima at extreme points and possibly several of them.
+  - The Sharpe floor is a second-order cone constraint when Σ is positive definite on the feasible set and k·SR_max > 0. *[corrected 2026-10-29]*
+  - Sequential convex programming *[corrected 2026-10-29]*: with exact subproblem solutions and a compact feasible set, the objective never decreases and every limit point is first-order stationary; that is a KKT point when k < 1 and SR_max > 0 (Slater). It is not a local-optimality guarantee: when the centroid is feasible it is itself stationary, and it is the global minimum. The third-party review states the result without these conditions.
+- **Pending decisions:**
+  - **Adversarial Diversifier, S414-D1 … D8:**
+    - bounds;
+    - Sharpe definition (ex-ante, excess returns);
+    - the floor k: ANG's 0.75 is not adopted (ADR-0023 §8, accepted 2026-10-02; X-21 bars ANG parameters as defaults); the value of k is open *[corrected 2026-10-29]*;
+    - SR_max over the same feasible set;
+    - centroid over admitted, distinct proposals, with ANG's inclusion of the research candidate as an experimental variant;
+    - risky mixes compared before EQ-SPLIT-1;
+    - scaling under S47-D6;
+    - solver, multi-start and tie-break.
+  - **Researcher, S414-D9 … D12:**
+    - scope: methods only; signals stay with E-3;
+    - cadence and a candidate cap, for multiple testing;
+    - candidate origin: invented methods cannot pass admissibility review before E-3 is decided;
+    - worked example: Bera & Park 2008 supplied by the owner 2026-10-29 (version of record, *Econometric Reviews* 27(4–6): 484–512; §9).
+- **To test, not assume:** long-only solutions tend to corners, so concentration limits will bind.
+- **Hand-offs:**
+  - S4.13 PC-E2 row (Σ, and μ for the floor);
+  - S4.16 candidate card and diversity diagnostics (ANG-24);
+  - S4.17 forced Researcher ↔ Adversarial Diversifier review pairing (ANG-36);
+  - S4.18 ensemble treatment; S4.20 and S4.21;
+  - S7 multiple testing; S8 literature tools and DR-9.
+- **Work plan:**
+  1. read-only reconciliation;
+  2. Adversarial Diversifier memo;
+  3. reference solver and verification in scratch, then `verification/s414_adversarial_diversifier.py`;
+  4. Researcher specification;
+  5. record after the decisions.
+  - Nothing is admitted, no CIO weights are set, and E-3 is not decided.
