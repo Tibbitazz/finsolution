@@ -1,6 +1,11 @@
 # Changelog — notes/v2
 
-## 2026-10-28 (latest) — HANDOFF fully refreshed (branch `stage/s04-method-library`)
+## 2026-10-29 (latest) — Repository audit, Section 1 (S0) corrections (branch `stage/s04-method-library`)
+
+- **Owner decisions of 2026-10-29** on the sequential repository audit (Step 0 and Section 1).
+- **Charter P5 annotated (ADR-0025).** "Empirical admissibility" in P5 is superseded and kept as history; ADMISSIBLE is methodological admission (ADR-0025 §2), and empirical evaluation is a separate S7 axis (§3). ADR-0025's consequences named 02 and 06 but not the charter. P7 is not annotated: ADR-0025 does not address whether a method remains enabled; P7's interplay with ADR-0027 D2 (PROPOSED) belongs to the ADR-0027 review.
+
+## 2026-10-28 (third) — HANDOFF fully refreshed (branch `stage/s04-method-library`)
 
 - **Owner request:** every HANDOFF section was checked against the repository and stale statements were updated:
   - §2.2: developer UX documents name no product; Investwiser's AI assistant;

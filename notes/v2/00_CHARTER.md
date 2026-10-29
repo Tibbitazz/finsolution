@@ -1,6 +1,6 @@
 # 00 — Project Charter
 
-**Document status:** STABLE (S0) · **Decision basis:** ADR-0001, ADR-0004 … ADR-0011
+**Document status:** STABLE (S0) · **Decision basis:** ADR-0001, ADR-0004 … ADR-0011 · **Annotated by:** ADR-0025 (2026-10-07; §5 P5)
 
 ## 1. Objective
 
@@ -70,6 +70,12 @@ independently justified here**, not because they were previously documented.
 | P11 | **Fail small and predictably.** Estimation failures fall back to simpler, documented alternatives rather than propagating degenerate output. † | ADR-0004 |
 | P12 | **Separations.** Signal ⊥ risk estimation; construction ⊥ parameter selection (tuning parameters chosen out of sample, past-only). † | ADR-0004 |
 | P13 | **Pre-registration.** Evaluation protocols, eligibility thresholds, and materiality margins are committed to Git *before* the results they govern are produced. | ADR-0002 |
+
+> **Annotation (ADR-0025, ACCEPTED 2026-10-07).** In P5, "empirical admissibility" is
+> superseded and kept as history. ADMISSIBLE now means *methodologically admitted for the
+> declared role* (ADR-0025 §2; criteria in the 06 §1 annotation). Empirical evaluation
+> against the simple control is a separate axis, `UNEVALUATED → EVALUATED (protocol vN)`
+> (S7), and is not a precondition for admission or deliberation (ADR-0025 §3).
 
 ## 6. Definition of done (framework)
 
