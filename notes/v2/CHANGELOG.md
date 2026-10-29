@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-10-29 — Small corrections on `main` (branch `fix/main-corrections-2026-10-29`)
+
+- **Owner decisions of 2026-10-29** (repository audit; 01 §3 small corrections, no decision changed). A correction goes to `main` when the defect exists on `main` and the fix cites nothing that exists only on an unmerged branch (owner decision 0.1, all stages).
+- 01 §8: the stale bullet saying S0 "is pushed and merged only on owner approval at gate G0" is replaced by the general stage-branch rule, pointing to the README's current position.
+- `S3_REGISTRY_ARCHITECTURE.md` header: "Proposed decision: ADR-0019" → "Decision basis: ADR-0019 (ACCEPTED at G3)"; the facts are registry v1 records, with only the physical format provisional. `facts/README.md` line 5 aligned with its own status line (owner decision C-06).
+- **ASK eligible holdings, version 2** (`no.wrapper.ask.eligible_holdings@2`, owner approval P5 of 2026-10-25, recorded on `stage/s04-method-library`): applied here byte-identically; v1 carries `superseded_by`. Version 2 corrects the claim wording only ("EEA-listed shares" → issuer domiciled in the EEA; listing alone does not qualify). `facts/README.md`: 83 records, 81 facts (owner decision C-12).
+- **`no.tax.parameters_2027`** (`reverify_by` 2026-10-31) is left to expire as designed (03 §4). The October re-check after the budget proposal (S3 §8) is skipped by owner decision; one re-check follows Storting adoption and Skatteetaten publication in December. Reason: proposed values are not law and nothing consumes 2027 parameters before S5. The replacement version also corrects `legal_status` (owner decision 4.4, option (b)).
+- `S3_FINDINGS.md` §2 table: a dated pointer note under the table says the registry record `no.wrapper.ask.eligible_holdings@2` governs ASK eligible holdings (issuer domicile, not listing). The G3 row is unchanged. A pointer to the governing record that changes no decision (ADR-0019 makes the registry the authority for facts) is a small correction under 01 §3 (owner decision 4.3, option (a)).
+
 ## 2026-10-01 — Gate G3 closed
 
 - Owner approved G3 with final amendments: ADR-0019 ACCEPTED; ADR-0020 and ADR-0021 retained; ADR-0022 ACCEPTED (parallel development track after G3; S18 = final handoff/completion).
