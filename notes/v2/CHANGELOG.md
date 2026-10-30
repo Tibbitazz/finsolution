@@ -1,5 +1,13 @@
 # Changelog — notes/v2
 
+## 2026-10-30 — Repository audit, Section 5: ADR-0029 and ADR-0030 accepted (branch `stage/s04-method-library`)
+
+- **Owner decisions C-18 and C-13** (2026-10-29, option (a) each); texts revised after the owner's review (R1–R8) and **accepted by the owner on 2026-10-30**:
+  - **ADR-0029** clarifies ADR-0028 decision 4: a notation may not reuse a word of 02's vocabularies with a different meaning; a reuse passes if a reader taking the word in its 02 sense draws no false conclusion about the object's status. The S4.13 rename stands; the research-lane state `VERIFIED` is compatible (its reading tagged `INFERENCE`; entry condition fixed at S4.20). Revisions: R1 (the test replaces "same meaning"; §C's `OPEN` is narrower than §A's), R2 (ADR-0024 does not define the lane state).
+  - **ADR-0030** adds the research-lane terminal states `DECLINED` (reason code required) and `WITHDRAWN`; records append-only; re-entry as a new version counts as a new trial; a failed step before review goes to the review or is declined by the owner. Revisions: R3 (`withdrawn` already a `legal_status` value and used for withdrawn proposals; same sense), R4 (`REJECTED` avoided because 02 §B reserves it to the owner), R5 (`NOT_DISTINCT` rests on S4_TAXONOMY §9 and the admission distinctness test, not invariant I-3), R6 (run logs required here, not by ADR-0024 §1), R7 (S4_TAXONOMY §11 note), R8 (failed steps).
+- **Updated:** decision register (rows ACCEPTED; ADR-0028 row notes the clarification; acceptance note); 02 header and §A annotation line (ACCEPTED); `S4_TAXONOMY.md` §11 dated note; README current position and HANDOFF §6 item 28 and §10.1 authority row (ADR-0028 … ADR-0030 accepted on the branch).
+- ADR-0028's own file is unchanged (clarification, not supersession; precedent ADR-0013).
+
 ## 2026-10-29 (latest) — Repository audit, Section 5 (S4) corrections (branch `stage/s04-method-library`)
 
 - **Owner decisions of 2026-10-29, Section 5:**
@@ -11,6 +19,7 @@
   - C-08: the SCP convergence row in `S4_GITHUB_IMPL_REVIEW.md` states its conditions; stationary is not locally optimal;
   - C-07: S4_PLAN §F rows EQ-AG-3 (k open; 0.75 not adopted) and EQ-AG-4 (from the primary source; ANG's variant is ANG-10) carry dated corrections;
   - C-14: HANDOFF §6 item 14 widened to methods originated inside the engine; interim scope: the Researcher proposes published methods only;
+  - C-18 and C-13: see 2026-10-30 (ADR-0029 and ADR-0030).
 
 ## 2026-10-29 (later) — Repository audit, Section 4 (S3) decisions recorded on this branch (branch `stage/s04-method-library`)
 

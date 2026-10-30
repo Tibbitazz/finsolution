@@ -228,6 +228,8 @@ Method types partition by **output semantics and decision function**. They refin
 | Record | None (immutable) |
 | Input | Snapshot validity per S6 |
 
+*[2026-10-30, ADR-0030]* The research lane in the Method row has two terminal exits, reachable from any state before `ADMITTED`: `DECLINED` (with a reason code) and `WITHDRAWN`. Records stay append-only; re-entry is a new candidate version and a new trial.
+
 ---
 
 ## 12. Inventory pass (exit test: every item has exactly one type)

@@ -1,6 +1,6 @@
 # 02 — Evidence and Status Taxonomy
 
-**Document status:** STABLE (S0) · **Decision basis:** ADR-0003 · **Annotated by:** ADR-0025 (2026-10-07; §D); ADR-0028 (2026-10-29; §A)
+**Document status:** STABLE (S0) · **Decision basis:** ADR-0003 · **Annotated by:** ADR-0025 (2026-10-07; §D); ADR-0028 (2026-10-29; §A); ADR-0029 (2026-10-30; §A)
 
 ## Why separate vocabularies
 
@@ -35,6 +35,8 @@ for another.
 > - `OPEN` is accompanied by an RQ-id, or by the stage or open item that will settle it (as the S4.13 marker `[unresolved → <stage or RQ>]`).
 > - Retired working labels: `VERIFIED-REPO` → `VERIFIED-SOURCE` (path and commit, or "code read"); `HYPOTHESIS` → `ASSUMED` or `OPEN`; `UNVERIFIED` → a labelled candidate source (references) or `OPEN`.
 > - Status markers and other notations never reuse a word of these vocabularies (the S4.13 markers are `[settled: …]`, `[contingent: …]`, `[unresolved → …]`).
+>
+> **Annotation (ADR-0029, ACCEPTED 2026-10-30).** The last bullet above is read as: no notation reuses a word of these vocabularies *with a different meaning*. A reuse passes if a reader who takes the word in its sense here draws no false conclusion about the status of the object it marks. 02's own reuse of `OPEN` and `ASSUMED` passes; so does the research-lane state `VERIFIED` (ADR-0024 §1).
 
 **Citation rule.** A reference may be cited as support only if its existence
 and the cited content have been checked. Unchecked references may be listed as
