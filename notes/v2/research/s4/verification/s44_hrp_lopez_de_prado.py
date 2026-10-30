@@ -47,6 +47,7 @@ assert np.allclose(100 * I, [10.36, 10.28, 10.36, 10.25, 10.31, 9.74, 9.80, 9.65
 assert np.allclose(100 * C, [14.44, 19.93, 19.73, 19.87, 18.68, 0.00, 5.86, 1.49, 0.00, 0.00], atol=0.006)
 # HRP-1: reordering the assets changes published-HRP weights; the tree-split variant is invariant
 rng = np.random.default_rng(20261008); changed = 0; tree_changed = 0
+turn, turn_tree = [], []    # [2026-10-29] turnover = half the L1 change, the "% of the portfolio" cited in HRP-1
 for t in range(100):
     n = 12; L = rng.normal(size=(n, 3)); M = L @ L.T + np.diag(rng.uniform(.2, 1, n)); d = np.sqrt(np.diag(M))
     S_ = np.outer(s := rng.uniform(.1, .4, n), s) * M / np.outer(d, d); Rv = S_ / np.outer(np.sqrt(np.diag(S_)), np.sqrt(np.diag(S_)))
@@ -54,7 +55,10 @@ for t in range(100):
     cv, cr = pd.DataFrame(S_), pd.DataFrame(Rv); cvp, crp = pd.DataFrame(S_[np.ix_(p, p)]), pd.DataFrame(Rv[np.ix_(p, p)])
     for f, cnt in ((hrp, 'a'), (hrp_tree, 'b')):
         w0 = f(cv, cr); wp = f(cvp, crp); wp.index = [p[i] for i in wp.index]; diff = np.abs(w0.values - wp.sort_index().values).max()
-        if cnt == 'a': changed += diff > 1e-9
+        if cnt == 'a': changed += diff > 1e-9; turn.append(np.abs(w0.values - wp.sort_index().values).sum() / 2)
         else: tree_changed += diff > 1e-9
+    turn_tree.append(np.abs(hrp(cv, cr).values - hrp_tree(cv, cr).values).sum() / 2)
 assert changed > 0 and tree_changed == 0
-print(f"PASS Lopez de Prado: Exhibit 7 reproduced (CLA/HRP/IVP, cond. no. 150.9324); published HRP order-dependent in {changed}/100 cases; tree-split variant invariant")
+print(f"PASS Lopez de Prado: Exhibit 7 reproduced (CLA/HRP/IVP, cond. no. 150.9324); published HRP order-dependent in {changed}/100 cases "
+      f"(turnover mean {np.mean(turn):.1%}, max {max(turn):.1%}); tree-split variant invariant; published vs tree-split turnover "
+      f"mean {np.mean(turn_tree):.1%}, max {max(turn_tree):.1%}")

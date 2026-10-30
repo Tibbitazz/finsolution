@@ -8,6 +8,7 @@
 - `VERIFIED-SOURCE`: primary text read (ANG v2; Pedersen, Babu & Levine 2021; Michaud 1989; the third-party code);
 - `VERIFIED-ABSTRACT`: abstract read at the publisher, NBER or RePEc;
 - `VERIFIED-SECONDARY`: only described by other authors; full text not read;
+- *[2026-10-29, ADR-0028]* `VERIFIED-ABSTRACT` is retired: 02 §A as extended by ADR-0028 defines `VERIFIED-SECONDARY` to include an abstract, so those uses read `VERIFIED-SECONDARY` (abstract), keeping what was read;
 - `VERIFIED-DERIVATION`: our synthetic computation (Appendix; one design; illustrative).
 
 ## 0. Short answer
@@ -29,13 +30,13 @@
 | Claim | Source | Status |
 |---|---|---|
 | Mean–variance optimisation tends to maximise the effects of errors in input assumptions; unconstrained MV can be inferior to equal weighting; its value improves when inputs are adjusted and constraints reflect fundamental considerations (p. 31). In Jobson and Korkie's simulation the estimated optimal portfolios had a true Sharpe ratio of 0.08, against 0.34 for the true optimum and 0.27 for equal weights, without a short-sale constraint, which would have reduced the differences (p. 34). Michaud attributes error maximisation largely to errors in returns rather than risk (p. 38), and considers asset-allocation estimates comparatively reliable because few are needed (p. 39) | Michaud 1989, *FAJ* 45(1):31–42 | `VERIFIED-SOURCE` (read in full 2026-10-08) |
-| None of 14 optimised models consistently beats 1/N; the sample-based MV strategy needs an estimation window of about 3,000 months (25 assets) to beat it | DeMiguel, Garlappi & Uppal 2009, *RFS* 22(5) (cited by ANG p. 9) | `VERIFIED-ABSTRACT` *[2026-10-08, S4.5]* Upgraded: `VERIFIED-SOURCE`; Proposition 1 reproduced (`verification/s45_equal_weight_dgu.py`) |
+| None of 14 optimised models consistently beats 1/N; the sample-based MV strategy needs an estimation window of about 3,000 months (25 assets) to beat it | DeMiguel, Garlappi & Uppal 2009, *RFS* 22(5) (cited by ANG p. 9) | `VERIFIED-SECONDARY` (abstract) *[2026-10-08, S4.5]* Upgraded: `VERIFIED-SOURCE`; Proposition 1 reproduced (`verification/s45_equal_weight_dgu.py`) |
 | Errors in means matter far more than errors in variances, which matter more than errors in covariances; the ratio depends on risk aversion and is disputed | Chopra & Ziemba 1993, *JPM* 19(2) | `VERIFIED-SECONDARY` |
 | The precision of a mean estimate depends on the calendar span, not the sampling frequency; variance estimates improve with frequency. ANG uses this to motivate risk-based methods | Merton 1980, *JFE* 8(4); ANG p. 9 | Merton `VERIFIED-SECONDARY`; ANG's use `VERIFIED-SOURCE` |
 | MVO's "problem portfolios" are the least important principal components: lowest (and underestimated) risk, too-high expected returns, hence large estimated Sharpe ratios and large bets | Pedersen, Babu & Levine 2021, *FAJ* 77(2), p. 125 | `VERIFIED-SOURCE` |
 | Fixing the risk model alone needs about 5–10% correlation shrinkage; EPO uses about 75% because expected-return errors also need it; the parameter is chosen out of sample | PBL 2021, pp. 126–127 | `VERIFIED-SOURCE` |
-| A no-short-sale constraint is equivalent to shrinking large covariance elements; with it, the sample matrix performs as well as factor and shrinkage estimators | Jagannathan & Ma 2003, *JF* 58(4) | `VERIFIED-ABSTRACT` *[2026-10-08, S4.6]* Restated in DeMiguel, Garlappi, Nogales & Uppal 2009, eq. (3), p. 802 (in hand; `VERIFIED-SECONDARY`) and verified through KKT (`VERIFIED-DERIVATION`; EQ-MVO-4a) |
-| Minimum-variance and maximum-diversification portfolios are sensitive to covariance misspecification; equal-risk-contribution and inverse-volatility portfolios are relatively robust | Ardia, Bolliger, Boudt & Gagnon-Fleury 2017, *Ann. Oper. Res.* 254(1) | `VERIFIED-ABSTRACT` |
+| A no-short-sale constraint is equivalent to shrinking large covariance elements; with it, the sample matrix performs as well as factor and shrinkage estimators | Jagannathan & Ma 2003, *JF* 58(4) | `VERIFIED-SECONDARY` (abstract) *[2026-10-08, S4.6]* Restated in DeMiguel, Garlappi, Nogales & Uppal 2009, eq. (3), p. 802 (in hand; `VERIFIED-SECONDARY`) and verified through KKT (`VERIFIED-DERIVATION`; EQ-MVO-4a) |
+| Minimum-variance and maximum-diversification portfolios are sensitive to covariance misspecification; equal-risk-contribution and inverse-volatility portfolios are relatively robust | Ardia, Bolliger, Boudt & Gagnon-Fleury 2017, *Ann. Oper. Res.* 254(1) | `VERIFIED-SECONDARY` (abstract) |
 
 ### 1.2 Our check in the asset-class setting (M-1)
 **Design:**
@@ -92,12 +93,12 @@ It is second-order in long-only, bounded asset-class allocation, where CMA quali
 
 | Regularity | Conditions | Source |
 |---|---|---|
-| The sample matrix is a poor optimiser input unless T is large relative to N; it is singular when T ≤ N | General | Ledoit & Wolf 2004, *JPM* 30(4) (working-paper abstract, `VERIFIED-ABSTRACT`); linear algebra; §13.3 |
+| The sample matrix is a poor optimiser input unless T is large relative to N; it is singular when T ≤ N | General | Ledoit & Wolf 2004, *JPM* 30(4) (working-paper abstract, `VERIFIED-SECONDARY` (abstract)); linear algebra; §13.3 |
 | Shrinkage toward a structured target improves on the sample matrix for stock portfolios | Moderate to large N | Ledoit & Wolf 2004 |
-| Nonlinear shrinkage dominates linear shrinkage when N is comparable to T | Stock universes | Ledoit & Wolf 2017, *RFS* 30(12) (`VERIFIED-ABSTRACT`) |
+| Nonlinear shrinkage dominates linear shrinkage when N is comparable to T | Stock universes | Ledoit & Wolf 2017, *RFS* 30(12) (`VERIFIED-SECONDARY` (abstract)) |
 | The shrinkage target must fit the structure: a scaled-identity target is harmful for minimum variance across asset classes with very different volatilities | Asset classes | Appendix B (`VERIFIED-DERIVATION`) |
 | RMT eigenvalue clipping is harmful for 17 asset classes and best for 100–300 stocks | Dimension and spectrum shape | Appendix C (`VERIFIED-DERIVATION`) |
-| Under long-only constraints, estimator differences are small | Constrained minimum variance and mean–variance | Jagannathan & Ma 2003; Chan, Karceski & Lakonishok 1999, *RFS* 12(5) (`VERIFIED-ABSTRACT`); Appendix B; M-1 |
+| Under long-only constraints, estimator differences are small | Constrained minimum variance and mean–variance | Jagannathan & Ma 2003; Chan, Karceski & Lakonishok 1999, *RFS* 12(5) (`VERIFIED-SECONDARY` (abstract)); Appendix B; M-1 |
 | Tracking-error objectives need richer risk models than minimum variance | Benchmark-relative use | Chan, Karceski & Lakonishok 1999 |
 | Dynamic correlation models (DCC; DCC with nonlinear shrinkage) improve short-horizon risk estimates | Daily to monthly horizons | Engle 2002 (`CANDIDATE SOURCE`); Engle, Ledoit & Wolf 2019, *JBES* (`VERIFIED-SECONDARY`) |
 | At a 3-year horizon, GARCH-type deviations have mostly decayed (share 0.066 at φ = 0.98) | SAA horizon | `S4_ANG_BASELINE.md` §13.2 (`VERIFIED-DERIVATION`) |
@@ -115,9 +116,9 @@ It is second-order in long-only, bounded asset-class allocation, where CMA quali
 **Selection rule per problem** (pre-registered in S7, run in S10):
 1. **Loss functions:**
    - out-of-sample realised variance of minimum-variance portfolios and of tracking-error portfolios (Chan, Karceski & Lakonishok 1999; Jagannathan & Ma 2003);
-   - volatility-forecast losses that remain reliable when the realised-volatility benchmark is noisy (Patton 2011, *J. Econometrics* 160(1), `VERIFIED-ABSTRACT`; MSE and QLIKE per its working-paper version, `VERIFIED-SECONDARY`);
+   - volatility-forecast losses that remain reliable when the realised-volatility benchmark is noisy (Patton 2011, *J. Econometrics* 160(1), `VERIFIED-SECONDARY` (abstract); MSE and QLIKE per its working-paper version, `VERIFIED-SECONDARY`);
    - calibration of ex-ante against realised risk.
-2. **Statistical comparison:** the model confidence set on walk-forward losses (Hansen, Lunde & Nason 2011, *Econometrica* 79(2), `VERIFIED-ABSTRACT`).
+2. **Statistical comparison:** the model confidence set on walk-forward losses (Hansen, Lunde & Nason 2011, *Econometrica* 79(2), `VERIFIED-SECONDARY` (abstract)).
 3. **Tie rule:** if several models remain in the set, choose the simplest.
 4. **Portfolio returns are not a selection criterion for the risk model.** Selecting on backtested returns overfits (Bailey, Borwein, López de Prado & Zhu 2014, *Notices AMS* 61(5), `VERIFIED-SECONDARY`).
 5. **Method regularisation parameters** (EPO shrinkage, Black–Litterman τ, resampling settings) are tuned as part of their methods under S7/S11, given the chosen risk model and per constraint regime (M-2 finding 6).

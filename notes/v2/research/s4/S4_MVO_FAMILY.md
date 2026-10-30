@@ -344,6 +344,7 @@ Common to all six:
 
 *[2026-10-08]* **Owner decision: refined option (a), one engine-level risk target applied per method type:**
 1. One risk target σ* and one leverage rule for every candidate, from the Policy Statement (risk target, `POL.leverage`, account permissions, borrowing rate).
+   - *[2026-10-29, correction C-09; binds at G4 with B-46]* The Policy Statement holds no risk target. σ* is a derived model parameter (`DER.model_risk_parameters`, class D), set by calibration from the raw risk inputs (S2 O7; ADR-0010; RQ-02d, owned by S11); until then it enters S4 contracts as a typed input. L and the borrowing rate come from `POL.leverage`, account permissions and facts, as stated.
 2. Return-based methods (B1, B2, B3, B4, B6/B7) reach σ* along their efficient frontier: without leverage, a riskier efficient mix rather than the tangency mix fully invested (Sharpe 1964 p. 433); with leverage, the borrowing segment of the three-segment frontier (S4.6).
 3. Methods without expected returns (A1–A4, C-family) are scaled: exposure = min(σ*/σ(p), L); a mix below σ* at the leverage cap is reported by the CRO as under-target.
 4. Exceptions: PC-A5 keeps its own exposure rule (the rule is the method); methods with absolute risk limits (CVaR limit, drawdown limit, tracking-error budget) apply σ* inside their optimisation.

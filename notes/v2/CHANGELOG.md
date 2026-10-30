@@ -1,6 +1,18 @@
 # Changelog — notes/v2
 
-## 2026-10-29 (latest) — Repository audit, Section 4 (S3) decisions recorded on this branch (branch `stage/s04-method-library`)
+## 2026-10-29 (latest) — Repository audit, Section 5 (S4) corrections (branch `stage/s04-method-library`)
+
+- **Owner decisions of 2026-10-29, Section 5:**
+  - C-09, option (a): dated notes on EQ-SPLIT-1 (`S4_EQUATION_REGISTER.md`) and S47-D6 point 1 (`S4_MVO_FAMILY.md`), binding at G4 with B-46: the Policy Statement holds no risk target; σ* is a derived model parameter set by calibration (ADR-0010; RQ-02d, S11) and enters S4 contracts as a typed input. No Policy Statement field added. HANDOFF §8 EQ-SPLIT-1 row and the G4 binding row list the note;
+  - C-15: README current position updated (ADR-0023 … ADR-0026 and ADR-0028 accepted on the branch, ADR-0027 PROPOSED; S4.0 … S4.13 worked through; per-step status in HANDOFF §5);
+  - C-16: RQ-57 status "ON HOLD" relabelled `DEFERRED` (02 §C);
+  - C-17: `VERIFIED-ABSTRACT` retired (9 uses in `S4_RISK_MODEL_CHOICE.md`, 1 in ADR-0027, PROPOSED) as `VERIFIED-SECONDARY` (abstract), which ADR-0028's definition covers. The ADR-0028 sweep missed this label; ADR-0028's Context undercounts the labels in use;
+  - C-10: HRP-1 figures corrected to the committed check (61/100; turnover mean 4.9%, maximum 43.9%; published vs tree-split mean 16.2%, maximum 48.4%); 127/200 and 52% came from a run not in the repository. `s44_hrp_lopez_de_prado.py` now prints the turnover statistics (assertions unchanged); HANDOFF §8 row and verification README updated;
+  - C-08: the SCP convergence row in `S4_GITHUB_IMPL_REVIEW.md` states its conditions; stationary is not locally optimal;
+  - C-07: S4_PLAN §F rows EQ-AG-3 (k open; 0.75 not adopted) and EQ-AG-4 (from the primary source; ANG's variant is ANG-10) carry dated corrections;
+  - C-14: HANDOFF §6 item 14 widened to methods originated inside the engine; interim scope: the Researcher proposes published methods only;
+
+## 2026-10-29 (later) — Repository audit, Section 4 (S3) decisions recorded on this branch (branch `stage/s04-method-library`)
 
 - **Owner decisions of 2026-10-29, Section 4:** C-06, C-12 and the 2027 tax-parameter record go to `main` (branch `fix/main-corrections-2026-10-29`; HANDOFF §2.2 routing). Recorded here are the items that live only on this branch.
 - **RQ-58 added, DEFERRED:** Nordic extension (Sweden, Denmark, Finland listings) of the supported universe; reason, revisit trigger and scoping recorded; RQ-07 cross-referenced.

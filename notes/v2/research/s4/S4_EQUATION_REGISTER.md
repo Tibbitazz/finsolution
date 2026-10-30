@@ -462,6 +462,7 @@ Notation: μ = expected returns in excess of the cash rate r_f (decision S46-D1)
 
 - **Source:** Tobin 1958 §3.6 (separation, pp. 83–85); Sharpe 1964 p. 433 (limited or no borrowing); S4.6 three-segment frontier with lending rate r_f and borrowing rate r_b; S46-D1.
 - **Canonical:** one target σ* and leverage cap L (Policy Statement, account permissions).
+  - *[2026-10-29, correction C-09; binds at G4 with B-46]* The Policy Statement holds no risk target. σ* is a derived model parameter (`DER.model_risk_parameters`, class D), set by calibration from the raw risk inputs (S2 O7; ADR-0010; RQ-02d, owned by S11); until then it enters S4 contracts as a typed input. L and the borrowing rate come from `POL.leverage`, account permissions and facts, as stated.
   - Methods without expected returns, risky mix p: exposure k = min(σ*/σ(p), L); weights k·p; cash 1 − k·1′p (negative = borrowing at r_b, only if permitted).
   - Return-based methods: the efficient portfolio at σ* under the same constraints (lending tangency + cash if σ* ≤ σ_tan; a riskier efficient mix with no cash if borrowing is not permitted; the borrowing tangency levered at r_b if it is).
   - Exceptions: PC-A5 (own rule); methods with absolute risk limits (σ* inside their optimisation).

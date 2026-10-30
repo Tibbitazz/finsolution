@@ -411,8 +411,8 @@ ADRs additionally mark statements as [SRC] / [AD] / [GR] / [DEF] (ADR-0026).
 | EQ-NT-4 | Two-factor exposure mapping and TPA optimisation (to be specified) | PC-D4 |
 | EQ-AG-1 | Ensemble centroid | PC-E2 |
 | EQ-AG-2 | Tracking variance (w − c)ᵀΣ(w − c) | PC-E2 |
-| EQ-AG-3 | Sharpe-floor constraint SR(w) ≥ 0.75·SR_max | PC-E2 |
-| EQ-AG-4 | Shannon-entropy objective (Researcher example) | PC-E1 example |
+| EQ-AG-3 | Sharpe-floor constraint SR(w) ≥ 0.75·SR_max | PC-E2 *[2026-10-29, correction: SR(w) ≥ k·SR_max with k open; ANG's 0.75 is not adopted (ADR-0023 §8; X-21)]* |
+| EQ-AG-4 | Shannon-entropy objective (Researcher example) | PC-E1 example *[2026-10-29, correction: specified at S4.14 from the primary source. Bera & Park (2008) minimise cross-entropy to a prior q subject to a mean–variance utility floor; Shannon entropy is their q = 1/N case. ANG's "Shannon entropy with a Sharpe floor" is ANG's variant (ANG-10); method identity is decided at S4.14]* |
 | EQ-SIG-1 | XSMOM: formation return (lookback, skip), ranking, rank-based weights (AMP-style) | SIG-1 |
 | EQ-SIG-2 | TSMOM: sign of past excess return, volatility scaling (ex-ante σ estimator), position size | SIG-2 |
 | EQ-SIG-3 | Score transformations (z-score, rank) — cross-reference RQ-29 | SIG-1/2 |

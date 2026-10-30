@@ -106,7 +106,7 @@ The owner requires that agents learn and evaluate portfolio-construction methods
 - `VERIFIED-SOURCE`: ANG v2 pp. 0, 2, 9 (fn. 4), 10, 12, 20, 24–25, 27–29; lecture s12, s16, s36.
 - `VERIFIED-DERIVATION`: N_eff formula; GARCH horizon share; D6.
 - Synthetic simulations (illustrative, one data-generating process each): `S4_ANG_BASELINE.md` Appendix B (estimator target × constraints) and Appendix C (RMT cleaning × universe size × constraints); `S4_RISK_MODEL_CHOICE.md` M-1, M-2 (covariance vs return errors in mean–variance optimisation; method-level regularisation vs swapping the risk model).
-- `VERIFIED-SOURCE` / `VERIFIED-ABSTRACT` literature for D3: listed in `S4_RISK_MODEL_CHOICE.md` §1–§2.
+- `VERIFIED-SOURCE` / `VERIFIED-SECONDARY` (abstract; re-tagged 2026-10-29, ADR-0028) literature for D3: listed in `S4_RISK_MODEL_CHOICE.md` §1–§2.
 - `ASSUMED` (architecture decisions, not empirical claims): L-1 … L-7; the family floor; one authoritative risk model per problem (universe × horizon × risk object).
 
 ## Consequences
