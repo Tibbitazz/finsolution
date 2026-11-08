@@ -1,5 +1,12 @@
 # Changelog — notes/v2
 
+## 2026-11-08 — Four deferred items recorded from the owner's 2026-11-07 discussion (branch `stage/s04-method-library`)
+
+- Owner instruction (2026-11-07): record a factor-regression dashboard, interactive 3D views, Damodaran's ERP and country risk premiums, and IBKR paper trading as deferred items, to be raised again at their roadmap stages; not approvals; no effect on S4.14. Applied on the owner's approval (2026-11-08) of the assessment of a transfer handoff from another session (ENGINE_V1 lineage, non-authoritative under ADR-0001).
+- `research/OPEN_QUESTIONS.md`: RQ-59 (factor-regression views and fixed factor outputs) and RQ-60 (interactive views, including 3D, with the PCA conditions) added DEFERRED; RQ-12 annotated (Damodaran lead, S4.15); RQ-19 annotated (paper-trading venue, S13f); status line.
+- `HANDOFF.md` §6 row 35 and a §9 path row are added to the uncommitted handoff refresh of 2026-10-30 and are committed with it (owner: "Not yet" to committing that refresh).
+- No specification, ADR, methodology or S4.14 change.
+
 ## 2026-10-30 — Repository audit, Section 5: ADR-0029 and ADR-0030 accepted (branch `stage/s04-method-library`)
 
 - **Owner decisions C-18 and C-13** (2026-10-29, option (a) each); texts revised after the owner's review (R1–R8) and **accepted by the owner on 2026-10-30**:
