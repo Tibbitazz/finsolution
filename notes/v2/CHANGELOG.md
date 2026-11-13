@@ -1,5 +1,13 @@
 # Changelog — notes/v2
 
+## 2026-11-13 — Reviews of four owner-uploaded books recorded (branch `stage/s04-method-library`)
+
+- Owner request: review four uploaded books (Scherer 2010; Roncalli 2013; Tharp, *Trade Your Way to Financial Freedom*; Tharp 2008, position sizing) for the engine and its agent roles, critically, with a fit verdict per section.
+- New review record `research/s4/S4_BOOK_REVIEWS_2026-11-13.md`: identity and coverage; FITS / PARTIAL / DOES NOT FIT by section; findings SCH-1 … SCH-14, RON-1 … RON-12, THA-1 … THA-5 and TPS-1 … TPS-6, each routed to a stage; reviewer's limits. Paraphrase only; no text reproduced.
+- `research/s4/S4_0_SOURCE_INVENTORY.md` §25 (four rows) and a dated note on the PC-B4 critique row; `research/s4/S4_PC_SOURCE_MAP.md` PC-B4 row note.
+- `HANDOFF.md` §7 and §9 entries are added to the uncommitted handoff refresh and are committed with it.
+- No method, equation, decision or open question changed; no owner decision raised.
+
 ## 2026-11-08 — Four deferred items recorded from the owner's 2026-11-07 discussion (branch `stage/s04-method-library`)
 
 - Owner instruction (2026-11-07): record a factor-regression dashboard, interactive 3D views, Damodaran's ERP and country risk premiums, and IBKR paper trading as deferred items, to be raised again at their roadmap stages; not approvals; no effect on S4.14. Applied on the owner's approval (2026-11-08) of the assessment of a transfer handoff from another session (ENGINE_V1 lineage, non-authoritative under ADR-0001).
