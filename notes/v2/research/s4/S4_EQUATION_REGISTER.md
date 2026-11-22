@@ -1,6 +1,6 @@
 # S4 Equation Register
 
-**Document status:** LIVING (created at S4.5, 2026-10-08; S4.6 and S4.7 entries added 2026-10-08; S4.8 and S4.9 entries added 2026-10-15; S4.9 entries revised and EQ-TC-1 added 2026-10-18; S4.10 and S4.11 entries added 2026-10-18; S4.12a entries (EQ-NT-1 … 3, EQ-DS-1, 2, EQ-SCN-1) and the S4.12b entry EQ-NT-4 added 2026-10-18; EQ-MAP-5 added 2026-10-25 (owner decision REN-D3); EQ-SCN-1 annotated 2026-10-28 (owner decision F-1); appended at every Section 2 step; reconciled at S4.19) · **Basis:** S4_PLAN §F (equation checklist), `S4_METHODS_OUTLINE.md` §1 stage 2 · **Verification:** `verification/s45_*.py` (and later steps' scripts)
+**Document status:** LIVING (created at S4.5, 2026-10-08; S4.6 and S4.7 entries added 2026-10-08; S4.8 and S4.9 entries added 2026-10-15; S4.9 entries revised and EQ-TC-1 added 2026-10-18; S4.10 and S4.11 entries added 2026-10-18; S4.12a entries (EQ-NT-1 … 3, EQ-DS-1, 2, EQ-SCN-1) and the S4.12b entry EQ-NT-4 added 2026-10-18; EQ-MAP-5 added 2026-10-25 (owner decision REN-D3); EQ-SCN-1 annotated 2026-10-28 (owner decision F-1); appended at every Section 2 step; reconciled at S4.19; S4.14 entries EQ-AG-1 … EQ-AG-4 added 2026-11-22) · **Basis:** S4_PLAN §F (equation checklist), `S4_METHODS_OUTLINE.md` §1 stage 2 · **Verification:** `verification/s45_*.py` (and later steps' scripts)
 
 **What this register is:**
 - One entry per equation a roster method needs, with the fields set in the outline: source equation and page, source notation, canonical notation, dimensions, units, assumptions, constraints, parameter authority, limiting cases, numerical tests.
@@ -775,3 +775,32 @@ Specification choices decided by the owner 2026-10-18, option (a) in each: S412-
   - TPA-3 (= Roll + exposure neutrality); TPA-4 (= tangency only unconstrained, cash-funded, factor-efficient reference).
   - Distinct from B1, B1 + TE, Roll and Anchored EPO at TE 3% (max |Δw| 0.21–0.44).
 
+
+## S4.14 entries — agentic PC (`S4_AGENTIC_PC.md`; owner decisions S414-D1 … D16, 2026-11-22)
+
+## EQ-AG-1 Centroid of the eligible proposals (PC-E2)
+
+- **Source:** ANG v2 p. 10 (the centroid of the other PC weights; ANG-16); FinSol specification D5–D6.
+- **Canonical:** c = (1/G) Σ_g r_g, the equal-weight mean of the representatives of the G groups of eligible round-0 proposals (D5). Each proposal enters as its risky mix with 1′w = 1, PC-A5 with its base mix b (D6). Research candidates and PC-E2 itself are excluded; failures are excluded with I-2 records, never imputed.
+- **Status:** SPECIFIED (S4.14). Grouping rule and metric: S414-OD-7, after S4.16.
+
+## EQ-AG-2 Tracking variance to the centroid (PC-E2 objective)
+
+- **Source:** ANG v2 p. 10.
+- **Canonical:** f(w) = (w − c)′Σ(w − c), ∇f(w) = 2Σ(w − c), with Σ the problem's authoritative risk object (D2). Maximised over F_s by sequential convex programming from seeded starts (D8); no global-optimality claim.
+- **Status:** SPECIFIED (S4.14).
+
+## EQ-AG-3 Sharpe floor (PC-E2 constraint)
+
+- **Canonical:** SR(w) = μₑ′w/√(w′Σw) (D2); F_s = {w ∈ W : μₑ′w ≥ s‖L′w‖₂} with Σ = LL′, a convex second-order cone for any positive semidefinite Σ when s ≥ 0. The floor value s follows D4's rule (S414-OD-13): k·SR_U at level 3, k·ŜR_hi at level 2.
+- **Parameter authority:** k is `fixed`, set by the owner or an ADR (S414-D3, OD-6); its value is `OPEN`. ANG's 0.75 is not adopted (ADR-0023 §8; X-21).
+- **Status:** SPECIFIED (S4.14).
+
+## EQ-AG-4 Cross-entropy to a prior under a mean–variance utility floor (Researcher example; research lane)
+
+- **Source:** Bera & Park 2008, eqs. (21)–(22), p. 496; Shannon entropy is the q = 1/N case (eq. (1), p. 485).
+- **Source check:** the equation numbers, page and form are as stated in S4.14's revision 7 (`S4_AGENTIC_PC.md` 6.9, D13) and have not been re-read against the source since; unverified (no `VERIFIED-SOURCE` tag) until they are.
+- **Canonical:** minimise Σᵢ πᵢ ln(πᵢ/qᵢ) subject to π′m̂ − (λ/2)π′Σ̂π ≥ Ĝ⁻¹(r), π ≥ 0 and 1′π = 1, where Ĝ is the empirical distribution of resampled optimal utilities (eqs. 19–20; B = 500) and q is 1/N or the minimum-variance portfolio.
+- **Conflicts to resolve before any lane run:** μ only from S9; λ calibrated at S11; the resampling scheme (BP-3) and F-3; q maps onto the anchor slot (S4.10).
+- **Not EQ-AG-4:** ANG's Shannon entropy with a Sharpe floor, a separate method ID and a research object (ANG-10; S414-D13).
+- **Status:** EXTRACTED (S4.14): the equation and its source identity are fixed (S414-D13). Not SPECIFIED: the research specification of the Bera & Park candidate is complete only when the owner selects the resampling scheme (BP-3) in Section 7 (Option A, S414-D12), which is also when the candidate reaches the lane state SPECIFIED (ADR-0024 §1). Not VERIFIED; not implementation-ready; no admission.

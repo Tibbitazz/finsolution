@@ -228,7 +228,7 @@ Method types partition by **output semantics and decision function**. They refin
 | Record | None (immutable) |
 | Input | Snapshot validity per S6 |
 
-*[2026-10-30, ADR-0030]* The research lane in the Method row has two terminal exits, reachable from any state before `ADMITTED`: `DECLINED` (with a reason code) and `WITHDRAWN`. Records stay append-only; re-entry is a new candidate version and a new trial.
+*[2026-10-30, ADR-0030]* The research lane in the Method row has two terminal exits, reachable from any state before `ADMITTED`: `DECLINED` (with a reason code) and `WITHDRAWN`. Records stay append-only; re-entry is a new candidate version and a new trial. *[2026-11-22, S414-D10]* "New trial" is read as in `S4_AGENTIC_PC.md` D10: a new research entry, with new statistical trials for the variants registered under the new version.
 
 ---
 

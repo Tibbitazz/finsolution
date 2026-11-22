@@ -1,5 +1,20 @@
 # Changelog — notes/v2
 
+## 2026-11-22 — S4.14 Section 6 decided and recorded (branch `stage/s04-method-library`)
+
+- Owner decisions 2026-11-16 … 22, one item at a time: S414-D1 … D16 and S414-OD-1 … OD-14 (D11 and D15 settled earlier by C-14 and ADR-0030), the reading of ADR-0030 decision 4 for D10, two corrections to D8(i) (2026-11-20), and the corrections from the read-only audit of 2026-11-21 (owner instruction, 2026-11-22); S414-OD-15 authorised this package, drafted first and applied after review, with every derivation written before applying.
+- New record `research/s4/S4_AGENTIC_PC.md`: the decisions (§2); the Section 6 specification as decided (§3: revision 7 with the Phase 2 consolidation, the four corrections and the owner's amendments); open items and carry-forwards (§4); evidence status (§5); derivations of every claim tagged `VERIFIED-DERIVATION` (Appendix D). Amendments made by the owner's answers: D1's run-time support sentence; D2's same-estimate wording; D4's absolute-spread check (a defect found during the decisions); D6's PC-A5 clarification; D9's pointer; D10's re-entry reading (ADR-0030 decision 4); D12's lead line; ε_f split from a new de-duplication tolerance (OD-8); the canonical-order tie rule (OD-14); the implementation authority (OD-9); D8(i)'s class condition c′Σc > 0 and its treatment of an identically zero edge polynomial (defects found while writing the derivations); from the audit of 2026-11-21: D8(i) step 7's positive-nappe filter, (A4) in C₂ and C₃ with an exact step-2 decision, Lemma C, the step-1 class check, the no-valid-α outcome, new T-10 and T-11 fixtures, D8(b)'s summation and `math.fsum` attribution, and D5, D14 and T-15 wording.
+- `S4_RISK_DEPENDENCIES.md`: dated S4.14 line in §0 item 1 (S414-D16) and a correction note on the RO-2 row (S414-OD-11); checker rerun before staging: PASS; its count of decision IDs found elsewhere rises from 32 to 33 (the new S414-D16 citation) and its other counts are unchanged.
+- `OPEN_QUESTIONS.md`: RQ-09 annotated (two trial counts; S414-D10, OD-12).
+- `S4_GITHUB_IMPL_REVIEW.md`: dated correction to the C-08 note (the floor set is a cone for any positive semidefinite Σ).
+- `S4_PLAN.md`: S4.14 step status; §F EQ-AG-3 and EQ-AG-4 notes (S414-D3, D13).
+- `S4_EQUATION_REGISTER.md`: EQ-AG-1 … EQ-AG-3 added as SPECIFIED; EQ-AG-4 as EXTRACTED (identity fixed by S414-D13; resampling scheme open until Section 7).
+- `S4_TAXONOMY.md` §11: dated note on reading "new trial" in ADR-0030 decision 4 (S414-D10).
+- `ANG_ISSUES_REGISTER.md`: ANG-10 resolved and ANG-16 specified; Bera & Park source issues BP-1 … BP-6 and the candidate BP-7.
+- `S4_0_SOURCE_INVENTORY.md` §27: two Michaud sources supplied by the owner on 2026-11-17 (a 1997 manuscript of the 1998 book; the 2007 pre-publication copy of the JOIM paper), both PARTIAL; Bera & Park recorded as supplied.
+- No `HANDOFF.md` change is part of this entry; the proposed handoff updates (J) are kept for the uncommitted refresh and applied separately.
+- No test of record has run; nothing is admitted; the values of k and τ_P remain open.
+
 ## 2026-11-15 — News literature, the owner's news sources and the Scherer ch. 2 addendum recorded (branch `stage/s04-method-library`)
 
 - Owner requests: review "Factor Zoo Meets the News Library" (Didisheim et al. 2026) and "Business News and Business Cycles" (Bybee et al. 2024), assess news use by the research and analysis agents given access to the FT, DN, Finansavisen, E24 and Yahoo Finance, and examine Scherer ch. 2 (clustering, distances, the correlation problem, the autocorrelation filter, betas, down-period correlations).
