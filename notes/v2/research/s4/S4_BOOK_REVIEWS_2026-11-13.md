@@ -1,6 +1,6 @@
 # S4 record — reviews of four owner-supplied books (2026-11-13)
 
-**Document status:** DRAFT (review record; nothing adopted) · **Basis:**
+**Document status:** DRAFT (review record; nothing adopted; addendum 2026-11-15 in §8) · **Basis:**
 - owner request 2026-11-13: review four uploaded books fully, identify the sections relevant to the engine and to how the agents operate (risk contributions, implied returns, VaR and other relevant sections), approach them critically, and give a fit verdict per section;
 - review rules: every upload gets FITS / PARTIAL / DOES NOT FIT (S4 plan §E); source authority per S4 plan §E.1; claim labels per 02 §A as extended by ADR-0028.
 
@@ -264,3 +264,29 @@ Each archive was extracted into its own empty scratch directory. Nothing in the 
 - **Disagreement between the books.** Scherer (derived budgets) and Roncalli (risk parity as a reasonable heuristic) disagree. This is recorded as a condition on how credible μ is. Nothing here resolves it; S7 judges methods.
 - **Coverage** is stated in §0. The OCR of the 2008 Tharp book garbles tables, so no table figure is used.
 - **Age.** All four books predate parts of the engine's literature and the 2022 bond sell-off.
+
+## 8. Addendum 2026-11-15: Scherer ch. 2 §2.1–2.3 and §4.4 in depth
+
+**Basis:** owner request 2026-11-15, asking for the relevance of the cluster analysis and distance measures, the correlation problem, the autocorrelation filter, the betas that capture true exposure, and correlations in down periods. Printed pages, as in §1. The checks below are scratch checks, not tests of record.
+
+| Topic (printed pages) | What the book says (`VERIFIED-SOURCE`) | Check and assessment (`INFERENCE`) |
+|---|---|---|
+| Correlation problem (pp. 51–52) | A weight's sensitivity to its expected return is λ / (σ₁²(1 − ρ²)), so highly correlated assets give extreme weights. The remedy: define the universe as groups with high correlation within and low correlation between | The formula is exact (×5.3 at ρ = 0.9 and ×50 at ρ = 0.99, against ρ = 0). Near-duplicate instruments (same index, hedged and unhedged classes) need grouping, or their CMA differences treated as noise. EPO is the engine's in-optimiser counterpart |
+| Cluster analysis (pp. 52–55; note 5, p. 72) | Hierarchical, average-linkage clustering on 1 − ρ; partitioning methods may give better clusters; groupings can hinge on marginal distance differences | Note 5's claim that 1 − ρ satisfies the triangle inequality is wrong: three series at 0°, 60° and 120° give 1.5 > 1.0, and 34.5% of random 3 × 3 correlation matrices violate it. The engine's HRP distance √(½(1 − ρ)) is a metric. Clusters need a bootstrap stability check. Single linkage (HRP V0; the "connected components" option of OD-7) chains, and average or complete linkage avoids this |
+| Distance between portfolios (§4.4, pp. 124–127) | Euclidean weight distance; statistical distance; Michaud's tracking-error distance with a resampled critical value; low power | Weight distance and risk distance answer different questions. Tracking-error distance matches PC-E2's centroid objective. The tests must never be used to claim that proposals differ |
+| Autocorrelation filter (pp. 54–56; note 10, p. 72) | Stale prices create positive autocorrelation, understating volatility and correlation. Filter r*ₜ = (rₜ − a₁rₜ₋₁)/(1 − a₁), with a₁ from an AR(1) model; the mean is unchanged | The filter recovers the true variance under AR(1) smoothing. Note 10's variance factor (1 + a²)/(1 − a)² is wrong; the correct factor is (1 + a)/(1 − a) (5.0 vs 3.0 at a = 0.5). Smoothing and genuine trending look alike, so the filter applies only where prices are stale. COV-22 covers appraisal-based assets only; Scherer's reasoning extends to thinly traded stocks and funds priced from stale quotes |
+| Betas capturing true exposure (pp. 56–57; note 12, p. 72) | Regress on current and lagged market returns and add the betas, or regress the unsmoothed series; plain betas understate exposure | The book cites Scholes & Williams (1977), but the summed-lag regression is Dimson's (1979). With half the value stale, the plain beta is 0.50, lags 0–2 sum to 0.88 and the unsmoothed beta is 1.00 (true 1.0). This affects the S412-D4 funding report, PC-D4, risk contributions and implied returns (EQ-RS-1), residual momentum (S48-D6) and Oslo–US closing-time differences (COV-23). Corrections belong inside the authoritative risk object (ADR-0027 D3) |
+| Down-period correlations (pp. 58–61; notes 13–16, pp. 72–73) | Correlations rise in crises. "Unusual" months are those far from the mean in Mahalanobis distance (Chow et al. 1999), with separate correlations and volatilities and a preference-weighted stress blend (eq. 2.9). Adding assets reclassifies months; a core-asset downside definition is an alternative | Under one normal distribution with ρ = 0.3, the Mahalanobis split leaves correlation at 0.30 in both groups, while a core-asset split (worst 10%) shows 0.13. So the core-asset measure is biased by selection and needs a normal-implied benchmark. Unusual months include rallies; real-time use needs expanding windows; samples are small; eq. 2.9 is a stress blend, not a probability model; the sign of the stock–bond correlation changes by regime |
+
+| ID | Finding | Handling | Stage |
+|---|---|---|---|
+| SCH-15 | Weight sensitivity explodes with correlation; group near-duplicates before return-optimised PCs | Candidate universe rule and diagnostic | S5, S4.16, S9b |
+| SCH-16 | Average-linkage clustering as a universe and sleeve diagnostic, with a bootstrap stability check | Candidate diagnostic | S5, S4.25 |
+| SCH-17 | 1 − ρ is not a metric (the book's note 5 is wrong); the engine's HRP distance is a metric | Recorded; no change | — |
+| SCH-18 | Single-linkage chaining in OD-7's "connected components"; average or complete linkage as an alternative | Input to OD-7 | S4.16 |
+| SCH-19 | Portfolio distance: weight, tracking-error or statistical; low-power tests | Input to I-3 duplicate detection and to a rebalancing no-trade test | S4.16, S13 |
+| SCH-20 | The unsmoothing filter is valid; note 10's formula is wrong; candidate widening of COV-22 to stale-priced instruments on a diagnostic trigger | Candidate | S6, S10 |
+| SCH-21 | Stale-price betas: lag-sum (Dimson; the book cites Scholes–Williams) or the unsmoothed regression, inside the authoritative risk object | Candidate estimator options | S10, S4.16 |
+| SCH-22 | Crisis correlations: Mahalanobis split (no selection bias under normality) vs core-asset downside (biased; needs a benchmark); point-in-time; eq. 2.9 as a stress blend | Candidate CRO diagnostic and stress input | S10, S4.16, S9a |
+
+No change is proposed to the accepted S4.13 inventory. COV-22's scope and the lead-lag option are decided at S10. Scratch evidence: `sch2_checks.py` and its output, in the 2026-11-15 session scratchpad (not persistent).

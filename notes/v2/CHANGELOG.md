@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-11-15 — News literature, the owner's news sources and the Scherer ch. 2 addendum recorded (branch `stage/s04-method-library`)
+
+- Owner requests: review "Factor Zoo Meets the News Library" (Didisheim et al. 2026) and "Business News and Business Cycles" (Bybee et al. 2024), assess news use by the research and analysis agents given access to the FT, DN, Finansavisen, E24 and Yahoo Finance, and examine Scherer ch. 2 (clustering, distances, the correlation problem, the autocorrelation filter, betas, down-period correlations).
+- New record `research/s4/S4_NEWS_LITERATURE_2026-11-15.md`: findings NWS-1 … NWS-7, BKM-1 … BKM-6, SRC-1 … SRC-3; per-source verdicts; candidate conditions N-1 … N-8 for agents' news reading.
+- `research/s4/S4_BOOK_REVIEWS_2026-11-13.md` §8 addendum: SCH-15 … SCH-22, including two book errors (note 5's metric claim; note 10's variance factor) and a mis-cited source (Dimson vs Scholes–Williams).
+- `research/s4/S4_0_SOURCE_INVENTORY.md` §26; `research/OPEN_QUESTIONS.md` RQ-08, RQ-11 and RQ-28 annotated.
+- No `HANDOFF.md` change is part of this entry; the proposed §7 entries are kept with the uncommitted handoff refresh.
+- No signal, method, data source, decision or open question changed; no owner decision raised.
+
 ## 2026-11-13 — Reviews of four owner-uploaded books recorded (branch `stage/s04-method-library`)
 
 - Owner request: review four uploaded books (Scherer 2010; Roncalli 2013; Tharp, *Trade Your Way to Financial Freedom*; Tharp 2008, position sizing) for the engine and its agent roles, critically, with a fit verdict per section.
