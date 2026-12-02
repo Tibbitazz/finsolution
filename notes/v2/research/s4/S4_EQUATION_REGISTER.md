@@ -800,7 +800,10 @@ Specification choices decided by the owner 2026-10-18, option (a) in each: S412-
 
 - **Source:** Bera & Park 2008, eqs. (21)–(22), p. 496; Shannon entropy is the q = 1/N case (eq. (1), p. 485).
 - **Source check:** the equation numbers, page and form are as stated in S4.14's revision 7 (`S4_AGENTIC_PC.md` 6.9, D13) and have not been re-read against the source since; unverified (no `VERIFIED-SOURCE` tag) until they are.
+  - *[2026-12-02]* Re-read against page images of the owner's PDF on 2026-11-24: eqs. (18)–(22), p. 496, as stated; `VERIFIED-SOURCE` (`S4_AGENTIC_PC.md` §3A 7.1).
 - **Canonical:** minimise Σᵢ πᵢ ln(πᵢ/qᵢ) subject to π′m̂ − (λ/2)π′Σ̂π ≥ Ĝ⁻¹(r), π ≥ 0 and 1′π = 1, where Ĝ is the empirical distribution of resampled optimal utilities (eqs. 19–20; B = 500) and q is 1/N or the minimum-variance portfolio.
+  - *[2026-12-02]* "B = 500": the paper reports 500 statistically equivalent portfolios and 500 data points for ξ in its illustration (pp. 497–498), and states no B, scheme or T. Eq. (19) uses the resampled moments; eq. (20) the original ones.
 - **Conflicts to resolve before any lane run:** μ only from S9; λ calibrated at S11; the resampling scheme (BP-3) and F-3; q maps onto the anchor slot (S4.10).
 - **Not EQ-AG-4:** ANG's Shannon entropy with a Sharpe floor, a separate method ID and a research object (ANG-10; S414-D13).
 - **Status:** EXTRACTED (S4.14): the equation and its source identity are fixed (S414-D13). Not SPECIFIED: the research specification of the Bera & Park candidate is complete only when the owner selects the resampling scheme (BP-3) in Section 7 (Option A, S414-D12), which is also when the candidate reaches the lane state SPECIFIED (ADR-0024 §1). Not VERIFIED; not implementation-ready; no admission.
+  - *[2026-12-02]* BP-3 deferred (S414-OD-16, E-6) to S9 and S10/S11, then the owner. The status stays EXTRACTED. Section 7 is recorded (`S4_AGENTIC_PC.md` §3A).

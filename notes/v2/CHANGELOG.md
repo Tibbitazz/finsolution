@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-12-02 — S4.14 Section 7 recorded; exit decided (branch `stage/s04-method-library`)
+
+- Owner decision S414-OD-16 (2026-12-01, one session): S4.14's exit definition and remaining scope (E-0 … E-10, option A each). Step C needs separate approval; BP-3 is deferred to S9 and S10/S11, then the owner.
+- `research/s4/S4_AGENTIC_PC.md`: new §3A (Section 7, Option A): 7.1 the candidate record, with its identity re-read against page images; 7.2 five derivations under A-1 to A-3; 7.3 relations to PC-B7, B4 and B3; 7.4 BP-3 (alternatives, the D12 question, deferral); 7.5 lane state and open items. Dated notes in the status line, §1, §2 (S414-OD-16), 6.9, §4, §5 and §6.
+- `S4_EQUATION_REGISTER.md` EQ-AG-4: the source check is now `VERIFIED-SOURCE`; a note on "B = 500"; the status stays EXTRACTED.
+- `ANG_ISSUES_REGISTER.md` BP-3: deferral note.
+- `S4_PLAN.md` S4.14 row: status note.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …`: PASS, with output identical to the run before these edits, under normal execution. Its `assert`/`-O` exposure stays open (follow-up, approved for after S4.14).
+
 ## 2026-11-22 — S4.14 Section 6 decided and recorded (branch `stage/s04-method-library`)
 
 - Owner decisions 2026-11-16 … 22, one item at a time: S414-D1 … D16 and S414-OD-1 … OD-14 (D11 and D15 settled earlier by C-14 and ADR-0030), the reading of ADR-0030 decision 4 for D10, two corrections to D8(i) (2026-11-20), and the corrections from the read-only audit of 2026-11-21 (owner instruction, 2026-11-22); S414-OD-15 authorised this package, drafted first and applied after review, with every derivation written before applying.

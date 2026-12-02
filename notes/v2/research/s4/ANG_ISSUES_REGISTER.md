@@ -215,7 +215,7 @@ Recorded 2026-11-22 with `S4_AGENTIC_PC.md` §6.9 (S414-D12, D13). Source: *Econ
 |---|---|---|---|---|
 | BP-1 | p. 487 | The mean–variance solution is printed without the budget constraint (the printed weights sum to 1.32); "(1)" should read "(2)" | L | Section 7 uses the budget-constrained form |
 | BP-2 | eq. (5) | Jorion's shrinkage intensity lacks the factor T (checked against `verification/s46_estimation_error_jorion.py`) | L | Recorded; EQ-AG-4 does not use it |
-| BP-3 | pp. 489, 496 | The bootstrap is described as "without replacement", which only permutes the sample: every resampled utility is then identical. Rows versus cells unspecified | H | The owner picks the scheme in Section 7 (Option A) |
+| BP-3 | pp. 489, 496 | The bootstrap is described as "without replacement", which only permutes the sample: every resampled utility is then identical. Rows versus cells unspecified | H | The owner picks the scheme in Section 7 (Option A) *[2026-12-02]* Deferred (S414-OD-16, E-6) to S9 and S10/S11, then the owner. pp. 489, 495–496 re-read against page images 2026-11-24 (`S4_AGENTIC_PC.md` §3A 7.4). |
 | BP-4 | eq. (8) | The second-order approximation lacks ½ (ratio 0.502); the expansion Σπ ln(π/q) ≈ ½Σ(π − q)²/q is re-derived | L | Recorded; where the error originated (Golan, Judge & Miller 1996, p. 31) is `OPEN`, the book not being in hand |
 | BP-5 | §5, p. 510 | "Superior" is unsupported: no standard errors; r chosen after the fact; out-of-sample Sharpe gaps small against a rough standard error of a difference (`INFERENCE`; Memmel's formula recalled, not checked) | M | No performance claim enters the engine (ADR-0025) |
 | BP-6 | p. 491 | Printed "− ln N"; the algebra under eq. (1) gives "+ ln N". The optimiser is unchanged | L | Recorded |

@@ -1,6 +1,6 @@
 # S4.14 Agentic PC roles: Researcher (PC-E1) and Adversarial Diversifier (PC-E2)
 
-**Document status:** DRAFT · **Section 6 decided by the owner, 2026-11-16 … 22 (S414-D1 … D16; S414-OD-1 … OD-14; follow-ups in §2); derivations in Appendix D; recorded 2026-11-22 under S414-OD-15** · no test of record has run · Section 7 (the worked example, Option A), the scratch verification V-1 … V-11 and `verification/s414_adversarial_diversifier.py` are pending · **not ready for implementation; nothing is admitted** (ADR-0025) · **Basis:** audit Section 6, revision 7 (2026-10-31), as amended by the Phase 2 consolidation and the four corrections of the same day, and the owner's answers; repository checked at `9c15703` · **Plan:** [S4_PLAN.md](S4_PLAN.md) S4.14
+**Document status:** DRAFT · **Section 6 decided by the owner, 2026-11-16 … 22 (S414-D1 … D16; S414-OD-1 … OD-14; follow-ups in §2); derivations in Appendix D; recorded 2026-11-22 under S414-OD-15** · no test of record has run · Section 7 (the worked example, Option A), the scratch verification V-1 … V-11 and `verification/s414_adversarial_diversifier.py` are pending · **not ready for implementation; nothing is admitted** (ADR-0025) · **Basis:** audit Section 6, revision 7 (2026-10-31), as amended by the Phase 2 consolidation and the four corrections of the same day, and the owner's answers; repository checked at `9c15703` · **Plan:** [S4_PLAN.md](S4_PLAN.md) S4.14 · *[2026-12-02]* Section 7 recorded (§3A, Option A); exit and remaining scope decided (S414-OD-16, 2026-12-01). Remaining: the reduced scratch verification and, on the owner's Step C approval, `verification/s414_adversarial_diversifier.py`. BP-3 deferred
 
 **What this record is.** The specification of the two agentic roles in the PC roster (ADR-0023; roster v0): the **Researcher** (PC-E1), a role that proposes published portfolio-construction methods to the research lane, and the **Adversarial Diversifier** (PC-E2), a method that proposes the risky mix farthest from the other proposals' centroid in risk terms, subject to a Sharpe floor. **What it is not.** It sets no value for k or τ_P, selects no solver, admits nothing, and runs nothing. A decided specification is not a verified implementation (the SPECIFIED → VERIFIED ladder, ADR-0024 §1).
 
@@ -10,9 +10,9 @@
 
 1. **Provenance.** Section 6 was drafted in the previous main chat (revisions 1–7, 2026-10-30/31), consolidated (Phase 1 verification, Phase 2 amendments, four corrections) and decided by the owner one item at a time on 2026-11-16 and 2026-11-17. The verbatim exports of revision 7 and its amendments are kept outside the repository with the owner's drafts; they are not part of this record. This record supersedes, in content, the S4.14 decision list of 2026-10-30 (D1 … D16 with recommendations and alternatives), which was presented to the owner before the per-item answers and is not in a committed record.
 2. **How §3 was built.** Revision 7 §6.1–§6.9, with every amendment and then every owner answer applied as an exact text replacement asserted to match once (`build_record.py`, kept outside the repository with the drafts). Subsection numbers 6.1–6.9 are kept, because other records cite them. Every claim §3 tags `VERIFIED-DERIVATION` is proved inline or in Appendix D (written 2026-11-20, corrected 2026-11-22).
-3. **Numbering.** References of the form 6.x or §6.x point into §3, which keeps the audit's Section 6 numbers; §6 is this record's change log; D.x is a subsection of Appendix D (Derivations), named so that it cannot collide with the audit's Section 7, the worked example (6.8), when Section 7 is recorded (owner choice, 2026-11-22). The scratch checks of `derivation_checks.py` keep their own labels 7.1–7.11, always cited with the script's name.
+3. **Numbering.** References of the form 6.x or §6.x point into §3, which keeps the audit's Section 6 numbers; §6 is this record's change log; D.x is a subsection of Appendix D (Derivations), named so that it cannot collide with the audit's Section 7, the worked example (6.8), when Section 7 is recorded (owner choice, 2026-11-22). The scratch checks of `derivation_checks.py` keep their own labels 7.1–7.11, always cited with the script's name. *[2026-12-02]* 7.x points into §3A (Section 7).
 4. **Tags.** Claim labels follow 02 §A as amended by ADR-0028 and clarified by ADR-0029. "Scratch" means a numerical illustration kept outside the repository; it carries no 02 §A tag and is never a verification. CERTIFIED is used only as defined in D8(j) and the 6.3 status terms.
-5. **Naming.** S414-D1 (building W) is not D₁, the degeneracy bound of D8(c). The decision IDs S414-OD-1 … OD-15 are this step's own; they are unrelated to the OD-labels inside ADR-0024's text.
+5. **Naming.** S414-D1 (building W) is not D₁, the degeneracy bound of D8(c). The decision IDs S414-OD-1 … OD-15 are this step's own; they are unrelated to the OD-labels inside ADR-0024's text. *[2026-12-02]* S414-OD-16 (2026-12-01) is likewise this step's own.
 6. **Words.** The status terms CERTIFIED, NOT_CERTIFIED, "prototype enclosure (scratch)" and "prototype refusal (scratch)" occur nowhere else in 02 or the repository's notes, and "permitted" (the exact form deciding actual runs) occurs in none of 02, ADR-0024, ADR-0025 or ADR-0029 (searched 2026-10-31; CERTIFIED and "permitted" rechecked 2026-11-17), so they pass ADR-0029 decision 1. Final code names are set at S4.20.
 
 ---
@@ -56,6 +56,7 @@
 | S414-D8 (audit corrections) | D8(h) and (i) after the read-only audit of 2026-11-21 | Accepted, 2026-11-22 (owner instruction to implement the audit's corrections): step 7 keeps only edge roots with μₑ′w > 0 and classifies an identically zero edge by the sign of μₑ′w; (A4) is stated in C₂ and C₃, decided exactly in step 2, otherwise NOT_CERTIFIED(OUT_OF_CLASS); Lemma C closes the singular-point case of Lemma B and of the completeness proof; 1′c = 1 and c′Σc > 0 are checked at step 1, c′Σc > 0 being sufficient, not necessary; no valid α gives NOT_CERTIFIED(NO_VALID_BOUND), logged; step 6 handles rational roots exactly, as step 7 does | None changes the chosen method or production (production runs at level 2 and never uses D8(h) or (i)); Appendix D.2(e), D.8 and D.9 (Findings 3 and 4) |
 | Record conventions | Numbering; references to the handoff | Owner instruction, 2026-11-22: the derivations become Appendix D; references to uncommitted handoff content are replaced by references to committed material or omitted, so that the committed record does not depend on the uncommitted handoff refresh | — |
 | S414-OD-15 | Repository changes | Authorised as a package, drafted first and applied after review (2026-11-22); derivations written in full before applying (option (a), 2026-11-20) | — |
+| S414-OD-16 | S4.14 exit and remaining scope | E-0 … E-10, option A for each, 2026-12-01, taken together in one session (owner: "All recommended") | Listed in §4. Steps A, B and C each need separate approval; the Step C script is created only with approval at the Step B review and contains nothing on EQ-AG-4. BP-3 deferred (§3A 7.4). Recommendations remain recommendations; deferrals are dispositions, not resolutions |
 
 ---
 
@@ -683,11 +684,13 @@ Section 6's verification status does not depend on T-20b.
 
 **The method:** minimise Σπ ln(π/q) subject to π′m̂ − (λ/2)π′Σ̂π ≥ Ĝ⁻¹(r), π ≥ 0 and 1′π = 1.
 - Ĝ is the empirical distribution of resampled optimal utilities (eqs. 19–20, B = 500).
+  - *[2026-12-02]* Read against page images (2026-11-24): eq. (19) computes each resample's optimum with the resampled moments; eq. (20) evaluates it with the original m̂, Σ̂ (p. 496). "500" is the count the illustration reports (p. 497, Figure 2; p. 498). The paper writes no "B = 500" and states no B, scheme or T for it (§3A 7.1).
 - q = 1/N (CE1) or the minimum-variance portfolio (CE2).
 
 **Conflicts the record must show:**
 - μ comes only from S9;
 - the Monte Carlo alternative inherits F-3;
+  - *[2026-12-02]* The paper names Monte Carlo methods but does not define them. The parametric option (B3-3) is an interpretation (§3A 7.4).
 - λ is calibrated at S11;
 - q maps onto the anchor slot (S4.10), and an asset with qᵢ = 0 is excluded permanently.
 
@@ -695,11 +698,174 @@ Section 6's verification status does not depend on T-20b.
 |---|---|---|
 | BP-1 | p. 487 | The MV solution is printed without the budget constraint (the printed weights sum to 1.32); "(1)" should read "(2)" |
 | BP-2 | eq. (5) | Jorion's shrinkage intensity lacks the factor T |
-| BP-3 | pp. 489, 496 | The bootstrap is "without replacement"; rows versus cells unspecified |
+| BP-3 | pp. 489, 496 | The bootstrap is "without replacement"; rows versus cells unspecified *[2026-12-02]* Pages re-read against page images 2026-11-24; deferred (S414-OD-16, E-6; §3A 7.4). |
 | BP-4 | eq. (8) | The second-order term lacks ½ (ratio 0.502) |
 | BP-5 | §5, p. 510 | "Superior" is unsupported: no standard errors; r chosen after the fact (`INFERENCE`; Memmel is a candidate source, not checked) |
 | BP-6 | p. 491 | Printed "− ln N"; the algebra under eq. (1) gives "+ ln N". The optimiser is unchanged |
 | BP-7 (candidate, `INFERENCE`) | Figure 2, p. 497 | Point C (equal weight) reproduces exactly from Michaud's Table 2.1 means and standard deviations and Table 2.4 correlations (1997 manuscript; source inventory §27): σ 3.459, mean 1.1675. Point A (MV, λ = 0.06) does not reproduce under long-only, budget-only or unconstrained MV; the long-only optimum (σ 2.725, mean 1.152, CE 0.9290) dominates the printed A (2.599, 1.131; CE 0.928). Either A is not optimal on these inputs or it used unstated constraints (scratch, 2026-11-17). Pursued only under Option B |
+
+---
+
+## 3A. Section 7: the worked example (S414-D12, Option A)
+
+*Recorded 2026-12-02 under S414-D12 (Option A) and S414-OD-16 (2026-12-01). A paper-based walk through the research lane: no admission, evaluation or new script (6.8).*
+
+### 7.1 The candidate record
+
+- **Candidate:** EQ-AG-4 (S414-D13). Bera & Park (2008), eqs. (21)–(22), p. 496: minimise Σᵢ πᵢ ln(πᵢ/qᵢ) subject to π′m̂ − (λ/2)π′Σ̂π ≥ Ĝ⁻¹(r), π ≥ 0 and 1′π = 1. The paper defines Ĝ as the empirical distribution function of the resampled utilities ξ (p. 497).
+- **Identity, re-verified** (`VERIFIED-SOURCE`, read on 2026-11-24 against page images of the owner's PDF, sha256 06ccf9f46738cdb5…):
+  - eq. (19) computes each resample's optimum with the resampled moments m̃(b), Σ̃(b);
+  - eq. (20) evaluates it with the original m̂, Σ̂;
+  - eqs. (21)–(22) are the problem above (p. 496).
+- **Lane:** the research lane (ADR-0024 §1). The method-library status is EXTRACTED (`S4_EQUATION_REGISTER.md` EQ-AG-4). Lane state: see 7.5.
+- **ANG-10:** resolved by S414-D13 (`ANG_ISSUES_REGISTER.md` ANG-10). ANG's Shannon-entropy form with a Sharpe floor (p. 10) is a different method with its own ID; EQ-AG-4 is Bera & Park's form. Nothing further changes here.
+- **Relation to (12)–(13):** Bera & Park's preliminary (12)–(13) is their nearest form to ANG's, and they set it aside (p. 493; D13, as recorded 2026-11-17; p. 493 was not re-read in this step).
+- **BP-1 … BP-6:** as recorded in 6.9 and in `ANG_ISSUES_REGISTER.md`, with their handling unchanged.
+  - BP-3's pages (489 and 496) were re-read against the page images on 2026-11-24 (7.4).
+  - BP-1, BP-2, BP-4, BP-5 and BP-6 stand as recorded on 2026-11-22; they were not re-read in this step.
+  - BP-7 is pursued only under Option B, which was not chosen.
+- **Further source facts** (`VERIFIED-SOURCE`, page images, 2026-11-24):
+  - The paper's §2.3 (pp. 489–490) reviews Michaud's resampled efficient portfolio. The paper does not say that its own method builds on it.
+  - "Monte Carlo" is named (pp. 486, 496) but not defined. The only procedure specified draws from the empirical distribution F̂(R) (pp. 495–496).
+  - The illustration reports 500 statistically equivalent portfolios (Figure 2, p. 497) and a kernel density of ξ from 500 data points (p. 498).
+  - The paper never writes "B = 500", and it states no B, resampling scheme or sample length T for the illustration. Reading 500 as the number of resamples is an `INFERENCE`.
+
+### 7.2 Derivations
+
+**Setting:**
+- U(π) := π′m̂ − (λ/2)π′Σ̂π on the long-only simplex Δ, with λ > 0 and Σ̂ ⪰ 0, and U* := max over Δ of U;
+- u(b) := U(π̂(b)), the utility at the original moments of resample b's optimum (eqs. (19)–(20)), and ū := max over b of u(b);
+- C(θ) := {π ∈ Δ : U(π) ≥ θ}, and π*(θ) := the minimiser of CE(π, q) := Σᵢ πᵢ ln(πᵢ/qᵢ) over C(θ), with 0 ln 0 = 0;
+- F_q := {π ∈ Δ : πᵢ = 0 for every i ∉ supp(q)}, and U_q* := max over F_q of U.
+
+**Assumptions:**
+- **A-1.** d′Σ̂d > 0 for every nonzero d with 1′d = 0. Then U is strictly concave on Δ and its maximiser π_MV is unique.
+- **A-2.** supp(π_MV) ⊆ supp(q). Then U_q* = U*.
+- **A-3 (Slater).** For the θ in question, some π° ∈ F_q has U(π°) > θ.
+
+Each derivation states which assumptions it uses.
+
+1. **Convexity and uniqueness** (uses Σ̂ ⪰ 0 only).
+   - CE is +∞ at every π ∈ Δ \ F_q, because πᵢ > 0 with qᵢ = 0. It is finite, continuous and strictly convex on F_q, since x ↦ x ln x is strictly convex.
+   - U is concave, so C(θ) is convex and compact.
+   - Hence π*(θ) exists and is unique if and only if C(θ) ∩ F_q ≠ ∅, that is, if and only if θ ≤ U_q*. Under A-2 this is θ ≤ U*. ∎
+2. **A non-binding threshold returns q.** If U(q) ≥ θ, then π*(θ) = q.
+   - q ∈ C(θ), and CE(π, q) ≥ 0 with equality only at π = q (Gibbs' inequality). ∎
+3. **Interior weights** (uses A-3).
+   - **Every weight on supp(q) is positive.** Suppose π*ᵢ = 0 for some i ∈ supp(q).
+     - Let π_ε := (1 − ε)π° + εq. For small ε > 0 it lies in F_q, has full support on supp(q), and satisfies U(π_ε) > θ, by continuity.
+     - Along π(t) := π* + t(π_ε − π*), every point is feasible, by convexity.
+     - The one-sided derivative of CE at t = 0 contains the term (π_ε,ᵢ − 0)(ln 0 − ln qᵢ + 1) = −∞. So CE decreases for small t > 0, contradicting optimality.
+     - Hence π*ᵢ > 0 for every i ∈ supp(q).
+   - **The weights are an exponential tilting of q.** On the relative interior of F_q, CE is differentiable. Slater's condition gives multipliers η ≥ 0 and ν with
+     ln(π*ᵢ/qᵢ) + 1 = η(m̂ − λΣ̂π*)ᵢ + ν for i ∈ supp(q), and η(U(π*) − θ) = 0.
+     So π*ᵢ = qᵢ·exp(η(m̂ − λΣ̂π*)ᵢ)/Z, with Z normalising.
+   - The tilt is implicit, because π* appears on both sides. η = 0 exactly when the threshold does not bind, which is derivation 2. ∎
+4. **Shift invariance.** Replace every return by Rₜ + a·1 (a scalar a), keep the same resample draws, and use a scheme under which each resample's mean shifts by a and its covariance is unchanged. Resampling dates or cells of the shifted data, or a parametric scheme located at the shifted mean with the same draws, all qualify.
+   - On Δ, π′(m + a1) = π′m + a, so each π̂(b) is unchanged and each u(b) shifts by a.
+   - Hence Ĝ⁻¹(r) shifts by a.
+   - U shifts by a on Δ, so C(θ), and with it π*, are unchanged. ∎
+   - This holds for identical draws only; it is not a statement about distributions.
+5. **The MV limit** (uses A-1 and A-2).
+   - (i) **u(b) ≤ U* for every b,** because π̂(b) ∈ Δ.
+   - (ii) **The θ-limit.** Take θ ↑ U*. Each π*(θ) exists (derivation 1 with A-2) and lies in C(θ). Any limit point π̄ has U(π̄) ≥ U*, by continuity, so π̄ = π_MV under A-1. By compactness, π*(θ) → π_MV.
+   - (iii) **The limit in terms of r.**
+     - With the generalised inverse Ĝ⁻¹(r) := min{x : Ĝ(x) ≥ r}, Ĝ⁻¹(r) = ū for every r > (B − 1)/B. So the limit as r → 1 is **π*(ū), not π_MV**.
+     - The two coincide if and only if ū = U*, that is, by A-1, if and only if some π̂(b) = π_MV. Whether that happens depends on the run.
+     - Under literal resampling "without replacement" every resample is a permutation of the sample. Then m̃(b) = m̂, Σ̃(b) = Σ̂, every u(b) = U*, θ = U* for every r, and π* = π_MV: the method collapses to MV (§4, row "Section 7, Option A").
+   - (iv) **If A-2 fails** (possible for CE2, whose q may have zero weights): for θ ∈ (U_q*, U*], C(θ) ∩ F_q = ∅, and the problem has no finite solution. ∎
+
+### 7.3 Relations to PC-B7, PC-B4 and PC-B3
+
+**Penalty form** (`VERIFIED-DERIVATION`, from derivation 3).
+- If η > 0, the KKT conditions of derivation 3 are those of maximising U(π) − (1/η)·CE(π, q) over F_q.
+- By D.7, CE(π, q) = ½(π − q)′Q⁻¹(π − q) + O(‖π − q‖³) with Q := diag(q), for qᵢ > 0.
+- So, locally, EQ-AG-4 is MV utility with a quadratic penalty toward q in the Q⁻¹ metric.
+
+**PC-B7 (anchored EPO; EQ-EPO-3 and EQ-ANC-1 in `S4_EQUATION_REGISTER.md`).**
+- **Derivation** (`VERIFIED-DERIVATION`, algebra): EPO^a(w) = Σ_w⁻¹μ̃/γ maximises x′μ̃ − (γ/2)x′Σ_w x, which equals (1 − w)[x′s − (γ/2)x′Σ̃x] − (wγ/2)(x − a)′V(x − a) + (wγ/2)a′Va. That is MV utility with a penalty toward the anchor in the V metric.
+- **Connection:** both shrink an MV solution toward an anchor, and q maps onto the anchor slot (6.9).
+- **Differences:**
+  - the metric is Q⁻¹ = diag(1/qᵢ) against V = diag(σᵢ²);
+  - CE is not quadratic beyond second order, and it keeps πᵢ > 0 on supp(q);
+  - EQ-AG-4's strength is set by θ, against B7's w from S47-D2;
+  - B7 also shrinks correlations in Σ_w.
+- **Classification:** overlapping, not conflicting (`INFERENCE`).
+- **Implications:**
+  - An anchor with zero weights narrows EQ-AG-4's universe (qᵢ = 0 excludes asset i permanently, 6.9) but not B7's.
+  - Near-duplicate proposals would both count in the centroid until S414-OD-7 is decided after S4.16.
+
+**PC-B4 (resampled efficient frontier; `S4_MVO_FAMILY.md` l. 206–231; EQ-REF-1).**
+- **Shared ingredient:** resampled optima evaluated with the original inputs. The paper reviews this in §2.3 (pp. 489–490), and its own eqs. (19)–(20) use it.
+- **Differences:**
+  - B4 averages rank-associated portfolios, whereas EQ-AG-4 uses only the distribution of the resampled utilities to set θ;
+  - B4 optimises along a frontier, whereas EQ-AG-4 uses a single λ.
+- **Under B3-3**, EQ-AG-4's simulation step coincides with EQ-REF-1's step 1 (`INFERENCE`).
+- **Large-T limit** (`VERIFIED-DERIVATION`, given B3-3 with i.i.d. draws, B fixed, A-1 and A-2; it uses the strong law of large numbers and Berge's maximum theorem, standard results whose candidate sources are not checked):
+  - m̃(b) → μₑ and Σ̃(b) → Σ almost surely, so π̂(b) → π_MV and u(b) → U*;
+  - hence θ → U* for every r, and π* → π_MV, by derivation 5(ii).
+  - B4 shows the same limit numerically: long simulated samples approach MV (`S4_EQUATION_REGISTER.md` l. 458).
+- **Classification:** complementary, with shared infrastructure (`INFERENCE`).
+
+**PC-B3 (robust mean–variance; `S4_MVO_FAMILY.md` l. 178–204).** Four distinctions are kept apart:
+1. **Decision mechanism.** B3 takes the worst case over its uncertainty sets. EQ-AG-4 evaluates at point estimates, with uncertainty entering only through θ.
+2. **Declared risk objects.** B3 declares RO-8 (`S4_RISK_DEPENDENCIES.md` l. 106). EQ-AG-4 would declare the run's μₑ and Σ by ID, that is RO-1 or RO-2 (D2, D16).
+3. **Upstream data the specifications permit to be shared:**
+   - μ as CMA-based means (`S4_MVO_FAMILY.md` l. 187);
+   - RO-8 on excess returns "as RO-1" (`S4_RISK_DEPENDENCIES.md` l. 87);
+   - COV-7, which can feed RO-8, RO-1 and RO-2 (l. 174).
+
+   Sharing is permitted, not required.
+4. **Whether a particular implementation uses identical realised inputs:** not established (`OPEN`).
+
+No equivalence between EQ-AG-4 and B3 is known, and none is claimed (`OPEN`).
+- **Classification:** complementary in mechanism (`INFERENCE`).
+- **Grouping:** the same point as for B7 applies, for S4.16.
+
+### 7.4 BP-3: the resampling scheme (deferred)
+
+**What the paper states** (`VERIFIED-SOURCE`, page images, 2026-11-24):
+- p. 489 (in its review, §2.3): T observations drawn B times "without replacement", using bootstrap;
+- p. 495: a random sample of size T from F̂(R);
+- p. 496: "T × N" samples drawn B times from F̂(R), by bootstrap or Monte Carlo methods.
+
+Whether rows or cells are drawn is unspecified, and Monte Carlo is not defined.
+
+**Consequence:** the literal reading collapses the method to MV (7.2, derivation 5(iii)).
+
+**Alternatives, recorded and not chosen:**
+
+| Option | Generating distribution | Consequence |
+|---|---|---|
+| B3-0 | The literal "without replacement" (p. 489); cell-wise draws (a literal reading of p. 496's "T × N") | Not viable: either every u(b) = U* and the method collapses to MV, or the cross-asset covariance is destroyed |
+| B3-1 | Dates with replacement under EQ-SCN-1 (S412-D6): rows of the standardised history, scaled by S10's σ and located at S9's μ | T is defined. μ uncertainty comes from bootstrapping history, contrary to the D12 line if that line governs |
+| B3-2 | Block bootstrap of the same | As B3-1. The block length has S10 as its authority |
+| B3-3 | Parametric: R ~ N(μₑ, Σ) i.i.d., T rows, the moments re-estimated | Matches PC-B4's convention (S47-D5). Treating it as one of the paper's "Monte Carlo" methods is an `INFERENCE`. It inherits F-3: T is undefined for EWMA or shrinkage Σ until S10/S11 define T_eff |
+| B3-4 | μ uncertainty from S9's declared forecast-error model; Σ̃ held or re-estimated | Follows the D12 line. No S9 model exists yet |
+
+**The D12 question.** Does the S414-D12 lead line (record l. 481: μ uncertainty from a declared S9 forecast-error model rather than from bootstrapping history) govern EQ-AG-4, and so require B3-4? `OPEN`.
+
+**Disposition** (S414-OD-16, E-6, 2026-12-01):
+- BP-3 and the D12 question are deferred: first to S9 (the forecast-error model) and S10/S11 (T_eff, block length; λ at S11), then to the owner.
+- A deferral is a disposition, not a resolution.
+- Whichever scheme is chosen will interpret or depart from the paper's text, and that departure will be recorded when BP-3 is decided.
+
+**B, the number of resamples:** a declared parameter, with the owner or an ADR as its authority (`OPEN`). The paper states none (7.1).
+
+### 7.5 Lane state and open items
+
+- **Lane state:** not SPECIFIED. SPECIFIED waits for BP-3 (6.8). VERIFIED is blocked on source data (6.8).
+- **Method-library status:** EXTRACTED, unchanged.
+- **Scope:** no admission, evaluation or new script (6.8).
+- **Open items, each with its destination:**
+  - λ: S11 (S2 O7; ADR-0018);
+  - the authority of r: `OPEN`;
+  - μ only from S9;
+  - BP-3 and the D12 question: deferred to S9 and S10/S11, then the owner (7.4);
+  - B's authority: the owner or an ADR;
+  - T_eff: S10, S11;
+  - q in the anchor slot, with the permanent exclusion when qᵢ = 0: S4.10 (6.9);
+  - A-2 under CE2: checked per run (derivation 5(iv)).
 
 ---
 
@@ -716,9 +882,14 @@ Section 6's verification status does not depend on T-20b.
 | Canonical configuration form; exactness flag; code names; ε_dup's name; contract versions | S4.20 | Until the canonical form is adopted, D8(b)'s reordering claim and S414-OD-14's tie rule stay conditional |
 | Mapping of final-portfolio constraints onto risky mixes; reporting of soft constraints | S4.20 (D1) | `INFERENCE`: minimum-position and lot-size rules are non-convex; written as hard risky-mix constraints, they exclude PC-E2. S4_PLAN's S4.20 row lists their support as a candidate contract field |
 | Lane `VERIFIED` entry condition; reason codes | S4.20 (ADR-0029; ADR-0030) | — |
-| Section 7, Option A | Next S4.14 step | The owner picks the resampling scheme (BP-3): dates with replacement, a block bootstrap, or a parametric simulation (inherits F-3). "Without replacement" only permutes dates, leaves the sample moments unchanged and makes every resampled utility identical (`VERIFIED-DERIVATION`). BP-7 is pursued only under Option B |
+| Section 7, Option A | Next S4.14 step | The owner picks the resampling scheme (BP-3): dates with replacement, a block bootstrap, or a parametric simulation (inherits F-3). "Without replacement" only permutes dates, leaves the sample moments unchanged and makes every resampled utility identical (`VERIFIED-DERIVATION`). BP-7 is pursued only under Option B *[2026-12-02]* Recorded in §3A. BP-3 deferred to S9 and S10/S11, then the owner (S414-OD-16, E-6). |
 | T-6 validity fixtures | Before T-6 is written | The fixtures for rows 1a–9 (revision 5) exist only in the previous main chat's transcript, kept outside the repository; the derivations once pending are written in Appendix D |
-| Verification | After Section 7 | Scratch V-1 … V-11, then `verification/s414_adversarial_diversifier.py`; tests of record T-1 … T-26 and the T-6 positive-variance tests (§6.7.3); none has run |
+| Verification | After Section 7 | Scratch V-1 … V-11, then `verification/s414_adversarial_diversifier.py`; tests of record T-1 … T-26 and the T-6 positive-variance tests (§6.7.3); none has run *[2026-12-02]* Reduced by S414-OD-16 (E-1 … E-5, E-8): the scratch V-list on C0/C1 fixtures. The tests of record T-1 … T-26 and the T-6 positive-variance tests go to S4.23 (E-9). The script is created only with the owner's Step C approval. |
+| S4.14 exit (S414-OD-16, E-0) | The owner, after Steps A–C | DONE when Section 7 is recorded (§3A); every open choice is listed with its destination; the reduced scratch check passes; and `verification/s414_adversarial_diversifier.py` reproduces its reviewed numbers. Basis: S4_PLAN's S4.14 Exit, "Contracts defined; open choices listed" |
+| Routed by S414-OD-16 (E-1, E-2, E-3, E-8, E-9) | S4.23, with S4.20; X-D4-L2 after S8's solver contract | Exact subproblem certification for C2 and C3; level-2 (X-D4-L2) end-to-end runs; V-6; the emulated V-9 codes (1b, 7 at level 2, 9, 10, 11); the tests of record T-1 … T-26, the T-6 positive-variance tests, and CERTIFIED under D8(j) |
+| BP-3 and the D12 question (S414-OD-16, E-6) | Deferred: S9 and S10/S11, then the owner | A disposition, not a resolution (§3A 7.4). EQ-AG-4 stays EXTRACTED |
+| B, the number of resamples | The owner or an ADR | The paper states none (§3A 7.1) |
+| ε_Σ, the Σ-distance tolerance of D8(f) | Scratch: ε_Σ := ε_dup, a declared test parameter (S414-OD-16, E-5). D8(f): `OPEN` | — |
 | Shared μₑ and Σ per problem and run: implementation contract | S4.20 (method contracts: inputs consumed by ID); S8 (run orchestration); 04 §1 (run manifest) | **Settled by owner decision S414-D2 (2026-11-17):** every consumer of a problem in a run uses the same μₑ and Σ, identified by ID. **Open, implementation only:** how the μₑ and Σ artefact IDs are assigned (content-addressed identity, S2 l. 35–36; S4_TAXONOMY §10), bound once per problem and run, recorded by each consumer, and checked, and how a mismatch is reported. ADR-0027 D3 (PROPOSED) states the one-model rule for the risk model (Σ, scenarios, factor model), not for μₑ |
 | Lane runs in other users' installations | G8a (S8 architecture) | **Owner decision 2026-11-17: the owner authorises them** (ADR-0014; ADR-0017) |
 | AI-assisted development | G8a, Developer Architecture Brief | **Proposal, not decided:** a developer requirement next to DR-1 … DR-11: tests built from specifications and primary sources (judge ≠ author, RQ-56), provenance and licence check at review, pinned dependencies, no repository or personal data sent to external services beyond an agreed policy |
@@ -734,10 +905,10 @@ Section 6's verification status does not depend on T-20b.
 | Tests of record | **None has run**: T-1 … T-26 (with T-15, T-20a; T-20b now specified by S414-OD-12) and the T-6 positive-variance tests |
 | Scratch, 2026-10-31 (previous main chat; scripts not kept) | P2 (two prototype enclosures, one prototype refusal); F1–F3 (exact feasibility in T-15); H1 (seed ordering); V3b (operational error ≤ 1.7 × 10⁻¹⁸ in 88 cases, one environment); carried forward: N1–N9, M1–M9, Q1–Q6, R1–R6, with R2's labels superseded by P2 |
 | Scratch, 2026-11-17 (kept outside the repository with the owner's answers) | (1) Single start versus multi-start, synthetic N = 3, k = 0.75 for illustration only, exact SCP over a grid: in two cases the tangency start ended on a smaller peak (f = 0.0065 against 0.0156; 0.0084 against 0.0090). (2) Bera & Park Figure 2 from Michaud's Tables 2.1 and 2.4 (1997 manuscript): point C reproduced exactly, point A not (BP-7). (3) `s413_risk_dependencies.py` on a copy of the repository with the S414-D16 line and the S414-OD-11 note applied: PASS, counts unchanged. That copy used the draft label "S4.14 D16"; with the final text, which cites S414-D16, the checker's count of decision IDs found elsewhere rises from 32 to 33 and its other counts are unchanged (rerun on a copy with this package, 2026-11-22) |
-| Derived and written out (`VERIFIED-DERIVATION`; Appendix D, 2026-11-20, corrected 2026-11-22) | D.1 bounds on the minimum variance; D.2 D4's correspondence, primal, dual and level 3, and (e) the support rule of D8(h) and (i) and (A4); D.3 the D8(c) bounds; D.4 D8(a) ascent and D8(d) start outcomes; D.5 D7's drag; D.6 fixtures F1, F2, F4 (exact); D.7 BP-4; D.8 Lemma C, common points and the shear bound; D.9 completeness within C₃. Scratch checks: `derivation_checks.py` (11 checks, all passing) and the audit's `audit_checks.py` (112 assertions on X1–X7, T11-1 … T11-9 and the root-isolation regressions R1–R7, exact except three grid comparisons, which are numerical consistency only; all passing, 2026-11-22, after the repair of its root isolation found in the final review of the same day), both kept outside the repository |
+| Derived and written out (`VERIFIED-DERIVATION`; Appendix D, 2026-11-20, corrected 2026-11-22) | D.1 bounds on the minimum variance; D.2 D4's correspondence, primal, dual and level 3, and (e) the support rule of D8(h) and (i) and (A4); D.3 the D8(c) bounds; D.4 D8(a) ascent and D8(d) start outcomes; D.5 D7's drag; D.6 fixtures F1, F2, F4 (exact); D.7 BP-4; D.8 Lemma C, common points and the shear bound; D.9 completeness within C₃. Scratch checks: `derivation_checks.py` (11 checks, all passing) and the audit's `audit_checks.py` (112 assertions on X1–X7, T11-1 … T11-9 and the root-isolation regressions R1–R7, exact except three grid comparisons, which are numerical consistency only; all passing, 2026-11-22, after the repair of its root isolation found in the final review of the same day), both kept outside the repository *[2026-12-02]* §3A 7.2, derivations 1–5, and 7.3's penalty form, B7 identity and large-T limit. |
 | Derived, not independently verified | Carried from revision 7: validity and termination of R-1 and R-2; A1's proximity inequality; A2's single feasibility determination; Tier 2 values not lower bounds; the N = 2 rule beyond its step 2 (step 2 is in Appendix D.2(e)); the ensemble algebra. Rechecked in the read-only audit of 2026-11-21 (outside the repository); not written out here |
-| Source claims checked | CPython `math.fsum`: the documentation (3.9 and current) and the 3.9 source comment in `Modules/mathmodule.c`, read 2026-11-21 (D8(b)) |
-| Source claims not rechecked | Neumaier & Shcherbina, Jansson, Rockafellar, Bonnans & Shapiro, Jobson–Korkie and Memmel (candidate sources, not checked); Bera & Park's eqs. (21)–(22), p. 496, as the source identity of EQ-AG-4 (D13): as stated in revision 7 (6.9) and not re-read against the source since, so unverified (no `VERIFIED-SOURCE` tag); the comparison of the Michaud manuscript's Tables 2.3–2.4 with the 2008 book's values in `verification/s47_resampled_frontier.py` (source inventory §27): not rechecked against the source, `OPEN` |
+| Source claims checked | CPython `math.fsum`: the documentation (3.9 and current) and the 3.9 source comment in `Modules/mathmodule.c`, read 2026-11-21 (D8(b)) *[2026-12-02]* Bera & Park pp. 486, 489–490, 495–498 (eqs. (17)–(22), Figures 2–3), against page images of the owner's PDF (sha256 06ccf9f46738cdb5…), 2026-11-24 (§3A 7.1). |
+| Source claims not rechecked | Neumaier & Shcherbina, Jansson, Rockafellar, Bonnans & Shapiro, Jobson–Korkie and Memmel (candidate sources, not checked); Bera & Park's eqs. (21)–(22), p. 496, as the source identity of EQ-AG-4 (D13): as stated in revision 7 (6.9) and not re-read against the source since, so unverified (no `VERIFIED-SOURCE` tag); the comparison of the Michaud manuscript's Tables 2.3–2.4 with the 2008 book's values in `verification/s47_resampled_frontier.py` (source inventory §27): not rechecked against the source, `OPEN` *[2026-12-02]* Bera & Park's eqs. (21)–(22) are now checked (row above). |
 
 **Prototype evidence (revision 7, scratch, wording kept).** Scratch R2, rerun as P2 under these labels: an unreviewed prototype of D8(i) returned a *prototype enclosure (scratch)* on two fixtures. On the common problem the interval width was 1.1 × 10⁻³⁷, with an arc-stationary maximiser; on M1 it was 2.3 × 10⁻³⁶, with a maximiser on edge y = 0. Each interval lay above an independent dense-sweep lower bound by at most 2.4 × 10⁻⁷. The prototype returned a *prototype refusal (scratch)* on N5, for ND1. This shows that the proposed steps can be executed, and that they agree with an independent lower bound on these exact decimal inputs. It does not show that the prototype is correct, that the procedure is complete (that rests on a derivation), or that the ND2, ND4, non-zero-shear, closed-ellipse or double-root branches work, since none was exercised. It shows nothing about binary64 inputs, and it is not a certificate under D8(j).
 
@@ -746,6 +917,7 @@ Section 6's verification status does not depend on T-20b.
 ## 6. Changes
 
 - 2026-11-22: created under S414-OD-15 (owner authorisation), with the derivations (Appendix D), the two D8(i) corrections (owner, 2026-11-20), the corrections from the read-only audit of 2026-11-21 (owner instruction, 2026-11-22: D8(i) step 7's positive-nappe filter, (A4) in C₂ and C₃, Lemma C, the step-1 class check, the no-valid-α outcome, the T-10 and T-11 fixtures, D8(b)'s summation and `math.fsum` attribution, D5, D14 and T-15 wording, Appendix D numbering and references to committed material only), the dated S4.13 line (S414-D16) and RO-2 note (S414-OD-11), the RQ-09 note (S414-D10), the taxonomy note on re-entry (D10 follow-up), the C-08 correction note, the S4_PLAN, equation-register, issues-register and source-inventory entries, and the CHANGELOG entry.
+- 2026-12-02: Section 7 recorded (§3A) under S414-D12 (Option A) and S414-OD-16 (2026-12-01); dated notes in the status line, §1, §2, 6.9, §4 and §5; EQ-AG-4 register notes; ANG issues BP-3 note; S4_PLAN note; CHANGELOG entry.
 
 ---
 
