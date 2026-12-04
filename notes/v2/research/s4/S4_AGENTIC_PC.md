@@ -895,6 +895,7 @@ Whether rows or cells are drawn is unspecified, and Monte Carlo is not defined.
 | AI-assisted development | G8a, Developer Architecture Brief | **Proposal, not decided:** a developer requirement next to DR-1 … DR-11: tests built from specifications and primary sources (judge ≠ author, RQ-56), provenance and licence check at review, pinned dependencies, no repository or personal data sent to external services beyond an agreed policy |
 | Solver contract | S8 (consolidation §4) | Primal point, multipliers for every constraint with sign conventions and cones, residuals, status, the dual objective D4 level 2 needs; a projection onto the second-order cone; an exact repair per linear W class |
 | E-3 admission route | S4.21/G4 (HANDOFF §6 item 14) | D9 and D11 |
+| PC-E2 at the CIO stage (owner decision ESC-2, 2026-12-02) | S4.16 (report contents); S12 (CIO protocol) | PC-E2 stays a weight candidate. The CIO also receives a deterministic contrast report: f, the assets driving the distance, the Sharpe ratio given up relative to the floor, the 6.5 blend diagnostic and the CRO report. Shown, never imposed as a constraint (6.5). Basis: ANG pp. 19–20 (RQ-16) |
 
 ---
 

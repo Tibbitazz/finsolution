@@ -10,6 +10,7 @@
   - r1, 2026-10-08 (`37f81df`): D3 = one authoritative risk model per declared horizon per run, used by every PC method and the CRO.
   - r2, 2026-10-08 (owner review question: "should the risk estimation depend on the PC method, not one universal estimate applied to all?"): D3 split into **method-specific construction risk models** and **one common reference risk model per horizon for evaluation**. Evidence added: RMT cleaning by universe size (`S4_ANG_BASELINE.md` §13.3, Appendix C). **Withdrawn:** the owner had asked for an opinion, not a change.
   - r3, 2026-10-08 (**owner decision: Option A**): one authoritative risk model per problem (universe × horizon × risk object); estimator chosen by the risk role on a pre-registered risk-accuracy test; method-internal regularisation stays in the methods; CRO sensitivity report.
+  - r4, 2026-12-02 (**owner decision ESC-5**): D4 point 4 added, agent-requested analyses; a Consequences line. No other content changed.
 
 ## Basis labels
 **[SRC]** cited source (scope stated) · **[AD]** architecture decision · **[GR]** governance rule · **[DEF]** deferred to the named stage · **[DER]** derivation or simulation, with location.
@@ -78,6 +79,12 @@ The owner requires that agents learn and evaluate portfolio-construction methods
    - shown with their sampling uncertainty.
 2. They are **never** evidence for methodological admission (ADR-0025) and never a Method-Library selection criterion.
 3. **[SRC]** ANG pp. 2, 14, 22: the agentic pipeline "cannot be cleanly backtested". Scope: applies to the agentic layer. Deterministic method backtests are possible but carry the overfitting risk quantified in D7.
+4. **[GR] Agent-requested analyses (r4; owner decision ESC-5, 2026-12-02).** An agent may request a backtest or drawdown analysis from a registered deterministic tool, by a declared specification (method, window, universe, costs). The tool runs it in code on point-in-time data under the S7 protocol.
+   - Every request is logged and counted per agent and run, and the count is shown with the results, so that specification search stays visible.
+   - Results carry the labels of point 1 and the limits of point 2. They may support narrative, reviews and bounded choices (05 R1); they never enter a calculation as a free number.
+   - Code written by an agent does not run (consistent with S414-OD-9).
+   - **[SRC]** ANG p. 23: agents call quantitative methods that are estimated and evaluated with out-of-sample backtests; the new leakage risk sits in the agentic layer. Scope: supports code-run analyses requested by agents; it does not address request counting, which is **[GR]**.
+   - **[DEF]** The tool set, the counting unit and any limits → S7, S8.
 
 ### D5 — Declared units for beliefs and risk [AD]
 1. Every CMA and risk artefact declares:
@@ -115,6 +122,7 @@ The owner requires that agents learn and evaluate portfolio-construction methods
 - S4.16/S4.17: candidate cards and diagnostics carry in-sample labels and uncertainty, and a risk-model sensitivity line (risk and weights under at least one alternative admissible estimator).
 - S4.20 contract fields: currency, hedging, horizon and return-convention fields.
 - S8: promotion pipeline (replay, shadow, promote, rollback); error-correlation measurement; no global auto-deploy path.
+- S8 (r4): a registered analysis tool for agent requests, with a request log and counts (D4 point 4).
 - S17: thresholds and margins.
 
 ## Revisit trigger

@@ -1,5 +1,13 @@
 # Changelog — notes/v2
 
+## 2026-12-04 — Owner decisions ESC-1 … ESC-6 recorded (branch `stage/s04-method-library`)
+
+- Owner decisions ESC-1 … ESC-6 (2026-12-02, "All recommended" on the six questions of the engine summary check): ESC-1 a horizon grid for CMAs; ESC-2 a contrast report on PC-E2 for the CIO; ESC-3 assessor and assessed on different LLM families; ESC-4 what an agent learns from; ESC-5 agent-requested analyses and agent-supplied evidence; ESC-6 a model tier and token budget per role. Terms confirmed: "monoculture" and "contamination".
+- `research/OPEN_QUESTIONS.md`: dated annotations on RQ-08, RQ-10, RQ-12, RQ-16, RQ-22, RQ-34 and RQ-56; status line.
+- `decisions/ADR-0027-ang-adaptation-learning-risk-units.md` (PROPOSED): r4, D4 point 4 (agent-requested analyses) and a Consequences line.
+- `research/s4/S4_PLAN.md`: S4.15 and S4.16 scope notes. `research/s4/S4_AGENTIC_PC.md` §4: an open item for ESC-2.
+- Unchanged: 05 R1 and layer 1, ADR-0027 D3, ADR-0026, and the scope of S4.14 Step B.
+
 ## 2026-12-02 — S4.14 Section 7 recorded; exit decided (branch `stage/s04-method-library`)
 
 - Owner decision S414-OD-16 (2026-12-01, one session): S4.14's exit definition and remaining scope (E-0 … E-10, option A each). Step C needs separate approval; BP-3 is deferred to S9 and S10/S11, then the owner.
