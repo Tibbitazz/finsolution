@@ -1,5 +1,15 @@
 # Changelog — notes/v2
 
+## 2026-12-06 — S4.14 Step C: the verification script (branch `stage/s04-method-library`)
+
+- The owner approved Step C at the Step B review (2026-12-05; S414-OD-16, E-0), on Step B's run 2 (2026-12-04, after the owner's corrections C-1 … C-3 of that day), with V-8's report amended on 2026-12-06 by the owner's ruling D-B6-3 (b). Step B's scripts, outputs and report stay outside the repository.
+- New `research/s4/verification/s414_adversarial_diversifier.py`: restates the Step B fixtures inline with provenance, derives the offline exact constants twice, reruns the reference solver D8(a)–(f) on C0/C1 and the V-list (V-1 … V-12, V-6 EXCLUDED), prints the Step B report's tables again and compares every output, verdict and table with the reviewed values embedded in it, by sha256; any difference is a FAIL. It refuses optimised Python and writes no files. Run on 2026-12-06 in the reviewed environment: PASS, 109 comparisons. The cross-environment tolerance stays `OPEN`. Nothing is CERTIFIED; no test of record has run.
+- `research/s4/S4_AGENTIC_PC.md`: dated notes in the status line, §4 (Verification; S4.14 exit; the numerical safety margin row) and §5, and a §6 line.
+- `research/s4/verification/README.md`: S4.14 entry. `research/s4/S4_PLAN.md` S4.14 row: status note.
+- S4.14 stays IN PROGRESS: DONE is the owner's decision (E-0). From the Step B review: F-2 ruled 2026-12-06 (D-B6-2 (a): no change in Step B; noted for S414-OD-10 in record §4); O-1 ruled 2026-12-06 (D-B6-3 (b): V-8 also reports near-binding bounds within ε_x = 10⁻⁶; reporting only) (record §4).
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, with output identical to the run at `2340881`. Its `assert`/`-O` exposure stays open (follow-up, approved for after S4.14): under `python3 -O` its final assert is removed, so a failed check would not stop it.
+- Unchanged: the S4.14 specification and decisions (§2, §3, §3A), Appendix D and the S4.13 checker.
+
 ## 2026-12-04 — Owner decisions ESC-1 … ESC-6 recorded (branch `stage/s04-method-library`)
 
 - Owner decisions ESC-1 … ESC-6 (2026-12-02, "All recommended" on the six questions of the engine summary check): ESC-1 a horizon grid for CMAs; ESC-2 a contrast report on PC-E2 for the CIO; ESC-3 assessor and assessed on different LLM families; ESC-4 what an agent learns from; ESC-5 agent-requested analyses and agent-supplied evidence; ESC-6 a model tier and token budget per role. Terms confirmed: "monoculture" and "contamination".
