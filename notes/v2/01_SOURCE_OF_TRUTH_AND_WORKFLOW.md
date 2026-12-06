@@ -87,5 +87,7 @@ Example: `[S0][ADR-0001..0011] Establish v2 governance framework`.
 - Repository: `github.com/Tibbitazz/finsolution`, default branch `main`.
 - `ENGINE_V1/` (local R code and notes) is **not** a Git repository and is
   therefore not part of the source of truth.
-- S0 is prepared on branch `stage/s0-governance` and is pushed and merged only
-  on owner approval at gate G0.
+- Each stage is prepared on its branch `stage/sNN-<slug>` and merged to `main`
+  only on owner approval at its gate (§3); the merge commit is tagged
+  `gate-GNN`. The current stage is stated under "Current position" in the
+  [README](README.md).
