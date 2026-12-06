@@ -1,5 +1,12 @@
 # Changelog — notes/v2
 
+## 2026-12-06 (latest) — `main` corrections merged (PR #5) and merged back; HANDOFF notes (branch `stage/s04-method-library`)
+
+- On the owner's authorisation, `fix/main-corrections-2026-10-29` (`9be2d34`; C-01, C-06, C-12, 4.3 and 4.4 of 2026-10-29) was pushed and opened as PR #5. The owner then authorised the merge, made with a merge commit: `main` = `fb43852` (parents `dcce874`, `9be2d34`).
+- `main` was merged back into this branch as `0c075ac`. The only conflict, this file, was resolved by keeping this branch's entries and inserting `main`'s 2026-10-29 entry (9 lines, byte-identical) in date order. `01_SOURCE_OF_TRUTH_AND_WORKFLOW.md`, `facts/README.md` (now 83 records, 81 facts), `research/S3_FINDINGS.md` and `research/S3_REGISTRY_ARCHITECTURE.md` take `main`'s version; `facts/no_wrappers.yaml` was already identical. The S4.13 checker's output is unchanged.
+- `HANDOFF.md`: dated notes only, in §2.4, §3.1 (the fix-branch paragraph; rows `c90ff3a`, `0c075ac` and this commit; the refresh row named `1417edc`), §3.3, §5, §6 items 22 and 33, §9, the repository lines, the owner-authorisation table and §12.2–§12.3.
+- Left as they are: the worktree `finsolution-main-fixes` and the remote branch `fix/main-corrections-2026-10-29` (the owner decides whether to remove them); §6 item 29, the 2027 tax-fact re-check after the December adoption.
+
 ## 2026-12-06 (later) — S4.13 checker: explicit failure exit (branch `stage/s04-method-library`)
 
 - `research/s4/verification/s413_risk_dependencies.py`: the final `assert not errors, …` is replaced by `if errors: sys.exit(…)` with the same message, and `import sys` is added, as approved on 2026-11-22 (proposal (ii), after S4.14). Under `python3 -O` or `PYTHONOPTIMIZE` the `assert` was skipped, so a failing check printed PASS and exited 0. One docstring line records the change. Nothing else in the checker changed.
