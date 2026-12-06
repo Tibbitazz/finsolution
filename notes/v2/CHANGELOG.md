@@ -1,5 +1,11 @@
 # Changelog — notes/v2
 
+## 2026-12-06 (later) — S4.13 checker: explicit failure exit (branch `stage/s04-method-library`)
+
+- `research/s4/verification/s413_risk_dependencies.py`: the final `assert not errors, …` is replaced by `if errors: sys.exit(…)` with the same message, and `import sys` is added, as approved on 2026-11-22 (proposal (ii), after S4.14). Under `python3 -O` or `PYTHONOPTIMIZE` the `assert` was skipped, so a failing check printed PASS and exited 0. One docstring line records the change. Nothing else in the checker changed.
+- Tested on copies of HEAD with one injected error (a citation of a nonexistent ADR): before the fix, normal Python exited 1 and `-O` printed PASS and exited 0; after it, normal Python, `-O`, `-OO` and `PYTHONOPTIMIZE=1` each exit 1 with the error list. Without the injection, the output under normal Python and `-O` is identical to the run before the fix.
+- `research/s4/verification/README.md`: dated note on the S4.13 entry. `HANDOFF.md` §6 item 39: done.
+
 ## 2026-12-06 (later) — HANDOFF refreshed to 2026-12-06 (branch `stage/s04-method-library`)
 
 - Owner request (2026-12-06): refresh the handoff after S4.14 closed, then commit and push. Only `HANDOFF.md` and this file changed.

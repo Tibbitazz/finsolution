@@ -21,8 +21,11 @@ plus the facts behind two minimum-data entries (sample-covariance rank; regressi
 invariance in LP form, and the distribution-free single-asset bound.
 Mutation tests (2026-10-20, 2026-10-24) show what it cannot detect: a consistent wrong object mapping, a cutoff added
 beside "No threshold set", a wrong tag from the vocabulary, wrong content, an edited §6.1 number (the F-1 values
-are this script's constants, not parsed from the text). Run: python3 s413_risk_dependencies.py"""
+are this script's constants, not parsed from the text). Run: python3 s413_risk_dependencies.py
+A failure exits with status 1 through sys.exit, also under python3 -O or PYTHONOPTIMIZE (2026-12-06; until then the
+final check was an assert, which optimised Python skips)."""
 import re
+import sys
 import warnings
 from pathlib import Path
 import numpy as np
@@ -307,7 +310,8 @@ if abs(rf * np.sqrt(1 - b) - .0089) > 1e-4: err('F-1: distribution-free bound di
 for w in W[:50]:
     if not (-Z[np.argsort(-Z @ w)[-kq:]].mean(0) <= Z.std(0) / np.sqrt(1 - b)).all(): err('F-1: Cauchy-Schwarz tail bound violated'); break
 
-assert not errors, 'S4.13 registry check failed:\n  - ' + '\n  - '.join(errors)
+if errors:
+    sys.exit('S4.13 registry check failed:\n  - ' + '\n  - '.join(errors))
 cnt = lambda rows, col: {v: sum(r[col] == v for r in rows) for v in sorted({r[col] for r in rows})}
 kinds = cnt([{'K': 'CONDITIONAL' if COND.match(r['Kind']) else r['Kind']} for r in estimators], 'K')
 print(f"PASS S4.13 registry: {len(in_scope)} method records (from headings; {len(out_of_scope)} S4.14 roles excluded) in "
