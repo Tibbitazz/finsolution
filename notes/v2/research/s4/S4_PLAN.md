@@ -504,7 +504,7 @@ S8a: Developer Architecture Brief ─► developer feedback ─► architecture 
 S4:  S4.0 ─ S4.1/4.2 (SYNC-1) ─ S4.3 (SYNC-2) ─ S4.4–4.10 (SYNC-3) ─ … ─ S4.16–18 (SYNC-4) ─ S4.19–20 (SYNC-5) ─ … ─ G4 (SYNC-6)
 ```
 
-- **Developer Architecture Brief** (no stack prescribed):
+- **Developer Architecture Brief** (no stack prescribed): *[2026-12-06]* written as one document, `../s8/S8_DEVELOPER_ARCHITECTURE_BRIEF.md` (DRAFT; content approved by the owner 2026-12-06):
   - ANG is the investment-process baseline;
   - deterministic calculations run in code;
   - specialist agents operate over structured deterministic outputs;

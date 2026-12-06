@@ -1,5 +1,13 @@
 # Changelog — notes/v2
 
+## 2026-12-06 (brief) — Developer Architecture Brief written (branch `stage/s04-method-library`)
+
+- Owner request (2026-12-06): after batch B-1, write the Developer Architecture Brief (HANDOFF §6 item 1). Owner decisions that day: "Approve content"; it lives on this branch under `research/s8/`; it goes to the developer together with the S8 UX lead, after the owner's review of that lead (§6 item 23).
+- New: `research/s8/S8_DEVELOPER_ARCHITECTURE_BRIEF.md` (DRAFT). One document from S4_PLAN §I, prescribing no stack or product: what the engine is; the principles; R1–R8, I-1 … I-9 and what not to build in code; layers, roles and objects; DR-1 … DR-11 and later design inputs (ESC-3, ESC-5, ESC-6; ANG review R-6 … R-8; §6 items 36 and 37), labelled interface-only or proposal; the sync map; a **proposed** developer-readiness matrix (READY / INTERFACE ONLY / NOT READY) and core/module boundary, which ADR-0022 requires and which G8a fixes; S8a and the foundation slice; change control; reading path and handover set.
+- `research/s4/S4_PLAN.md` §I: a dated pointer to the brief. `HANDOFF.md`: §3.1 row; §3.3 row; §5 (S8 row and recommended order item 5); §6 items 1 and 23; §10.1 row; §10.5 item 1; §10.10 row.
+- The brief summarises; the documents it cites govern (01 §2). It accepts no DR item and changes no decision.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, output identical to the run at HEAD.
+
 ## 2026-12-06 (B-1) — ANG review set recorded (branch `stage/s04-method-library`)
 
 - Batch B-1 of HANDOFF §6 item 38: the ANG review of 2026-12-04 (a side-session review of ANG's 2 Dec 2026 webinar deck and Q&A, ten linked pages and repositories, and seven papers), settled by the owner on 2026-12-04 ("Yes record this, with the recommendation option 1 for point 6-7", plus the direction on Norwegian sources).
