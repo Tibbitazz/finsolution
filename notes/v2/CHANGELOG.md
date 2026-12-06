@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-12-06 — S4.14 DONE (branch `stage/s04-method-library`)
+
+- The owner checked the four E-0 items (S414-OD-16) against `S4_PLAN.md`'s S4.14 row and accepted S4.14 as DONE on 2026-12-06 (S414-OD-17). The exit check found two open choices without a destination, and the owner gave each one: the authority of r (Section 7's quantile level) is decided together with BP-3 and the D12 question (S9 and S10/S11, then the owner); ε_Σ in D8(f) is settled at S4.16, with the duplicate grouping rule and metric (S414-OD-7). The exit check is kept outside the repository.
+- `research/s4/S4_AGENTIC_PC.md`: status line (REVIEWED; S4.14 DONE); §2 row S414-OD-17; dated notes in 7.5 and §4 (the S4.14 exit row; the ε_Σ row); a §6 line.
+- `research/s4/S4_PLAN.md` S4.14 row: DONE 2026-12-06. `research/s4/S4_METHODS_OUTLINE.md`: Section 2 note and tracker row. `research/s4/verification/README.md`: S4.14 entry status.
+- DONE admits nothing, certifies nothing and runs no test of record. The lane stays below SPECIFIED, EQ-AG-4 stays EXTRACTED and ADR-0027 stays PROPOSED. The record's status label is mapped to 01 §5 at G4 (HANDOFF §6 item 27).
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, with output identical to the run at `766cce4`.
+- Unchanged: the S4.14 specification and its earlier decisions, Appendix D, the verification scripts and the S4.13 checker.
+
 ## 2026-12-06 — S4.14 Step C: the verification script (branch `stage/s04-method-library`)
 
 - The owner approved Step C at the Step B review (2026-12-05; S414-OD-16, E-0), on Step B's run 2 (2026-12-04, after the owner's corrections C-1 … C-3 of that day), with V-8's report amended on 2026-12-06 by the owner's ruling D-B6-3 (b). Step B's scripts, outputs and report stay outside the repository.

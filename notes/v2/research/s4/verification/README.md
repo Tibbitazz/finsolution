@@ -101,7 +101,7 @@
   | Script | Proves | Use |
   |---|---|---|
   | `s4ren_multifactor_reference.py` | Synthetic: parent-weighted z, ±3 truncation, available-signal mean, re-z (P-R1); centring-invariant active exposure (P-R2); missing-signal dispersion 1.55× at k = 1 vs 6 (P-R3); EQ-MAP-5 = closed form, invariant to scaling and shifts, not to monotone transforms (P-R4); alpha eating z/ω² vs z/ω (P-R5); timing rules, per-model bounds [0.4×, 2.0×], effective number 3.6/3.32/2.58 (P-R6); factor-momentum and factor-of-factors examples, 50/25/25 ensemble (P-R7); market-similarity embargo and burn-in: first forecast 143 months after data start (108 re-scored), 24 Jun 2002 + 143 months = May 2014 (P-R8) | Reference composite; EQ-MAP-5; REN-D3 … REN-D5 |
-- *[2026-12-06, S4.14]* **Adversarial Diversifier (PC-E2): reproduction of the Step B verification** (`S4_AGENTIC_PC.md`; DRAFT; Step C of S414-OD-16, on the owner's approval at the Step B review):
+- *[2026-12-06, S4.14]* **Adversarial Diversifier (PC-E2): reproduction of the Step B verification** (`S4_AGENTIC_PC.md`; DONE, accepted by the owner 2026-12-06 (S414-OD-17); Step C of S414-OD-16, on the owner's approval at the Step B review):
 
   | Script | Reproduces | Use |
   |---|---|---|
