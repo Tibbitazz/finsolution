@@ -1,5 +1,12 @@
 # Changelog — notes/v2
 
+## 2026-12-06 (later) — HANDOFF refreshed to 2026-12-06 (branch `stage/s04-method-library`)
+
+- Owner request (2026-12-06): refresh the handoff after S4.14 closed, then commit and push. Only `HANDOFF.md` and this file changed.
+- Commits the uncommitted refresh of 2026-10-30, with its later additions (2026-11-07: §6 item 35 and a §9 row; 2026-11-13: the §7 verdicts and a §9 row), and its CHANGELOG entry. Applies the deferred edits F (2026-11-15: §7) and J (dated 2026-11-22: §5; §6 items 0, 24, 25, 31 and new 36–37; §8; §9; §10.7; §10.10; §11.14) with their own scripts, as rehearsed on 2026-11-22 (owner: "Include F and J (Recommended)").
+- The 2026-12-06 layer: header; §2.4 (durable drafts); §3.1 rows `df03e9b` … this refresh; §3.2 (ADR-0027 r4); §3.3 (RQ-59/60, new S4 files, 33 scripts); §5 status and recommended order; §6 items 1, 24, 25, 29, 31, 32, new items 38–41 and a resolved list; §9 paths; §10.1, §10.2, §10.3, §10.5, §10.7, §10.10; §11.6, §11.7; new §12.
+- No specification, ADR, methodology or decision changed.
+
 ## 2026-12-06 — S4.14 DONE (branch `stage/s04-method-library`)
 
 - The owner checked the four E-0 items (S414-OD-16) against `S4_PLAN.md`'s S4.14 row and accepted S4.14 as DONE on 2026-12-06 (S414-OD-17). The exit check found two open choices without a destination, and the owner gave each one: the authority of r (Section 7's quantile level) is decided together with BP-3 and the D12 question (S9 and S10/S11, then the owner); ε_Σ in D8(f) is settled at S4.16, with the duplicate grouping rule and metric (S414-OD-7). The exit check is kept outside the repository.
@@ -74,6 +81,12 @@
 - `research/OPEN_QUESTIONS.md`: RQ-59 (factor-regression views and fixed factor outputs) and RQ-60 (interactive views, including 3D, with the PCA conditions) added DEFERRED; RQ-12 annotated (Damodaran lead, S4.15); RQ-19 annotated (paper-trading venue, S13f); status line.
 - `HANDOFF.md` §6 row 35 and a §9 path row are added to the uncommitted handoff refresh of 2026-10-30 and are committed with it (owner: "Not yet" to committing that refresh).
 - No specification, ADR, methodology or S4.14 change.
+
+## 2026-10-30 (later) — HANDOFF refreshed after the repository audit (branch `stage/s04-method-library`)
+
+- Owner request: a fully updated handoff before answering audit Section 6 per item. Only `HANDOFF.md` and this file changed.
+- Header and binding rule (branch-accepted ADRs); §2.2 notation rule (ADR-0029); §2.4 tooling (the `main` fix worktree, splitting commits, shell pitfalls, raw page text); §3.1 rows `18db5ff` … `a529048` and the `main` fix branch `9be2d34`; §3.2 ADR-0029, ADR-0030; §3.3 facts count, RQ-57/RQ-58 and S4 file rows; §5 status and recommended order; §6 items 0, 5, 24, 25 updated, new items 31–34, resolved list for 2026-10-29/30; §7 Bera & Park and the side-session verdicts; §8 floor, SCP, probe and Bera & Park rows; §9 paths; §10.2, §10.7, §10.8 (lane exits), §10.10; §11 title, §11.6, §11.7, §11.12 note.
+- New §11.13 (the audit: objective, disputed points, sequence, findings and decisions, the C-09 question, disclosed assistant errors including the RQ-37/RQ-09 citation in ADR-0030), §11.14 (the S4.14 decision set D1 … D16 with recommendations and alternatives, verification plan V-1 … V-11, worked-example options, Bera & Park source issues BP-1 … BP-5), §11.15 (the data-proxy research side session; proposals P-1 … P-4 pending).
 
 ## 2026-10-30 — Repository audit, Section 5: ADR-0029 and ADR-0030 accepted (branch `stage/s04-method-library`)
 
