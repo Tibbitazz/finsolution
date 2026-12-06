@@ -2,10 +2,11 @@
 
 **Document status:** ACCEPTED as registry v1 (G3, 2026-10-01); physical format provisional (S6b/S8) · Policy: [03_FACTS_REGISTRY_POLICY.md](../03_FACTS_REGISTRY_POLICY.md) · Contract: [S3_REGISTRY_ARCHITECTURE.md §1](../research/S3_REGISTRY_ARCHITECTURE.md) · Evidence: [S3_FINDINGS.md](../research/S3_FINDINGS.md)
 
-These are provisional registry records verified on 2026-10-01. They are
+These are registry v1 records, accepted at G3 (verified on 2026-10-01 unless a record states a later
+`verified_on`); only their physical format is provisional (S6b/S8). They are
 public, independently verifiable facts (class B). No personal data belongs
 here. Pension saving (ADR-0020) and wealth tax (ADR-0021) are out of scope
-and must not be added. 82 records.
+and must not be added. 83 records (81 facts; two have a second version).
 
 | File | Domain | Content |
 |---|---|---|

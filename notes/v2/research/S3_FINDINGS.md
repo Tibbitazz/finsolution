@@ -58,6 +58,10 @@ never rewrite historical ones.
 | Credit deduction (general) | Same income, same year, assessed and paid, similar tax; cap = Norwegian tax on that income; treaty-rate limit; 5-year carry-forward within category; claim in tax return (time limits sktl. § 16-25) | In force | Skatteetaten "Double taxation"; Skatte-ABC U-20-4.16, U-20-4.20 | V-full | verified |
 | Exit tax | Shares, fund units, ASK; NOK 3 m basic deduction; 12-year rule; payment options | From 20 Nov 2024 | Skatteetaten "Exit tax" | V-full | verified |
 
+*[2026-10-29]* ASK eligible holdings: the registry record `no.wrapper.ask.eligible_holdings@2`
+(2026-10-25) governs. Eligibility depends on the issuer's EEA domicile, not on an EEA listing;
+the "ASK — eligible holdings" row keeps the G3 wording.
+
 **Removed from the S3 draft (ADR-0021, owner scope decision):** wealth-tax
 threshold, wealth-tax rates, valuation discounts, and the NOU 2026:9
 wealth-tax proposal. These were provisional records and never accepted, so

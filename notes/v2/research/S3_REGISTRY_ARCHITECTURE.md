@@ -1,6 +1,6 @@
 # S3 — External-fact registry architecture
 
-**Document status:** STABLE (accepted at G3, 2026-10-01) · **Proposed decision:** ADR-0019 · **Companions:** [S3_FINDINGS.md](S3_FINDINGS.md), [S3_SYNTHETIC_FIXTURES.md](S3_SYNTHETIC_FIXTURES.md), [S3_G3_PACKAGE.md](S3_G3_PACKAGE.md), provisional records in [../facts/](../facts/)
+**Document status:** STABLE (accepted at G3, 2026-10-01) · **Decision basis:** ADR-0019 (ACCEPTED at G3) · **Companions:** [S3_FINDINGS.md](S3_FINDINGS.md), [S3_SYNTHETIC_FIXTURES.md](S3_SYNTHETIC_FIXTURES.md), [S3_G3_PACKAGE.md](S3_G3_PACKAGE.md), registry v1 records in [../facts/](../facts/) (physical format provisional, S6b/S8)
 
 **Scope.**
 - S3 establishes external facts and their provenance.
