@@ -32,7 +32,7 @@ Paths are given relative to these roots. Local files are not copied into the rep
 
 | Source | Status | Location / identity | Maps to |
 |---|---|---|---|
-| Ang, Azimbayev & Kim, *The Self-Driving Portfolio*, version dated 21 Sep 2026, 40 pp | AVAILABLE | DOC/Portfolio Optimization/Self-Driving Portfolio.pdf (identical copy inside the owner-supplied zip) | All architecture; S4.1 |
+| Ang, Azimbayev & Kim, *The Self-Driving Portfolio*, version dated 21 Sep 2026, 40 pp *[2026-12-04, ANG review V-1: the FAJ version is forthcoming with different exhibit numbering; re-check FinSol's ANG v2 records when it is published (§28)]* | AVAILABLE | DOC/Portfolio Optimization/Self-Driving Portfolio.pdf (identical copy inside the owner-supplied zip) | All architecture; S4.1 |
 | Pedersen, Babu & Levine (2021), "Enhanced Portfolio Optimization," *FAJ* 77(2):124–151 — final published version, 30 pp, CC BY-NC-ND | AVAILABLE | RPT/Portfolio Optimization/EPO Full.pdf (= EPO Detailed.pdf, same document); appendix sections present | PC-B6, PC-B7; S4.7, S4.10 |
 | Pedersen, Babu & Levine — author version, 49 pp | AVAILABLE | RPT/Portfolio Optimization/Enhanced Portfolio Optimization.pdf; contains Appendix (pp. 11, 32 ff.) and propositions | PC-B6, PC-B7 (cross-check against the FAJ version) |
 | PBL author code / online supplement | MISSING | Not searched yet | S4.7 |
@@ -427,3 +427,25 @@ Each source arrived as a zip archive and was extracted into its own empty scratc
 |---|---|---|---|
 | Michaud, *Efficient Asset Management: A Practical Guide to Stock Portfolio Optimization and Asset Allocation*, manuscript dated 2 November 1997 (Harvard Business School Press title page; © 1998) | AVAILABLE · **PARTIAL** · pre-publication draft, not the version of record; its page numbers differ from the printed book · read: the ch. 2 data tables (Tables 2.1, 2.3, 2.4) | DOC/Finsol Research Papers/ (zip), 119 PDF pages, `ffbdd57e0920` | Bera & Park's Figure 2 inputs (Option B; BP-7); PC-B4 lineage (the 2008 book governs, S4.4). Whether its Tables 2.3–2.4 match the 2008 book's values in `verification/s47_resampled_frontier.py` has not been rechecked against the source (`OPEN`) |
 | Michaud & Michaud, "Estimation Error and Portfolio Optimization: A Resampling Solution", pre-publication copy © 2007, marked forthcoming in *JOIM* | AVAILABLE · **PARTIAL** · supporting source; largely overlaps the 2008 book (ANG-49) · read: pp. 1–2; structure and named topics only | DOC/Finsol Research Papers/ (zip), 25 PDF pages, `0b4d6d608b8b` | PC-B4 (supporting); S4.14 Section 7 (Bera & Park's relation to B4); S13 (resampled rebalancing) |
+
+## 28. Sources reviewed 2026-12-04 (ANG review; owner uploads; public pages and repositories read via the web, never executed; recorded 2026-12-06)
+
+The side session extracted each owner upload into its own empty scratch folder and read the text; nothing was downloaded and no code was run. The md5 values (first 12 characters) are as the side session recorded them; the copies are not in the repository. Use: the ANG review annotations R-1 … R-22 in `research/OPEN_QUESTIONS.md` (RQ-08, 10, 11, 12, 14, 16, 18, 22, 26, 28, 32, 34, 37, 40, 53, 55, 56, 59) and R-21 in `S4_ACCOUNTABILITY.md` §2.
+
+| Source | Status | Identity (md5) | Maps to |
+|---|---|---|---|
+| ANG webinar deck, 2 Dec 2026 | Practitioner · **PARTIAL** | `839477095849` | V-1 (note on the ANG v2 entry, §1); R-2, R-4, R-9, R-10a |
+| ANG webinar Q&A, 2 Dec 2026 | Practitioner · **PARTIAL** | `a96b344a5d69` | R-1 … R-4, R-6 … R-10b, R-15, R-21 |
+| Zhou et al. 2024 (FinRobot), arXiv 2411.08804 v1 | Practitioner / conference · **DOES NOT FIT** as evidence; patterns only | `435423f4ffa1` | — |
+| Yang et al. 2024 (FinRobot), arXiv 2405.14767 v2 | Practitioner · **DOES NOT FIT** as evidence; one pattern | `3f42c9cd3d8f` | — |
+| Xiao et al. (TradingAgents), arXiv 2412.20138 v7 | Practitioner · **DOES NOT FIT** as evidence; communication and tiering patterns | `d568c37d9f2f` | — |
+| Yu et al. 2024 (FinCon), NeurIPS; arXiv 2407.06567 v3 | Peer-reviewed conference · **PARTIAL**: memory patterns only; its results are not evidence (look-ahead unaddressed) | `344c4589e918` | R-4 |
+| Giglio, Kelly & Xiu 2022, *Annual Review of Financial Economics* | Peer-reviewed survey · **FITS** | `4dfc60c34e21` | R-12, R-13, R-14 |
+| Gu, Kelly & Xiu 2020, *RFS* | Peer-reviewed · **PARTIAL** | `fec37376873d` | R-11 |
+| Chen, Pelger & Zhu, working paper of 12 Aug 2021 | Superseded working paper · **PARTIAL**; obtain the published *Management Science* version before citing | `c2009906f5a8` | R-9, R-11, R-14 |
+| Ten links read via the web, 2026-12-04 | Third-party pages and code | — | Cuneiform post: DOES NOT FIT. FinCon repository: no code. TradingAgents: PARTIAL (R-5). FinRobot: PARTIAL (R-3, R-20). LangGraph and CrewAI: candidates (R-6). AutoGen: excluded (R-6) |
+| SR 26-2, "Revised Guidance on Model Risk Management" (Federal Reserve, OCC, FDIC; 17 Apr 2026; supersedes SR 11-7) | Regulatory guidance · letter read on federalreserve.gov, 2026-12-04; the attachment **to obtain** | — | R-19 |
+| Koijen, Moskowitz, Pedersen & Vrugt (2018), "Carry", *JFE* | **To obtain** | — | R-10b |
+| Norwegian institutions named by the owner (NBIM, Norges Bank, SSB, DNB, Pareto, SpareBank 1 Markets, ABG Sundal Collier, Fondsfinans, Heimdal, Storebrand Asset Management) | Owner direction; register to build at S6 | — | R-22 (RQ-08) |
+
+**To obtain, only with per-item permission:** Turpin et al. 2023; Baldinger 2026; Ang (2014); Agent Market Arena (arXiv 2510.11695); InvestorBench; Chen, Pelger & Zhu (published); Pástor & Stambaugh 2012; Barberis 2000; the SR 26-2 attachment; Koijen et al. 2018.

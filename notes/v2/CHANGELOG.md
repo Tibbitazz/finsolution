@@ -1,5 +1,15 @@
 # Changelog — notes/v2
 
+## 2026-12-06 (B-1) — ANG review set recorded (branch `stage/s04-method-library`)
+
+- Batch B-1 of HANDOFF §6 item 38: the ANG review of 2026-12-04 (a side-session review of ANG's 2 Dec 2026 webinar deck and Q&A, ten linked pages and repositories, and seven papers), settled by the owner on 2026-12-04 ("Yes record this, with the recommendation option 1 for point 6-7", plus the direction on Norwegian sources).
+- `research/OPEN_QUESTIONS.md`: dated research-lead annotations R-1 … R-22 on RQ-08, 10, 11, 12, 14, 16, 18, 22, 26, 28, 32, 34, 37, 40, 53, 55, 56 and 59, and a status-line note. R-20 (TradingAgents and FinRobot functions as tools and skills of existing roles; no new agent) is the owner's decision, Option 1. No new RQ, no ADR, no scope change, no effect on S4.14.
+- `research/s4/S4_ACCOUNTABILITY.md` §2: R-21, persona agents named after real investors are not in roster v0 (owner decision of 2026-12-04; reading confirmed 2026-12-06); status line note.
+- `research/s4/S4_0_SOURCE_INVENTORY.md`: §28 (the deck, the Q&A, seven papers, the ten links, SR 26-2, Koijen et al. 2018, the owner's Norwegian institutions); a V-1 note on the ANG v2 entry.
+- Owner decisions of 2026-12-06 for this batch: R-21 recorded as an owner decision; references to items of later batches (B-2, B-3, B-4) are written out in words with their batch, never as bare labels. Drafting changes: R-10a and R-6 cite ESC-1 and ESC-6 instead of restating them; ADR-0027 L-5 and L-7 are cited by full name; R-12's trial sentence follows S414-D10 (a registered variant is a trial; other runs and looks are recorded and S7 decides on them).
+- `HANDOFF.md`: §3.1 row; §6 item 38 (B-1 done; notes for B-2) and new item 42 (reminders by stage).
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, output identical to the run at HEAD.
+
 ## 2026-12-06 (latest) — `main` corrections merged (PR #5) and merged back; HANDOFF notes (branch `stage/s04-method-library`)
 
 - On the owner's authorisation, `fix/main-corrections-2026-10-29` (`9be2d34`; C-01, C-06, C-12, 4.3 and 4.4 of 2026-10-29) was pushed and opened as PR #5. The owner then authorised the merge, made with a merge commit: `main` = `fb43852` (parents `dcce874`, `9be2d34`).

@@ -1,6 +1,6 @@
 # S4.2b — Accountability layer: role taxonomy, Agent Mandate schema, mandate stubs, responsibility matrix, escalation
 
-**Document status:** DRAFT (S4.2b; candidate fields F20–F21 added 2026-10-07; companion to [ADR-0026](../../decisions/ADR-0026-agent-mandates-and-implementation-authority.md), ACCEPTED 2026-10-08; F20–F21 remain **candidate** fields for S4.20 by owner decision; security-sleeve review note added 2026-10-25, owner decision P6) · **Prepared:** 2026-10-02 · **Basis:** owner decisions D-A … D-E (2026-10-02); ADR-0023; ADR-0024; ADR-0017; 05 R1–R8
+**Document status:** DRAFT (S4.2b; candidate fields F20–F21 added 2026-10-07; companion to [ADR-0026](../../decisions/ADR-0026-agent-mandates-and-implementation-authority.md), ACCEPTED 2026-10-08; F20–F21 remain **candidate** fields for S4.20 by owner decision; security-sleeve review note added 2026-10-25, owner decision P6; *[2026-12-06]* persona agents excluded from roster v0, owner decision of 2026-12-04 (ANG review R-21)) · **Prepared:** 2026-10-02 · **Basis:** owner decisions D-A … D-E (2026-10-02); ADR-0023; ADR-0024; ADR-0017; 05 R1–R8
 
 **Scope:**
 - Structure only. No mandate *values* are decided here unless they follow from an accepted ADR.
@@ -63,6 +63,8 @@
 | Meta / Learning | ANG ("learning") | Propose improvements | Change proposals | Apply material changes (incl. mandates) without approval | Attribution records | Hy, H approval | — | S17 |
 
 **Not in roster v0: a standalone Technical Agent** (owner D-B; ADR-0026 §8.7).
+
+*[2026-12-04, owner decision (ANG review R-21); reading confirmed by the owner 2026-12-06]* **Not in roster v0: persona agents named after real investors** (e.g. Asness, Pedersen, Buffett, Dalio, Druckenmiller). Investment philosophies enter as methods under neutral names (ADR-0026 §8.7; ADR-0009; `research/s8/S8_LEAD_UX_MARKET_FIND_ANALYSIS_2026-10-25.md` §9; and the rule that prompts are rendered from mandates, from the AlphaAgents review of 2026-11-22, batch B-2, HANDOFF §6 item 38). Practitioner evidence: persona agents underperformed objective-specific agents (ANG webinar Q&A Q13).
 
 *[2026-10-25, owner decision P6]* **Security-sleeve review sits in the AC/CMA mandate; no new agent.**
 - **Gap closed:** where an asset class holds a security sleeve (allocation unit "both", RQ-07; the Renshaw construction as the sleeve's method, R-7a), no role reviewed the security-level evidence.
