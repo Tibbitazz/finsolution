@@ -1,6 +1,6 @@
 # S4.0 — Paper acquisition checklist
 
-**Document status:** DRAFT (S4.0 source-access task) · **Prepared:** 2026-10-02 · **Amended:** 2026-10-02 (ABD URL correction; addendum A for accountability/implementation sources; TPA source assessment); 2026-10-07 (ABD 2014 obtained and verified; owner decision D-5 on AQR as TPA specification source; totals updated) · **Basis:** [S4_PLAN.md](S4_PLAN.md), [S4_0_SOURCE_INVENTORY.md](S4_0_SOURCE_INVENTORY.md)
+**Document status:** DRAFT (S4.0 source-access task) · **Prepared:** 2026-10-02 · **Amended:** 2026-10-02 (ABD URL correction; addendum A for accountability/implementation sources; TPA source assessment); 2026-10-07 (ABD 2014 obtained and verified; owner decision D-5 on AQR as TPA specification source; totals updated) · **Basis:** [S4_PLAN.md](S4_PLAN.md), [S4_0_SOURCE_INVENTORY.md](S4_0_SOURCE_INVENTORY.md) · *[2026-12-07]* Accepted with S4.0 (S40-D1). Routes for the remaining items are identified, under the owner-authorised deferral, at the stage that uses each source.
 
 **Scope:**
 - Source access only. No methodology has been reviewed and no equations extracted.

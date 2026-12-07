@@ -1,6 +1,6 @@
 # S4.2 — ANG → FinSol adaptation map
 
-**Document status:** DRAFT for owner review (S4.2; exit = "every ANG element classified; conflicts resolved or escalated"; SYNC-1 with S4.1) · **Prepared:** 2026-10-08 · **Inputs:**
+**Document status:** DRAFT for owner review (S4.2; exit = "every ANG element classified; conflicts resolved or escalated"; SYNC-1 with S4.1) · *[2026-12-07]* **S4.2 DONE** (owner review, S42-D1 … D6; §7): exit criterion met (§6); ADR-0027 amended to r5 and still PROPOSED, its acceptance reviewed at G4; the conflicts it resolves stay escalated to that decision · **Prepared:** 2026-10-08 · **Inputs:**
 - `S4_ANG_BASELINE.md` (S4.1, canonical map);
 - S4_PLAN §B (draft B-1 … B-23, kept as history);
 - ADR-0023 … ADR-0026 (accepted);
@@ -160,6 +160,8 @@ No conflict with accepted S0–S3 content or ADR-0023 … ADR-0026 is introduced
 | D4 | Runtime backtest diagnostics are deterministic, protocol-defined, labelled in-sample, and never admission evidence | B-38 |
 | D5 | Every CMA and risk artefact declares currency, hedging, horizon and return convention; numéraire per RQ-07 | B-31 |
 
+*[2026-12-07]* r5 (§7): D2 point 5 (charter P7: existence, enablement and weight; S42-D4); D3 point 1, CMA-3's equilibrium problem (S42-D6), and point 9, the same μₑ by ID (S42-D5); D5 point 1, total or excess return and the reference rate, and point 5, the investor-specific conversion (S42-D2). Still PROPOSED; the full text is in `decisions/`.
+
 ## 5. Developer-facing summary (SYNC-1)
 
 **Fixed now** (accepted ADRs; build as interfaces):
@@ -185,7 +187,24 @@ No conflict with accepted S0–S3 content or ADR-0023 … ADR-0026 is introduced
 
 | Criterion | Status |
 |---|---|
-| Every element of `S4_ANG_BASELINE.md` classified | §1: B-1 … B-45 (S4_PLAN §B rows retained; new B-24 … B-45) |
-| Conflicts resolved or escalated | §2: C-1 … C-10 statuses; C-11 … C-14 new, with proposed resolutions |
+| Every element of `S4_ANG_BASELINE.md` classified | §1: B-1 … B-45 (S4_PLAN §B rows retained; new B-24 … B-45) *[2026-12-07]* B-1 … B-46 (B-46 added 2026-10-08, S47-D6); checked at the owner review: 46 rows, each classified; every §2.1 stage of the baseline mapped |
+| Conflicts resolved or escalated | §2: C-1 … C-10 statuses; C-11 … C-14 new, with proposed resolutions *[2026-12-07]* Resolved: C-1 … C-4, C-7 … C-10, C-14. Escalated to the ADR-0027 decision at G4: C-5, C-6, C-11, C-12, C-13 (S42-D1) |
 | Issues dispositioned | §3: ANG-01 … ANG-37 |
-| ADR drafted | ADR-0027 PROPOSED |
+| ADR drafted | ADR-0027 PROPOSED *[2026-12-07]* r5, still PROPOSED (S42-D1 … D6) |
+
+## 7. Owner review (2026-12-07): S4.2 DONE
+
+*[2026-12-07]* The owner reviewed this map and ADR-0027 before S4.16 (HANDOFF §6 item 0), one matter at a time, each after an independent assessment.
+
+| ID | Matter | Decision | Recorded in |
+|---|---|---|---|
+| S42-D1 | ADR-0027 disposition | Option C: amended to r5 once matters 2–6 were decided; stays PROPOSED; formal acceptance review at G4, where D1 and D4 points 1–3 get their review and the 31 contingent markers, the S4.13 checker's tripwire and consequential references are reconciled through the existing mechanisms. Meanwhile recorded owner decisions guide Track A; the PROPOSED ADR is not binding as a whole, and recording a decision in r5 approves nothing else. No checker change now | ADR-0027 revision history (r5) |
+| S42-D2 | D5: total/excess return and the reference rate | Option 2a: a sixth declared field (total or excess return; for an excess return, the reference rate), attributed to F-1 and S415-D1; point 5: CMAs are investor-independent (ESC-1), and μ in excess of the investor's cash rate (S46-D1) is a declared, versioned conversion, not a change of belief. Canonical CMA representation, reference rate and conversion method → S9b; fields → S4.20; numéraire → S5 | ADR-0027 D5 points 1 and 5 |
+| S42-D3 | S4.13 F-8 (PC-A5's σ*) | Retained unchanged: S45-D1 settles σ*; which declared problem supplies it depends on b's allocation domain and the problem instances (S5) and is confirmed at S10. P-STRAT not confirmed; F-8 reviewed, not resolved. No change to ADR-0027 or `S4_RISK_DEPENDENCIES.md` | HANDOFF §6 item 0 |
+| S42-D4 | Charter P7 and D2 | Revised Option 4A, after the owner's findings C-1 … C-3 (inconclusive evidence; binding verdicts and exceptions; enablement vs admission): existence, production enablement and weight are separate; continued enablement follows P7 through pre-registered verdicts (supporting enablement, supporting withdrawal, inconclusive), with conditional continuation to a pre-registered decision horizon; "superiority not established" is not inferiority and not by itself a ground for retirement; a valid verdict binds and the owner implements it; validity may be contested on documented grounds; an exception only where the existing framework authorises one, recorded by an accepted ADR; the family floor does not override a valid withdrawal. P7's text unchanged; evaluation object, thresholds, windows and weighting downstream (S7, S12, S17) | ADR-0027 D2 point 5 |
+| S42-D5 | S414-D2 | Option 5a: the same μₑ and Σ by ID per problem and run, with its scope (only inputs a specification uses; each problem's own objects; declared conversions; declared transformations; no silent replacement). ID mechanism → S4.20, S8, 04 §1 | ADR-0027 D3 point 9 |
+| S42-D6 | S4.15 UF-1 | Option 6a, worded "When computing CMA-3": CMA-3 consumes by ID the authoritative Σ of a declared equilibrium problem on the CMA grid, with w_mkt conformable; where that universe differs from a PC problem's, the relationship is declared, never a silent substitution | ADR-0027 D3 point 1 |
+
+- **Exit criterion** ("every ANG element classified; conflicts resolved or escalated"): met (§6). Escalated conflicts keep their destination, the ADR-0027 decision at G4, and are not shown as resolved.
+- **Still PROPOSED:** all of ADR-0027, including D1 (L-1 … L-7), D4 points 1–3 and the rows marked (ADR-0027).
+- **SYNC-1 stays open.** Its S4.1 and S4.2 parts are complete; the checkpoint completes when S4.2b's requirements are met (`S4_ACCOUNTABILITY.md` is DRAFT, its review outstanding; S4_PLAN §G).

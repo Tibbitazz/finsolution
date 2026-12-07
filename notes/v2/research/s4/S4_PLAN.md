@@ -257,9 +257,9 @@ No conflict found with accepted S1–S3 content. The registries, Policy Statemen
 ### C.2 Step checklist (sequential)
 | Step | Title | Status |
 |---|---|---|
-| S4.0 | Source and artefact inventory | DONE — awaiting owner review |
-| S4.1 | Full ANG architectural reconstruction | DRAFTED 2026-10-08: `S4_ANG_BASELINE.md` (page-cited; verified V-1 … V-8; ANG-28 … ANG-36); awaiting owner review |
-| S4.2 | ANG adaptation map + ANG-baseline ADR | DRAFTED 2026-10-08: `S4_ANG_ADAPTATION.md` (B-1 … B-45; C-11 … C-14) + ADR-0027 PROPOSED; awaiting owner review |
+| S4.0 | Source and artefact inventory | DONE — awaiting owner review · *[2026-12-07]* owner review done: accepted, with an owner-authorised deferral of route identification and acquisition for the remaining missing sources (S40-D1) |
+| S4.1 | Full ANG architectural reconstruction | DRAFTED 2026-10-08: `S4_ANG_BASELINE.md` (page-cited; verified V-1 … V-8; ANG-28 … ANG-36); awaiting owner review · *[2026-12-07]* owner review done: accepted (S41-D1) |
+| S4.2 | ANG adaptation map + ANG-baseline ADR | DRAFTED 2026-10-08: `S4_ANG_ADAPTATION.md` (B-1 … B-45; C-11 … C-14) + ADR-0027 PROPOSED; awaiting owner review · *[2026-12-07]* **DONE** (owner review, S42-D1 … D6; `S4_ANG_ADAPTATION.md` §7): exit criterion met; ADR-0027 amended to r5 and still PROPOSED, acceptance reviewed at G4 (S42-D1); conflicts C-5, C-6, C-11 … C-13 escalated to that decision; SYNC-1 stays open: S4.1 and S4.2 parts complete, S4.2b (`S4_ACCOUNTABILITY.md`) DRAFT, its review outstanding |
 | S4.2b | Accountability layer (ADR-0026) | DRAFTED 2026-10-02 — `S4_ACCOUNTABILITY.md`; completes with S4.2 |
 | S4.3 | Method taxonomy | REVIEWED 2026-10-08: `S4_TAXONOMY.md` (six kinds; type catalogue; identity and versioning; inventory pass F-1 … F-10); owner confirmed O-1 … O-4; SYNC-2 material for the developer |
 | S4.4 | ANG PC source map | **DONE 2026-10-08** (owner confirmed): `S4_PC_SOURCE_MAP.md` (all 22 SOURCE LOCATED; 18 governing sources in hand; PC-C3, PC-D2, PC-D3 SOURCE REVIEWED; ANG-13 resolved; ANG-38 … ANG-42); `S4_SOURCE_REVIEWS_2026-10-08.md`; `verification/s44_*.py`; 4 BI items outstanding |
@@ -487,7 +487,7 @@ Columns: **Entry** · **Work** · **Sources** · **Computation** · **Output** �
 
 | Sync | After | Developer receives | Developer can then |
 |---|---|---|---|
-| SYNC-1 | S4.1/S4.2/S4.2b | Canonical ANG pipeline, agent roles, authority boundaries, adaptation map; **Agent Mandate concept, downstream extensions and services, Decision Records (interface only)** | Shape module boundaries and orchestration so the roles stay separable (no monolithic "investment AI") |
+| SYNC-1 | S4.1/S4.2/S4.2b | Canonical ANG pipeline, agent roles, authority boundaries, adaptation map; **Agent Mandate concept, downstream extensions and services, Decision Records (interface only)** | Shape module boundaries and orchestration so the roles stay separable (no monolithic "investment AI") *[2026-12-07]* Open: S4.1 and S4.2 parts complete (S41-D1; S42-D1 … D6); S4.2b (`S4_ACCOUNTABILITY.md`) DRAFT, its review outstanding |
 | SYNC-2 | S4.3 | Taxonomy of module types (CMA, signal, risk, PC A–E, anchor, benchmark, diagnostics, deliberation, ensemble) | Design registry types and plugin categories |
 | SYNC-3 | S4.9/S4.10 | Signal → belief → PC relationships; anchor/benchmark objects | Model data flows and the benchmark/anchor entities |
 | SYNC-4 | S4.16–S4.18 | PC → CRO → deliberation → CIO information flow and metadata | Design evidence-packet storage, review records, run structure |

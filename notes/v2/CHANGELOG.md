@@ -1,5 +1,17 @@
 # Changelog — notes/v2
 
+## 2026-12-07 (reviews) — S4.0, S4.1 and S4.2 reviews done; ADR-0027 r5 (branch `stage/s04-method-library`)
+
+- The owner's reviews before S4.16 (HANDOFF §6 item 0; recommended order item 3), in one commit, each decision separately identifiable.
+- **S40-D1 (S4.0):** accepted as DONE. Every row has a status; the acquisition-route half of the exit criterion is not fully met, and route identification and acquisition for the remaining missing sources are deferred, by the owner's explicit authorisation, to the stage that uses each source. Nothing acquired; the primary-source requirement is unchanged. The Spinu (2013) row is noted as superseded by §14 (reviewed and reproduced 2026-10-08, `5db675e`). Files: `research/s4/S4_0_SOURCE_INVENTORY.md` (status line; Spinu row), `research/s4/S4_0_ACQUISITION_CHECKLIST.md` (status line).
+- **S41-D1 (S4.1):** accepted as DONE, as the reconstruction of ANG v2 as of 2026-10-08; later dispositions are in the register; FinSol's adaptations are S4.2's. File: `research/s4/S4_ANG_BASELINE.md` (status line).
+- **S42-D1 … D6 (S4.2 and ADR-0027),** recorded in `research/s4/S4_ANG_ADAPTATION.md` §7: S42-D1, ADR-0027 amended to r5, stays PROPOSED, formal acceptance review at G4; S42-D2, D5's total/excess field, the reference rate and the investor-specific conversion (D5 points 1 and 5); S42-D3, F-8 kept with S10, no change to ADR-0027 or S4.13; S42-D4, charter P7 and D2 (D2 point 5); S42-D5, S414-D2 recorded (D3 point 9); S42-D6, UF-1 recorded (D3 point 1). S4.2 DONE: exit criterion met; the escalated conflicts (C-5, C-6, C-11 … C-13) keep the G4 destination. SYNC-1 stays open: its S4.1 and S4.2 parts are complete; S4.2b is DRAFT, its review outstanding.
+- `decisions/ADR-0027-ang-adaptation-learning-risk-units.md`: r5 (revision history; D2 point 5; D3 points 1 and 9; D5 points 1 and 5; three Consequences lines). Status PROPOSED. No other provision changed; D1 and D4 points 1–3 are not approved by this review.
+- Pointers where earlier records noted these rules as missing from ADR-0027: `research/s4/S4_UPSTREAM_INVENTORY.md` UF-1 and UF-5; `research/s4/S4_AGENTIC_PC.md` §4. Status: S4_PLAN rows S4.0, S4.1, S4.2 and SYNC-1. `HANDOFF.md`: §3.1 row; §3.2 (0027); §3.3 rows; §5 (S4 row; recommended order item 3); §6 item 0; §10.10 row.
+- Append-only, with one owner-authorised exception: in ADR-0027 D5 point 1 the fifth field's full stop becomes a semicolon, so that the sixth field follows (S42-D2); ADR-0027 stays PROPOSED.
+- No method admitted or specified; no equation, verified result or verification script changed. The 31 contingent ADR-0027 markers in `S4_RISK_DEPENDENCIES.md` are untouched (reconciled at G4).
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, output identical to the run at HEAD.
+
 ## 2026-12-07 — S4.15 DONE: upstream inventory (branch `stage/s04-method-library`)
 
 - Owner decisions (2026-12-07), recorded in `research/s4/S4_UPSTREAM_INVENTORY.md` §11: S415-D1 content accepted after an independent review, with corrections A-1 … A-5 (C-5 withdrawn), and S4.15 DONE; S415-D2 EI-R2 described in words in §4, recorded by batch B-2, which links back; S415-D3 two relocations (CMA-L1's predictive covariance → S10; SCH-2 → S4.16); S415-D4 no sources downloaded now.

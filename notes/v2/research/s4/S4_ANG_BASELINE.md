@@ -1,6 +1,6 @@
 # S4.1 — ANG v2 architectural baseline: canonical, page-cited reconstruction
 
-**Document status:** DRAFT for owner review (S4.1; exit = owner review; SYNC-1 together with S4.2) · **Prepared:** 2026-10-08 · **Basis:**
+**Document status:** DRAFT for owner review (S4.1; exit = owner review; SYNC-1 together with S4.2) · *[2026-12-07]* **S4.1 DONE** (owner review, S41-D1): accepted as the reconstruction of ANG v2 as of 2026-10-08. Later dispositions of its open items are in `ANG_ISSUES_REGISTER.md`; FinSol's adaptations are S4.2's (`S4_ANG_ADAPTATION.md`), not corrections of this baseline. SYNC-1 stays open: its S4.1 and S4.2 parts are complete (S42-D1 … D6); S4.2b (`S4_ACCOUNTABILITY.md`) is DRAFT, its review outstanding · **Prepared:** 2026-10-08 · **Basis:**
 - ADR-0023 (ANG as the architectural baseline);
 - ADR-0024 (S4 method governance);
 - S4_PLAN §G row S4.1.

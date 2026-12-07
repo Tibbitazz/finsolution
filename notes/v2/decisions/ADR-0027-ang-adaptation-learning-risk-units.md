@@ -11,6 +11,7 @@
   - r2, 2026-10-08 (owner review question: "should the risk estimation depend on the PC method, not one universal estimate applied to all?"): D3 split into **method-specific construction risk models** and **one common reference risk model per horizon for evaluation**. Evidence added: RMT cleaning by universe size (`S4_ANG_BASELINE.md` §13.3, Appendix C). **Withdrawn:** the owner had asked for an opinion, not a change.
   - r3, 2026-10-08 (**owner decision: Option A**): one authoritative risk model per problem (universe × horizon × risk object); estimator chosen by the risk role on a pre-registered risk-accuracy test; method-internal regularisation stays in the methods; CRO sensitivity report.
   - r4, 2026-12-02 (**owner decision ESC-5**): D4 point 4 added, agent-requested analyses; a Consequences line. No other content changed.
+  - r5, 2026-12-07 (**owner decisions S42-D1 … D6**, the S4.2 review): D2 point 5 added, charter P7 for registry methods (S42-D4); D3 point 1, a sentence on CMA-3 (S42-D6), and point 9, the same μₑ by ID (S42-D5); D5 point 1, a sixth declared field (the fifth field's full stop becomes a semicolon), and point 5, the investor-specific conversion (S42-D2); three Consequences lines. Disposition (S42-D1): the ADR stays PROPOSED; its formal acceptance review is at G4, where D1 and D4 points 1–3 are reviewed; recording these decisions approves no other provision. S42-D3 (F-8) changes no text. No other content changed.
 
 ## Basis labels
 **[SRC]** cited source (scope stated) · **[AD]** architecture decision · **[GR]** governance rule · **[DEF]** deferred to the named stage · **[DER]** derivation or simulation, with location.
@@ -61,9 +62,19 @@ The owner requires that agents learn and evaluate portfolio-construction methods
 3. Weak recent performance alone changes the method's **weight** at the CIO stage, not its **existence**.
 4. **Family-coverage floor:** the deliberable set keeps at least one admitted method in each family that the Policy Statement makes eligible. This generalises ANG's "≥ 3 of 5 families" shortlist rule (p. 12) to the registry.
    - **[SRC]** ANG p. 20: the ensemble benefits "precisely from learners that make forecasting errors in uncorrelated dimensions". Scope: motivates diversity preservation; not a proof.
+5. **[GR] Charter P7 for registry methods: existence, enablement and weight are separate (r5; owner decision S42-D4).**
+   - (a) **Existence** follows points 1–2: a method leaves the registry only as `RETIRED`, by ADR.
+   - (b) **Enablement** is production enablement: `PRODUCTION` = admitted, deliberable in context, and enabled by an accepted ADR (02 §D; ADR-0025 §7). Admission and deliberability follow ADR-0025 and need no evaluation evidence. The absence of evidence neither confers enablement nor withdraws an enablement already granted. Continued enablement is subject to charter P7 under (c)–(e).
+   - (c) **Verdicts.** At each pre-registered evaluation point of the S7 protocol, with multiple-testing control, the outcome is classed, by criteria fixed in advance, as evidence supporting continued enablement (the method beats the simple control, RQ-25), evidence supporting withdrawal, or inconclusive. Failing to establish superiority is not inferiority, and adequate power does not make every outcome decisive.
+   - (d) **Inconclusive evidence** allows conditional continuation up to a decision horizon fixed in advance by the protocol. If the method has still not shown by then that it beats the simple control, P7's condition is not met and enablement is withdrawn on that ground. The record says "superiority not established", not "inferior", and that ground is not by itself a reason for retirement under point 2(b).
+   - (e) **Implementation.** A valid withdrawal verdict under (c) or (d) binds. The owner implements it through the instrument that granted the enablement (an accepted ADR; P10); that approval governs the status change and does not invalidate the verdict. A pending status change does not extend production use after a binding withdrawal verdict; its operational handling follows the downstream governance and runtime specifications. The owner may contest a verdict's validity on a documented ground (the protocol was not followed; a data, code or protocol defect): a defective evaluation is corrected under the protocol, and protocol changes apply only to later verdicts (P13). Further evidence is gathered only as the protocol provides. An exception is permitted only where authorised by the existing governance framework and must be recorded through an accepted ADR stating the exception and its reasons. No other override is permitted (cf. 06 §2 rule 6).
+   - (f) **After withdrawal** the method stays registered and admitted, takes no weight in production runs, and continues in governed shadow evaluation (S17). Re-enablement requires passing the same comparison, through the same instrument.
+   - (g) **Weight** among enabled methods follows point 3 and the evaluation axis (L-2): weak recent performance changes weight, not existence or enablement.
+   - (h) **Family floor.** Point 4 protects families against elimination on noise; it does not override a valid withdrawal. If a withdrawal leaves an eligible family without an enabled method, this is reported to the owner through the existing process, and the family stays in shadow evaluation.
+   - **[DEF]** S7: the baseline (RQ-25), the evaluation object (stand-alone or contribution to the ensemble), hypotheses, margins, windows, the decision horizon, power (stated honestly; RQ-26) and multiple-testing treatment. S12, S17: weighting. S17: shadow evaluation, re-enablement mechanics and any status name. P7 for layers and agents is unchanged (RQ-16, RQ-55).
 
 ### D3 — One authoritative risk model per problem per run [AD] (r3, Option A)
-1. The risk role produces **one authoritative risk model per declared problem**: universe (e.g. the asset-class SAA set; a security sleeve) × horizon (e.g. SAA; short horizon) × risk object (Σ; scenarios; factor model). Universe, horizon and the D5 units are mandatory fields. Every PC method addressing that problem consumes it by ID; the CRO, Policy Statement limit checks, candidate cards, Portfolio Map and learning records use the same model. **[SRC]** ANG p. 6 and p. 9: one covariance matrix feeds all PC agents.
+1. The risk role produces **one authoritative risk model per declared problem**: universe (e.g. the asset-class SAA set; a security sleeve) × horizon (e.g. SAA; short horizon) × risk object (Σ; scenarios; factor model). Universe, horizon and the D5 units are mandatory fields. Every PC method addressing that problem consumes it by ID; the CRO, Policy Statement limit checks, candidate cards, Portfolio Map and learning records use the same model. *(r5; S415-D1)* When computing CMA-3, the CMA role consumes by ID the authoritative Σ of a declared equilibrium problem on the CMA grid (ESC-1), with w_mkt conformable with it. Where that universe differs from a PC problem's, the relationship is declared, never a silent substitution of one Σ for another (`research/s4/S4_UPSTREAM_INVENTORY.md` UF-1, UE-4). **[SRC]** ANG p. 6 and p. 9: one covariance matrix feeds all PC agents.
 2. **Estimator selection** is made by the risk role, once per problem, under a protocol fixed in advance (S7), on **out-of-sample risk accuracy** (realised variance of minimum-variance and tracking-error portfolios; robust volatility losses; model confidence set), and re-evaluated on a fixed cadence (S17). Never per run, never per PC method, never on portfolio return outcomes. If candidates are statistically indistinguishable, the simplest is chosen. Record: `research/s4/S4_RISK_MODEL_CHOICE.md`.
 3. **Method-internal regularisation** stays inside each method as its source defines it (EPO correlation shrinkage, Black–Litterman prior, resampling, robust uncertainty sets), with parameters declared and tuned per constraint regime under S7/S11. No PC method receives a tailored risk model. **[SRC]** PBL 2021 pp. 125–127.
 4. **PC agents never choose, test or switch estimators** (specification search; gameable limits; ADR-0026 §4.1).
@@ -71,6 +82,13 @@ The owner requires that agents learn and evaluate portfolio-construction methods
 6. AC-level volatility estimates and correlation rows are evidence only; assembled matrices are symmetrised and projected to the nearest PSD correlation matrix, with the distance reported.
 7. **[DER]** Estimator choice matters greatly in unconstrained and high-dimensional problems and little under long-only bounds, and the ranking depends on the problem (`S4_ANG_BASELINE.md` Appendices B and C; `S4_RISK_MODEL_CHOICE.md` M-1, M-2). Hence per problem, not per method.
 8. **[DEF]** Estimators, windows, eligibility regions and the sensitivity set → S10 (RQ-14); protocol → S7; method parameters → S11.
+9. **[AD] The same expected excess returns (r5; owner decision S414-D2, 2026-11-17, `research/s4/S4_AGENTIC_PC.md` D2).** Point 1's rule also binds μₑ: every consumer of a problem in a run that uses expected excess returns uses the same μₑ (S9's, in excess of the investor's cash rate, S46-D1), identified by ID, as it uses the same Σ. Scope:
+   - it binds only what a consumer's specification uses, and adds no input to a method that uses neither μₑ nor Σ;
+   - a consumer of several problems takes each problem's own objects (e.g. PC-A5);
+   - a consumer whose contract declares another return representation obtains it from the same object by a declared, versioned conversion (D5 points 2 and 5), not by a separate estimate;
+   - views and transformations derived from the authoritative objects (volatilities and correlations read from Σ; method-internal regularisation, point 3) are declared as such; the CRO's sensitivity report (point 5) is shown alongside. No separately estimated μₑ or Σ replaces the authoritative one for the same problem in that run.
+
+   **[DEF]** How the IDs are assigned, bound once per problem and run, recorded by each consumer and checked, and how a mismatch is reported → S4.20, S8, 04 §1 (`research/s4/S4_AGENTIC_PC.md` §4).
 
 ### D4 — Runtime backtest diagnostics [GR]
 1. Backtest statistics used at runtime (candidate cards, metric score, CIO dimensions, ensemble weights) are:
@@ -92,10 +110,12 @@ The owner requires that agents learn and evaluate portfolio-construction methods
    - hedging basis;
    - horizon;
    - arithmetic vs geometric;
-   - nominal vs real.
+   - nominal vs real;
+   - total or excess return, and for an excess return the reference rate *(r5; total or excess: owner decision F-1, 2026-10-28, `research/s4/S4_RISK_DEPENDENCIES.md` §6.1; reference rate: S415-D1, 2026-12-07, `research/s4/S4_UPSTREAM_INVENTORY.md` UF-5)*.
 2. Artefacts on different bases are never combined without an explicit, versioned conversion.
 3. **[DER]** The numéraire changes portfolios (D6: GMV weights are invariant to a NOK/USD change only if every asset's covariance with the exchange rate is equal).
 4. **[DEF]** The engine's computation numéraire is decided at S5 (RQ-07), from `INV.reporting_currency`, `INV.consumption_currencies` and `POL.currency_hedging`.
+5. **[AD] Investor-independent beliefs, investor-specific excess returns (r5; owner decision S42-D2).** CMAs are produced independently of any investor (ESC-1, RQ-12). Where a consumer needs μ in excess of the investor's cash rate (S46-D1: after tax, on the same tax and currency basis as the risky returns), the restatement is a declared, versioned conversion between A.CMA and that consumer (point 2), not a change of belief (`research/s4/S4_UPSTREAM_INVENTORY.md` UE-10, UF-5). **[DEF]** The reference rate A.CMA is stated in, and the conversion method → S9b; the contract fields → S4.20; the numéraire → S5 (point 4).
 
 ## Alternatives considered
 | Option | For | Against |
@@ -121,9 +141,12 @@ The owner requires that agents learn and evaluate portfolio-construction methods
 - S4.13 makes a per-method risk-representation dependency mandatory and registers estimator candidates per problem, with eligibility over (N, q_eff, constraint regime, horizon).
 - S4.16/S4.17: candidate cards and diagnostics carry in-sample labels and uncertainty, and a risk-model sensitivity line (risk and weights under at least one alternative admissible estimator).
 - S4.20 contract fields: currency, hedging, horizon and return-convention fields.
+- S4.20 (r5): a total-or-excess field and a reference-rate field (D5 point 1); the conversion step of D5 point 5.
+- S4.20, S8 (r5): μₑ and Σ consumed by ID per problem and run; binding, recording and mismatch reporting (D3 point 9).
 - S8: promotion pipeline (replay, shadow, promote, rollback); error-correlation measurement; no global auto-deploy path.
 - S8 (r4): a registered analysis tool for agent requests, with a request log and counts (D4 point 4).
 - S17: thresholds and margins.
+- Charter P7 and 02 §D (r5): on acceptance, annotated (not rewritten) to point to D2 point 5. P7's text is unchanged.
 
 ## Revisit trigger
 - S7/S17 evidence that the guardrails block measurably beneficial learning.
