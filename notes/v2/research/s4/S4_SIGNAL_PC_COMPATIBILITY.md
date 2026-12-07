@@ -210,7 +210,7 @@ S4_PLAN §D.1 admits it "only if S4.9 shows it is a distinct, literature-support
 **Decision (S49-D5, 2026-10-18): no new roster item.** The V/V1 compositions are registered as **composition rules**, with four conditions:
 1. **Typed at S4.20** as composition rules: base method, signal variant (SIG-1/SIG-2 and variant), selection fraction or sign rule, and order of operations (a direction rule acts after the engine-level scaling, R-4).
 2. **Fixed per run, never agent-selectable.** Each admitted composition is a separately declared candidate, fixed before the run at S11. A PC agent may not switch momentum conditioning on or off for its method (no specification search; ADR-0026 §4.1, ADR-0027 D3.4 by analogy).
-3. **Duplicate detection.** Compositions sit close to their base method; the S4.16 distance check flags near-duplicate proposals before review and voting.
+3. **Duplicate detection.** Compositions sit close to their base method; the S4.16 distance check flags near-duplicate proposals before review and voting. *[2026-12-07, S416-D2]* S4.16 specifies the flag as co-membership under the declared grouping rule. Near-duplicates are flagged once S414-OD-7 sets a rule beyond exact identity; until then each composition's distance to its base method is shown. Computational verification is at S4.23, empirical evaluation at S7, deliberation consequences at S12. Production use only on authorisation.
 4. **Research-lane constructions are excluded.** The seven R constructions stay in the research lane (S49-D1).
 
 Admitted compositions: A1 × O2 and A2 × O2 (V); A3 × O3 (V); A3 × O2, A1 × O3, A4 × O2, A4 × O3 (V1). Their transfer coefficients in the synthetic test (0.43–0.49) are close to long-only max Sharpe (0.51; §4a).

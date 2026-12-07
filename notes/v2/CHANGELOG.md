@@ -1,5 +1,15 @@
 # Changelog — notes/v2
 
+## 2026-12-07 — S4.16 DONE: CRO diagnostic contract (branch `stage/s04-method-library`)
+
+- **S4.16 DONE 2026-12-07:** the owner's closure decision, on successful post-application verification; the analytical-specification scope is complete. DONE does not establish production readiness, formal approval of the contract at G4, acceptance of ADR-0027, method admission or certification, or tests of record; F-11, S414-OD-7, S4.2b and S4.15b stay open.
+- New: `research/s4/S4_CRO_CONTRACT.md` (DRAFT; at G4 registered for S12, not approved): the contract for the CRO report and candidate card, the funding report, distances and the duplicate interface, the sensitivity line and materiality flag, SCH-2, the PC-E2 contrast report and the Option D packet. §20 records owner decisions S416-D1 … D8, the contract review of 2026-12-07 (corrections C-1 … C-6; Annex B approved as corrected) and the package approval and closure.
+- New: `research/s4/verification/s416_reference_diagnostics.py`: synthetic reference diagnostics, 54 checks PASS; fixture tolerances and the round-off clipping are fixture conventions, not production rules; not a test of record, nothing CERTIFIED. A block in `verification/README.md`.
+- Append-only dated notes: `S4_RISK_DEPENDENCIES.md` l. 146 (the reporting contract for the funding report; F-11 open; the row's markers unchanged) and l. 288 (authority clarification on ADR-0027 D3 point 5), both citing S4.16 and contract sections without decision IDs, so the S4.13 checker's output is unchanged; `S4_AGENTIC_PC.md` (l. 31, 60, 281, 882, 893, and a new line under D8(f)); `S4_EQUATION_REGISTER.md` EQ-AG-1; `S4_SIGNAL_PC_COMPATIBILITY.md` §5 condition 3.
+- Trackers: `S4_PLAN.md` S4.16 row; `S4_METHODS_OUTLINE.md` Section 3 row; `HANDOFF.md` §3.1, §3.3, §5 and §12.5; `README.md` current position (one dated sentence: S4.16 done, S4.17 next); this file.
+- Unchanged: ADR-0027 (PROPOSED); the S4.13 checker and every existing verification script; every existing bracketed status marker (in `S4_RISK_DEPENDENCIES.md`, 37 contingent-marker occurrences on 31 lines); S4.14's construction.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a rehearsal copy and after application: PASS, output byte-identical to the run at `fb16f49`.
+
 ## 2026-12-07 (corrections) — SYNC-1 status and README position corrected (branch `stage/s04-method-library`)
 
 - Two statements left stale by the S4.0–S4.2 reviews (`bf4b079`), corrected on the owner's request. No review reopened; no new architectural or methodological decision.

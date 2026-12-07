@@ -782,7 +782,7 @@ Specification choices decided by the owner 2026-10-18, option (a) in each: S412-
 
 - **Source:** ANG v2 p. 10 (the centroid of the other PC weights; ANG-16); FinSol specification D5–D6.
 - **Canonical:** c = (1/G) Σ_g r_g, the equal-weight mean of the representatives of the G groups of eligible round-0 proposals (D5). Each proposal enters as its risky mix with 1′w = 1, PC-A5 with its base mix b (D6). Research candidates and PC-E2 itself are excluded; failures are excluded with I-2 records, never imputed.
-- **Status:** SPECIFIED (S4.14). Grouping rule and metric: S414-OD-7, after S4.16.
+- **Status:** SPECIFIED (S4.14). Grouping rule and metric: S414-OD-7, after S4.16. *[2026-12-07, S416-D2]* The reporting metrics are declared at S4.16. The grouping rule, metric and τ are S414-OD-7's: specified before S4.23, calibrated at S7.
 
 ## EQ-AG-2 Tracking variance to the centroid (PC-E2 objective)
 
