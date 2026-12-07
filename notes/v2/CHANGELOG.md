@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-12-07 (corrections) — SYNC-1 status and README position corrected (branch `stage/s04-method-library`)
+
+- Two statements left stale by the S4.0–S4.2 reviews (`bf4b079`), corrected on the owner's request. No review reopened; no new architectural or methodological decision.
+- `HANDOFF.md` §10.5 sync table: the SYNC-1 row read "Delivered". A dated note corrects it: SYNC-1 is open; it comes after S4.1, S4.2 and S4.2b (S4_PLAN §H); the S4.1 and S4.2 reviews are done; S4.2b is DRAFT, its review outstanding; ADR-0027 is at r5, still PROPOSED. §3.1: the previous row named `bf4b079`; a row for this commit.
+- `README.md` current position: a dated note says the S4.0–S4.2 reviews are done, S4.14 and S4.15 are done, S4.2b and S4.15b remain drafted with their reviews outstanding, and S4.16 is next.
+- `research/s8/S8_DEVELOPER_ARCHITECTURE_BRIEF.md` §8 sync map (DRAFT, not yet circulated): the same dated correction to the SYNC-1 state.
+- Files: `HANDOFF.md` §10.5 and §3.1, `README.md`, `research/s8/S8_DEVELOPER_ARCHITECTURE_BRIEF.md` §8; this file. Append-only: dated notes only, nothing deleted or replaced. ADR-0027, `S4_RISK_DEPENDENCIES.md` and the verification scripts unchanged.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, output identical to the run at HEAD.
+
 ## 2026-12-07 (reviews) — S4.0, S4.1 and S4.2 reviews done; ADR-0027 r5 (branch `stage/s04-method-library`)
 
 - The owner's reviews before S4.16 (HANDOFF §6 item 0; recommended order item 3), in one commit, each decision separately identifiable.

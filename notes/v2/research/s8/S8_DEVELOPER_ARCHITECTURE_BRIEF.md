@@ -171,7 +171,7 @@ These are requirements Track A has registered for the platform. They are **not a
 
 | Sync | After | You receive | You can then | State (2026-12-06) |
 |---|---|---|---|---|
-| SYNC-1 | S4.1, S4.2, S4.2b | The ANG pipeline, agent roles, authority boundaries, the adaptation map; the Agent Mandate concept, downstream extensions and services, Decision Records (interfaces) | Shape module boundaries and orchestration so the roles stay separable | Delivered. S4.2 and ADR-0027 await the owner's review |
+| SYNC-1 | S4.1, S4.2, S4.2b | The ANG pipeline, agent roles, authority boundaries, the adaptation map; the Agent Mandate concept, downstream extensions and services, Decision Records (interfaces) | Shape module boundaries and orchestration so the roles stay separable | Delivered. S4.2 and ADR-0027 await the owner's review *[2026-12-07]* **Corrected: open.** The owner's reviews of S4.1 and S4.2 are done; S4.2b is a draft, its review outstanding; ADR-0027 is at r5, still PROPOSED, not accepted; its formal acceptance review is at G4 |
 | SYNC-2 | S4.3 | Six kinds, the type catalogue, relations, identity rules | Design registry types and plugin categories | Delivered |
 | SYNC-3 | S4.9, S4.10 | Signal → belief → PC relationships; anchor and benchmark objects | Model data flows and the anchor and benchmark entities | Delivered 2026-10-18 |
 | SYNC-4 | S4.16 – S4.18 | The PC → CRO → deliberation → CIO information flow and metadata | Design evidence-packet storage, review records, run structure | Pending |
