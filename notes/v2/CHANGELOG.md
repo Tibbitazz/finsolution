@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-12-07 — S4.15 DONE: upstream inventory (branch `stage/s04-method-library`)
+
+- Owner decisions (2026-12-07), recorded in `research/s4/S4_UPSTREAM_INVENTORY.md` §11: S415-D1 content accepted after an independent review, with corrections A-1 … A-5 (C-5 withdrawn), and S4.15 DONE; S415-D2 EI-R2 described in words in §4, recorded by batch B-2, which links back; S415-D3 two relocations (CMA-L1's predictive covariance → S10; SCH-2 → S4.16); S415-D4 no sources downloaded now.
+- New: `research/s4/S4_UPSTREAM_INVENTORY.md` (REVIEWED; inventory only). §1 the dependency structure (exit criterion "Dependency structure fixed"): a flow, edges UE-1 … UE-10 with sources, and the S4 / S9 / S10 split. §2 CMA-1 … CMA-7, the third-party code's formulas and fixes, leads CMA-L1 … L6, the evidence panel's candidate columns, non-equity classes. §3 combination and judge (RQ-12 stays `OPEN`). §4 the horizon grid HG-1 … HG-9 (ESC-1), proposed validity ranges (`INFERENCE`) and the forward-return check. §5 regime RG-1 … RG-5. §6 the covariance role (ANG-29 recorded). §7 signals (the Renshaw composite folded in). §8 findings UF-1 … UF-8. §9 sources. §10 handed forward.
+- Corrections after the independent review (2026-12-07): the conversion after A.CMA to μ in excess of the investor's after-tax cash rate (S46-D1), with ESC-1 kept (UE-10, UF-5, the diagram; a note for ADR-0027 D5 at G4); CMA-3 consumes the authoritative Σ of a declared equilibrium problem (UF-1); the HG-3 check's domain (a simple spread r − r_f does not compound); UF-3 restated as a prior–view overlap (S47-D1); §10 rows for UF-6 … UF-8.
+- Pointers: RQ-12 and RQ-11 (`research/OPEN_QUESTIONS.md`); ANG-29 (`research/s4/ANG_ISSUES_REGISTER.md`). Status: S4_PLAN row S4.15; outline tracker (Section 3 in progress). `HANDOFF.md`: §3.1 row; §3.3 row; §5 (S4 row; recommended order item 4); §6 items 35 and 38; §12.5.
+- No method admitted or specified; ADR-0027 stays PROPOSED; no existing decision, equation or verification script changed. Nothing downloaded.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a copy with these edits: PASS, output identical to the run at HEAD.
+
 ## 2026-12-06 (brief) — Developer Architecture Brief written (branch `stage/s04-method-library`)
 
 - Owner request (2026-12-06): after batch B-1, write the Developer Architecture Brief (HANDOFF §6 item 1). Owner decisions that day: "Approve content"; it lives on this branch under `research/s8/`; it goes to the developer together with the S8 UX lead, after the owner's review of that lead (§6 item 23).
