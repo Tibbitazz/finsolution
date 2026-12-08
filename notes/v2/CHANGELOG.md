@@ -1,5 +1,14 @@
 # Changelog — notes/v2
 
+## 2026-12-08 — S4.17 DONE: PC deliberation requirements (branch `stage/s04-method-library`)
+
+- **S4.17 DONE 2026-12-08:** on the owner's approval of the substantive draft (2026-12-08; corrections (1)–(5) incorporated) and of the package (2026-12-08; qualifications (a)–(c) incorporated), and successful post-application verification; the metadata-specification scope is complete. DONE does not establish production readiness, formal approval of the document at G4, acceptance of ADR-0027, adoption of ANG's deliberation mechanics or of any numerical value, a final voting methodology, implementation of deliberation or implementation authority, model routing, or empirical validation; S4.2b, S4.15b and S414-OD-7 stay open.
+- New: `research/s4/S4_DELIBERATION_REQUIREMENTS.md` (DRAFT; at G4 registered for S12, not approved): the metadata of proposal, reviewer-packet, CRO-commentary, assignment, review, ballot, tally, blend, shortlist, revision, disagreement and evidence-use records, with authority classes and status cases; DEL-1 … DEL-6 registered (ANG's mechanics, not adopted); record support for M3, M4, M8 and the ANG review's R-1 and R-2; population by candidate kind; the no-container audit; 21 hand-forwards disposed. §16 records owner decisions S417-D1 and S417-D2, routing confirmations C-1 and C-2, the scope approval, the substantive approval with corrections and the package approval with qualifications.
+- Append-only dated notes: `ANG_ISSUES_REGISTER.md` ANG-12 (C-2: routed to S12, unverified) and ANG-36 (C-1); `OPEN_QUESTIONS.md` RQ-34 (S417-D2; the evidence-challenger role not raised); `S4_0_ACQUISITION_CHECKLIST.md` M-6.
+- Trackers: `S4_PLAN.md` S4.17 row; `S4_METHODS_OUTLINE.md` Section 3 row; `HANDOFF.md` §3.1, §3.3, §5 item 4, §6 item 42 and §12.5; `README.md` current position (one dated sentence: S4.17 done, S4.18 next); this file.
+- Unchanged: every ADR (ADR-0027 PROPOSED); the S4.13 checker and every verification script; every existing bracketed status marker (in `S4_RISK_DEPENDENCIES.md`, 37 contingent-marker occurrences on 31 lines, plus three placeholders). No computation was required (S4_PLAN §G); the line citations were checked against `7b916b0` with a working script kept outside the repository, which is not a test of record.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on a rehearsal copy and after application: PASS, output byte-identical to the run at `7b916b0`.
+
 ## 2026-12-07 — S4.16 DONE: CRO diagnostic contract (branch `stage/s04-method-library`)
 
 - **S4.16 DONE 2026-12-07:** the owner's closure decision, on successful post-application verification; the analytical-specification scope is complete. DONE does not establish production readiness, formal approval of the contract at G4, acceptance of ADR-0027, method admission or certification, or tests of record; F-11, S414-OD-7, S4.2b and S4.15b stay open.
