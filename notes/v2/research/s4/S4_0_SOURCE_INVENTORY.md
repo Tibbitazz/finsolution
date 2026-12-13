@@ -449,3 +449,13 @@ The side session extracted each owner upload into its own empty scratch folder a
 | Norwegian institutions named by the owner (NBIM, Norges Bank, SSB, DNB, Pareto, SpareBank 1 Markets, ABG Sundal Collier, Fondsfinans, Heimdal, Storebrand Asset Management) | Owner direction; register to build at S6 | — | R-22 (RQ-08) |
 
 **To obtain, only with per-item permission:** Turpin et al. 2023; Baldinger 2026; Ang (2014); Agent Market Arena (arXiv 2510.11695); InvestorBench; Chen, Pelger & Zhu (published); Pástor & Stambaugh 2012; Barberis 2000; the SR 26-2 attachment; Koijen et al. 2018.
+
+## 29. Sources reviewed 2026-12-09 (owner upload; book-research side session; recorded 2026-12-13)
+
+The side session extracted the owner upload into its own empty scratch folder and read the text; nothing was downloaded and no code from it was run. The md5 values (first 12 characters) are as the side session recorded them; the main chat re-computed both on 2026-12-09 and they match. The copy is not in the repository. Use: ML-R1 (RQ-32) and ML-R2 (RQ-37) in `research/OPEN_QUESTIONS.md`.
+
+| Source | Status | Identity (md5) | Maps to |
+|---|---|---|---|
+| Esakia & Goltz, "What Drives the Performance of Machine Learning Factor Strategies?", working paper, version of 19 Nov 2026 (first version 4 Nov 2025); Scientific Beta R&D | AVAILABLE · working paper (not peer-reviewed) · **PARTIAL** · read in full by a side session, 2026-12-09, 112 PDF pages; obtain the published version before citing as methodological evidence | `b41664c5962d` (zip `4e8b657acc03`), `DOC/Finsol Research Papers/` | RQ-32 (R-11), RQ-37 |
+
+**To obtain, only with per-item permission:** Chen, Hanauer & Kalsbach (2024b, working paper), "Design choices, machine learning, and the cross-section of stock returns": the hindsight estimate cited in ML-R2.
