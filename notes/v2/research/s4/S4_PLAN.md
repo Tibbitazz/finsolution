@@ -376,6 +376,19 @@ ADRs additionally mark statements as [SRC] / [AD] / [GR] / [DEF] (ADR-0026).
 
 ## F. Equation checklist (all NOT EXTRACTED / NOT VERIFIED)
 
+*[2026-12-22, S4.19]* The heading's "all NOT EXTRACTED / NOT VERIFIED" is historical.
+- Statuses: the register index (`S4_EQUATION_REGISTER.md`) is authoritative for the 38 §F IDs with entries. The dated
+  status notes in this table stop at S4.7; the S4.8–S4.14 rows (SIG, RS, NT, DS, AG) are current in the register, not here.
+- The 23 IDs without entries (EQ-CMA-1 … 5, EQ-DIAG-1 … 8, EQ-ENS-1 … 7, EQ-DEL-1 … 3) are cross-referenced in the
+  register's "S4.19 cross-references" section (S419-D1, option A). They are not entries.
+- EQ-DIAG-8 (diversification ratio): owner decision S419-D6 (option C, 2026-12-22). It is a contextual CRO and
+  candidate-card diagnostic; its mathematical authority is EQ-RS-3, and its field contract is S4.20's. It stays a
+  cross-reference, not an entry.
+- ID reuse (no renumbering): §F's EQ-RS-2 … 5 (ERC conditions, HRP, DR, minimum correlation) are, in the register, EQ-RS-1
+  (ERC, including its conditions), EQ-RS-2 (HRP), EQ-RS-3 (DR) and EQ-RS-4 (minimum correlation). The register's EQ-RS-5 is
+  the single-index long-only GMV supporting PC-C1. §F's EQ-NT-4 "(to be specified)" is specified (S412-D4 (a)). §F's
+  EQ-AG-4 description is superseded by the register entry (2026-10-29 correction above).
+
 | ID | Item | Method(s) |
 |---|---|---|
 | EQ-MVO-1 | Mean–variance objective (risk aversion λ or γ) and the frontier problem | MVO family · *[2026-10-08]* EXTRACTED · VERIFIED (`S4_EQUATION_REGISTER.md`) |

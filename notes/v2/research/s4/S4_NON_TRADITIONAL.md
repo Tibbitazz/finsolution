@@ -314,6 +314,14 @@ Correlations and higher moments come from history. Verified: the recentred set h
 - **Semivariance computation:**
   - Exact (MTXY QP or the direct convex form; verified equal).
   - Estrada's exogenous semicovariance matrix is **not adopted**. It is exact only when all assets fall short together; the relative error reached 74% in our test, and its optimum differs from the exact one.
+  - *[2026-12-22, S4.19 — S419-D3]* Not adopted for PC-B5 (S412-D5, unchanged).
+    - The same matrix with B = the cash rate is registered for a different role: the optimisation risk matrix of the SEMI configurations of PC-B6/B7, explicitly not a semivariance approximation (EQ-EPO-6; RISK COV-25, RO-9).
+  - *[2026-12-22, S4.19 — OR2 Q-13]* "Exact only when all assets fall short together" states a sufficient condition
+    as if it were necessary. For a fixed long-only x, the matrix form's contribution in a period equals the exact
+    target semivariance's contribution in that period whenever the held assets do not have mixed signs (all at or
+    below the cash rate, or all at or above it); the two sample averages are equal when this holds in every period.
+    Where the held assets have mixed signs in some period, it is inexact (the 74% above). Not adopted for PC-B5 (S412-D5),
+    unchanged.
 - **EQ-SPLIT-1:** with c = the cash rate, SoR of k·p + (1 − k)·cash does not depend on k (verified), so the exposure rule applies as for B1. With c ≠ the cash rate it does depend on k.
 - **ANG vs source:** ANG-18 → S412-D5. ANG's "Sortino" label cites a paper that does not define the ratio (citation gap, class B).
 - **Invariants:**
@@ -402,6 +410,8 @@ Correlations and higher moments come from history. Verified: the recentred set h
 | PC-D1, PC-D2, PC-D3 | SOURCE REVIEWED · MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); specification decided (S412-D1 … D3, D6) |
 | PC-B5 | SOURCE REVIEWED · MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); specification decided (S412-D5, D6) |
 | PC-D4 | S4.12b |
+
+*[2026-12-22, S4.19 — S419-D4]* NOTATION RECONCILED is recorded for PC-D1, PC-D2, PC-D3 and PC-B5 in the S4.19 reconciliation record of `S4_EQUATION_REGISTER.md` (A.4), which is the authoritative method-status record for S4.19. PC-D4 is in §9. The table above is unchanged, and no other rung is granted.
 
 ---
 
@@ -536,6 +546,8 @@ Universe: equity and bonds (reference 60/40) plus HY, real estate, commodities, 
 | Method | Status |
 |---|---|
 | PC-D4 | SOURCE REVIEWED · MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level and V1); specification decided (S412-D4 (a), 2026-10-19) |
+
+*[2026-12-22, S4.19 — S419-D4]* NOTATION RECONCILED is recorded for PC-D4 in the S4.19 reconciliation record of `S4_EQUATION_REGISTER.md` (A.4), which is the authoritative method-status record for S4.19. The table above is unchanged, and no other rung is granted.
 
 ### 9.8 Sources read after drafting: the three TPA papers and ANG's own use (2026-10-18/19)
 

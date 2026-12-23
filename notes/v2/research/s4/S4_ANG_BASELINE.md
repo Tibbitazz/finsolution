@@ -442,6 +442,7 @@ Each cell is out-of-sample GMV variance divided by the true minimum.
 1. **Target choice matters more than whether to shrink.** Shrinking toward a scaled identity equalises variances across asset classes with heterogeneous volatility and is harmful throughout. Correlation-only shrinkage preserves the volatilities.
 2. **The long-only constraint already regularises** (consistent with Jagannathan & Ma 2003). For long-only GMV, all reasonable estimators are within 2–6% of the oracle; for unconstrained GMV, estimation error costs 15–82% and correlation shrinkage helps at short T.
 3. **Fixed shrinkage intensity misfires as T grows** (CC-0.5 at T = 120). Intensity must be data-driven.
+   *[2026-12-22, S4.19 — S419-D2]* S419-D2 departs from this finding at a fixed 0.05 for raw sample covariance and semicovariance. The effect is bounded: each correlation is multiplied by 0.95, so it moves toward zero by 5% of its own value. The finding is synthetic (one design, intensity 0.5 toward constant correlation) and stays recorded. Data-driven estimators remain candidates (RISK COV-8 … COV-11). Not reopened (OR1 §9).
 
 So estimator choice is **method- and constraint-dependent**, which supports the per-method Σ-dependency contract in S4.13.
 

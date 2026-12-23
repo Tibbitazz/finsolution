@@ -358,3 +358,5 @@
 | PC-A5 | SOURCE LOCATED (in hand) | MATHEMATICS EXTRACTED · COMPUTATION VERIFIED for V0 and V1; V1 parameters decided (S45-D1) |
 
 NOTATION RECONCILED, CONTRACT DEFINED and FIXTURES DEFINED complete in Section 4 (S4.19–S4.24).
+
+*[2026-12-22, S4.19 — S419-D4]* NOTATION RECONCILED is recorded for PC-A1 … PC-A5 in the S4.19 reconciliation record of `S4_EQUATION_REGISTER.md` (A.4), which is the authoritative method-status record for S4.19. The table above is unchanged, and no other rung is granted.

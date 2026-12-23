@@ -1,5 +1,52 @@
 # Changelog — notes/v2
 
+## 2026-12-23 — S4.19 applied (not closed): Equation Register reconciliation (branch `stage/s04-method-library`)
+
+- **What happened.** The S4.19 texts were applied on the owner's authorisation to apply (2026-12-23). They had been approved through Owner Reviews 1 and 2 and the final review of 2026-12-22, and applied by a guarded mechanism after a rehearsal on a fresh copy of `d621545`.
+- **Not closed.** S4.19 is **not** formally closed: closure is a separate owner decision, and the `S4_PLAN.md` S4.19 row is unchanged.
+- **Owner decisions:**
+  - S419-D1: the 23 PLAN §F IDs without an entry are cross-referenced, not counted (option A);
+  - S419-D2: engine-wide initial regularisation R_{0.05} for raw sample covariance and semicovariance, superseding the S47-D2(i) clause;
+  - S419-D3: EPO Semicov as the risk-basis configurations PC-B6 · SEMI and PC-B7 · SEMI;
+  - S419-D4: S4.19's own record is the register's closing section;
+  - S419-D5: the ANG *FAJ* version is recorded, and V-1 is scheduled before final G4 acceptance;
+  - S419-D6: EQ-DIAG-8, the diversification ratio, is a contextual CRO diagnostic, with its field contract at S4.20 (option C).
+- `research/s4/S4_EQUATION_REGISTER.md`:
+  - canonical notation §0 (the provisional table kept as §0.8);
+  - 36 index rows (69 in all) and the "S4.19 cross-references" (23 rows);
+  - 10 family headers and 67 reconciliation blocks (EQ-AG-4 preserved as recorded);
+  - EQ-EPO-6 (new, S419-D3);
+  - annotations on EQ-EPO-1, EQ-EPO-2, EQ-DS-1, EQ-SPLIT-1 and the S4.12b heading;
+  - the closing "S4.19 reconciliation record": decisions, conventions, evidence rules, method status A.4, notation and source-version concordances, outstanding dependencies D-1 … D-30.
+- **Method status.** NOTATION RECONCILED is recorded for PC-A1 … A5, PC-B1 … B7, PC-C1 … C5 and PC-D1 … D4, and for the configurations PC-B6 · SEMI and PC-B7 · SEMI. These configurations are first recorded at MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level) in `S4_MVO_FAMILY.md`. Dated pointers sit under the ladder tables of `S4_HEURISTICS.md`, `S4_MVO_FAMILY.md`, `S4_RISK_STRUCTURED.md` and `S4_NON_TRADITIONAL.md`. No other rung is granted.
+- **S419-D2 and S419-D3 texts:**
+  - `S4_MVO_FAMILY.md`: S47-D2 annotation, PC-B6 cross-reference, "Semicovariance risk basis";
+  - `S4_RISK_DEPENDENCIES.md`: §0 item 7, COMOM, RO-9, COV-25, the PC-B6 row and two SEMI rows, COV-1, COV-11, F-6, §7 item 4; no new contingent marker;
+  - `S4_NON_TRADITIONAL.md` l. 316;
+  - `10_SCOPE_EXCLUSIONS.md` X-20 (scope note; no E item changed);
+  - `S4_ANG_BASELINE.md` §13.2 point 3.
+- **Sources.** `S4_0_SOURCE_INVENTORY.md`: new §30 (the thesis, its research code as provenance only, and the ANG *FAJ* file, S419-D5); notes on l. 35, 159 and 328. Nothing was downloaded.
+- **CRO contract.** `S4_CRO_CONTRACT.md`: new §6.9 and a §16 row, a dated cross-reference to S419-D6. S4.16 is not reopened and the contract's status is unchanged.
+- **Verification.** New `research/s4/verification/s419_epo_semicov.py`: 39 [MATH] and 6 [POLICY] checks; synthetic; output sha256 b03ccb25…; not a test of record, nothing CERTIFIED. `verification/README.md`: its entry, and a Q-13 note on the `s412_downside_b5.py` row.
+- **Trackers:**
+  - `S4_PLAN.md` §F annotation (the S4.19 row unchanged);
+  - `HANDOFF.md` §3.1 (the S4.18 row gets its hash, and a row for this commit) and §12.5;
+  - this file.
+- **Unchanged:**
+  - every ADR (ADR-0024 not reopened; ADR-0027 PROPOSED); G4 OPEN; protected tags;
+  - the S4.13 checker (`3aee22d1…`) and every existing verification script;
+  - every existing bracketed status marker (in `S4_RISK_DEPENDENCIES.md`, 37 contingent-marker occurrences on 31 lines, plus three placeholders);
+  - S4.2b and S4.15b as recorded; EQ-AG-4 and Bera & Park as recorded.
+- **S4.13 checker** run as `env -u PYTHONOPTIMIZE python3 …` on the rehearsal copy: PASS. The output differs from the run at `d621545` (sha256 `28cff468…`) only by the S419-D2/D3 additions:
+  - input rows 33 → 35;
+  - objects 8 → 9;
+  - candidates 24 → 25;
+  - ESTIMATOR 7 → 8;
+  - Binding unresolved 34 → 36;
+  - decision IDs found elsewhere 33 → 35.
+
+  New output sha256 `866b2e54c27937f9896e32639953e244fbddf89ca72cda1c60dd850e19a51e14`. The applied files were verified byte-identical to the rehearsal's by hash.
+
 ## 2026-12-22 — S4.18 DONE: CIO inventory (branch `stage/s04-method-library`)
 
 - **S4.18 DONE 2026-12-22:** on the owner's approval of the substantive draft (2026-12-22; the corrections of its items 2–10 incorporated), the owner's authorisation to prepare the package (2026-12-22), and the owner's approval of the package with three further corrections and authorisation to apply it (2026-12-22), and successful post-application verification; the inventory scope is complete. DONE does not establish production readiness, formal approval of the document at G4, acceptance of ADR-0027, adoption of any ensemble mechanism, CIO score, fallback rule, attribution methodology, implementation method or numerical value, implementation, or empirical validation; S4.2b, S4.15b and S414-OD-7 stay open.

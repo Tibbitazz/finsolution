@@ -257,6 +257,42 @@ For candidates whose Policy Statement bounds are applied by declared post-proces
 - **Status:** unavailable until RO-8 is established for the problem (→ S10, F-4).
 - **Not this field:** the agent-facing factor-regression output (FF5 and the like) is DEFERRED by the owner (RQ-59, 2026-11-07) and is not part of this contract.
 
+### 6.9 Diversification ratio (owner decision S419-D6, 2026-12-22)
+
+*[2026-12-22, S4.19 — dated cross-reference. S4.16 is not reopened, its closure is not rewritten, and this contract's status is unchanged.]*
+- **Historical record.** S4.16 did not carry the diversification ratio. The omission is recorded here, not rewritten.
+- **Decision (S419-D6, option C).** Mathematical authority EQ-RS-3 (`S4_EQUATION_REGISTER.md`). Owner-approved for inclusion as a contextual CRO and candidate-card diagnostic, with deterministic computation under the authoritative conventional covariance object. Precise field binding, applicability and failure semantics to be specified at S4.20. No independent scoring weight, binding threshold, veto, admission criterion or implementation authority is granted.
+- **Definition.** DR(w) = w′σ/√(w′Σw), with σ = √diag(Σ). Numerator and denominator come from the problem's one authoritative conventional covariance object, Σ (§1.3; ADR-0027 D3.1, owner-decided in a PROPOSED ADR). Where the estimator is the baseline sample covariance, Σ is the 0.05-regularised matrix of S419-D2.
+  - It is not computed on:
+    - an EPO optimisation matrix;
+    - S⁻;
+    - an independently selected estimator;
+    - an LLM-generated number.
+  - PC-B6, PC-B7 and their SEMI configurations are evaluated in this common conventional geometry.
+- **Properties.**
+  - DR ≥ 1 for nonnegative weights and σ(w) > 0. This is a mathematical bound, not a threshold.
+  - DR(kw) = DR(w) for k > 0.
+  - Under S419-D2, at fixed weights the numerator is unchanged and the denominator may change; the direction is not universal. A change in DR can therefore reflect the risk estimate rather than the portfolio.
+- **Interpretation.** A covariance-implied diversification benefit, conditional on the risk model and composition. It is read alongside §6.1, §6.4, §6.5 and §6.8. It makes no claim of better expected performance, lower tail risk or out-of-sample robustness.
+- **Authority (unchanged).**
+  - Computed in deterministic code. The CRO is neutral, has no vote, and comments only (l. 41).
+  - No ranking, threshold, veto, admission or scoring rule rests on it. DR(w_A) > DR(w_B) does not by itself mean A is preferred.
+  - PC-C4 maximises DR, so automatic credit would favour it. Any quantitative scoring role is an S12 decision.
+- **Applicability (baseline; the field is specified at S4.20).** Long-only risky portfolios with valid conventional risk inputs and σ(w) > 0.
+
+  | Case | Treatment |
+  |---|---|
+  | All-cash | Not applicable (§4.1, Inapplicable) |
+  | Zero volatility | Undefined (§4.1) |
+  | Missing or invalid inputs | The existing conventions (§4.1; §2.3) |
+  | Long–short | Separate specification |
+
+  The §4.1 result kinds are reused. There is no silent zero, infinity, floor, substitute or fallback, and no Σ|wᵢ|σᵢ numerator.
+- **Outstanding.**
+  - The field specification goes to S4.20: the w/p binding and reporting convention, applicability, and failure semantics.
+  - Implementation and verification go to S4.23/S4.24.
+  - Verification reuses the EQ-RS-3 evidence.
+
 ---
 
 ## 7. Estimation sensitivity
@@ -642,6 +678,7 @@ The contract and the funding report applied to the CIO's final ensemble and to t
 | Renshaw leave-one-out definition (provisional); null model, monitored statistic and calibration of the timing monitoring | Field specification S4.20; null calibration S7 | REN-D5; owner, 2026-12-07 (C-6; §20) |
 | Agent-facing factor-regression output | DEFERRED (owner, 2026-11-07) | RQ-59 |
 | Q-1 … Q-4 (similarity diagnostics) | Separate and open; not part of this contract | Standing reminder |
+| Diversification ratio (EQ-DIAG-8; §6.9): w/p binding and reporting convention, applicability (long–short included), failure semantics | Field specification S4.20; implementation and verification S4.23/S4.24; any scoring role S12 | S419-D6 (owner, 2026-12-22) |
 
 **S4.2b stays an outstanding review** (SYNC-1; G4 criteria 19, 21, 24). This contract depends on it only through the two slots above.
 

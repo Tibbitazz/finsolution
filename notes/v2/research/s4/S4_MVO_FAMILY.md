@@ -246,6 +246,8 @@ Common to all six:
   - Our M-2 test found that EPO with w = 0.75 over-corrects under long-only caps (`S4_RISK_MODEL_CHOICE.md`). The past-only rule may well pick w ≈ 0 in our setting, and that is a legitimate outcome.
 - **Verification:** `s47_epo_pbl.py`.
 - **Ladder:** MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); w protocol pending S47-D2.
+- *[2026-12-22, S4.19]* "θ = 0" above reads under S47-D2 as superseded in part (S419-D2): no method-private pre-shrink. Where the problem's object is built from raw sample covariance, it carries the 0.05 initial step.
+- EPO Semicov is not an X-20 item. S419-D3 authorises it as a risk-basis configuration of this method and of PC-B7 ("Semicovariance risk basis" below).
 
 ### PC-B7 Anchored EPO
 - **Source:** PBL eqs. (21)–(22).
@@ -257,6 +259,54 @@ Common to all six:
   - w = 0 → MVO scaled to the anchor's risk.
 - **Verification:** `s47_epo_pbl.py`.
 - **Ladder:** MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); anchor pending S4.10.
+
+### Semicovariance risk basis (configurations of Simple and Anchored EPO; S419-D3)
+
+*[2026-12-22, S4.19 supplement; owner decisions S419-D2 and S419-D3; Owner Review 1]*
+
+- **What this is:** a risk-basis configuration field on the EPO framework, **risk basis ∈ {COV, SEMI}**, default COV. Two configurations are registered: **PC-B6 · SEMI** (Simple EPO Semicov) and **PC-B7 · SEMI** (Anchored EPO Semicov).
+  - They are configurations of PC-B6 and PC-B7, not roster items (precedent: PLAN amendment 19). No ADR-0024 change; the roster count is unchanged.
+  - The four configurations stay distinct in identity, dependencies, verification, admission and diagnostics.
+  - Whether any becomes a separate roster item is decided by the S4.20 typing.
+- **Source:**
+  - the thesis *Liquid Illiquid Alpha* (final PDF; SRCINV §30) for the concept;
+  - Estrada (2008) eq. (5), p. 58, for the estimator;
+  - PBL eqs. (9)–(10), (18)–(22) by substitution for the EPO algebra.
+  - The thesis research code is provenance only.
+- **Definition:** EQ-EPO-6.
+  - The optimisation matrix is S⁻_{θE} = R_{θE}(S⁻₀), with S⁻₀ = R_{0.05}(S⁻) from the object layer (S419-D2).
+  - The risk target (σ* on σ(p) = √(p′Σp)), the anchored calibration and the anchors are on the problem's conventional Σ (AC-5; ANCH l. 153).
+- **Inputs:**
+  - μₑ, the CMA excess-return vector, as B6 (EPO is signal-agnostic; S4.9);
+  - RO-9, the problem's downside second-moment object (RISK §2);
+  - RO-1 or RO-2 for Σ;
+  - for B7 · SEMI, the anchor a per S410.
+- **Parameters:**
+  - θ_E per S47-D2(ii) (same grid and past-only rule; the SEMI arms pre-registered at S7);
+  - θ_R = 0.05 fixed at the object layer and not tuned, so there is no joint calibration (owner §33);
+  - γ: role (i) for B6 · SEMI (scale or frontier, S47-D6); role (ii) for B7 · SEMI (endogenous calibration, EQ-EPO-6 (f)).
+- **Invariants** (verified, `s419_epo_semicov.py`):
+  - B6 · SEMI: θ_E = 0 → MVO on S⁻₀; θ_E = 1 → μₑ,i/(γd_i²); the unconstrained path is a ray in γ.
+  - B7 · SEMI: θ_E = 0 → B6 · SEMI on S⁻₀ at the calibrated γ; θ_E = 1 → a, for every γ > 0 (unconstrained, admissible anchor); the unconstrained path in γ is affine, not a ray.
+- **Exposure** (OR1 §6–§7):
+  - B6 · SEMI: the S⁻_{θE}-efficient portfolio at which conventional σ(p) = σ*, where an admissible crossing exists. There may be zero, one or several crossings; the selection convention is S4.20's (C3-1).
+  - B7 · SEMI: the calibrated γ is not varied again. Its exposure treatment is a required S4.20 split-rule provision (C3-2).
+  - The fixed-γ hybrid (S⁻ objective plus a conventional-risk constraint at a γ below γ*) is not authorised.
+- **Degenerate cases:** EQ-EPO-6 (b) and (f).
+  - A zero downside variance and a required-but-undefined calibration are typed failures (CRO I-2).
+  - At θ_E = 1 the calibration is irrelevant and the anchor endpoint stands.
+  - Codes, the short-circuit and the check ordering are S4.20's.
+- **Caution:**
+  - x′S⁻x is not a portfolio semivariance (EQ-EPO-6 (h)).
+  - Long–short is not authorised (V1 long-only; EQ-EPO-6 (i)).
+  - EQ-EPO-4's equivalences are not claimed (EQ-EPO-6 (j)).
+  - The thesis evidence is for a historical configuration: FF49 industries, monthly, 60 months, γ = 1, 10% target, calibration on Σ_DD, inverse semi-deviation anchor. It is not an exact replication, and its results are evidence about that configuration only (OR1 §5).
+- **Not adopted:** EQ-EPO-6 (l).
+- **Verification:** `verification/s419_epo_semicov.py`, with `s47_epo_pbl.py`, `s410_anchor_benchmark.py` and `s412_downside_b5.py` for the shared algebra and Estrada's matrix.
+- **Ladder (S4.19, 2026-12-22).** Each configuration separately, PC-B6 · SEMI and PC-B7 · SEMI:
+  - first MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level; reference verification `verification/s419_epo_semicov.py`);
+  - then NOTATION RECONCILED, recorded in `S4_EQUATION_REGISTER.md`, "S4.19 reconciliation record" (A.4), with EQ-EPO-6 and the PC-B6/B7 entries reconciled.
+  - Nothing stronger: no contract, implementation-level verification, fixtures, admission or enablement.
 
 ---
 
@@ -297,6 +347,19 @@ Common to all six:
 - (i) apply EPO to the **authoritative risk model** of the problem (ADR-0027 D3), with no method-private pre-shrink (θ = 0); θ = 0.05 as sensitivity-only. Reasons: for simple EPO θ is an exact reparametrisation of w (correlations × (1 − θ)(1 − w), verified); pre-shrinking raised plain MVO's Sharpe by 0.014–0.027 but changed the past-only EPO result by only +0.001/+0.004 (within 2 s.e.) and the best fixed w by −0.002/−0.000, as PBL report ("almost no effect" once correlations are shrunk heavily).
 - (ii) an **11-point, logit-spaced grid {0, 0.01, 0.03, 0.1, 0.25, 0.5, 0.75, 0.9, 0.97, 0.99, 1}**, pre-registered at S7, plus a pre-registered switching margin (hysteresis) tested at S7. Reasons: a 3-point grid lost 0.005–0.018 Sharpe; 8–11 points were indistinguishable; 21 or 101 points added at most +0.004 while w changed in 14–56% of months instead of 6–8%. Trailing-Sharpe estimation error over 15 years (≈ 0.27 annualised for SR ≈ 0.5, iid approximation) dwarfs the difference between neighbouring fine-grid values.
 - *[2026-10-08]* **Owner confirmed (i) and (ii).**
+- *[2026-12-22, S4.19 — S419-D2; owner confirmation C-1 at Owner Review 1]* **(i) superseded in part.**
+  - S419-D2 explicitly supersedes the clause under which the raw risk model was the baseline EPO input and θ = 0.05 was sensitivity-only.
+  - Binding:
+    - no method-private initial shrinkage inside EPO;
+    - the 0.05 baseline is applied at the risk-object construction layer, for raw sample conventional covariance and raw sample semicovariance;
+    - EPO consumes the constructed object and does not apply the initial 0.05 again;
+    - the unregularised configuration stays available as an explicitly identifiable research and reference control;
+    - (ii), with its grid and selection authority, is unchanged;
+    - already regularised or otherwise enhanced estimators receive no automatic second 0.05;
+    - alternative estimator selection and admission stay under existing governance.
+  - The rationale and evidence above remain the record of the 2026-10-08 decision: θ as a reparametrisation of w for simple EPO; pre-shrinking raised plain MVO's Sharpe by 0.014–0.027 and changed past-only EPO by +0.001/+0.004.
+  - They agree with PBL Table 2 (p. 137) and Table 5 (p. 142): the initial 5% matters for MVO and low shrinkage and has almost no effect once correlations are shrunk heavily.
+  - The engine-wide policy is settled and not reopened.
 - **Options:**
   - (a) system-estimated by PBL's past-only rule (expanding window; maximum trailing Sharpe on a pre-registered grid, e.g. {0, 0.1, 0.25, 0.5, 0.75, 0.9, 1}; at least 15 years of history);
   - (b) a fixed w;
@@ -434,3 +497,9 @@ The conclusion does not rest on fee status alone: every granted member claims 19
 | PC-B4 | MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (specification check); implementation blocked by D-2 *[2026-10-15: no longer blocked; D-2 closed for the family (S47-D7)]* |
 | PC-B6 | MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); w protocol pending S47-D2 |
 | PC-B7 | MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); anchor pending S4.10 |
+
+*[2026-12-22, S4.19 — S419-D4]* NOTATION RECONCILED is recorded in the S4.19 reconciliation record of `S4_EQUATION_REGISTER.md` (A.4), which is the authoritative method-status record for S4.19, for:
+- PC-B1 … PC-B4, PC-B6 and PC-B7;
+- the risk-basis configurations PC-B6 · SEMI and PC-B7 · SEMI. These are not roster items. Each is first at MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level) under "Semicovariance risk basis" above.
+
+PC-B5 is recorded in `S4_NON_TRADITIONAL.md` §8. The table above is unchanged, and no other rung is granted.

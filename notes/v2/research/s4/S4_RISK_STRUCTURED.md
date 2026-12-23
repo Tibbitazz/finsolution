@@ -182,3 +182,5 @@ Source details that matter:
 | Method | Status |
 |---|---|
 | PC-C1 … PC-C5 | SOURCE REVIEWED · MATHEMATICS EXTRACTED · COMPUTATION VERIFIED (source level); specification decided (S411-D1 … D5) |
+
+*[2026-12-22, S4.19 — S419-D4]* NOTATION RECONCILED is recorded for PC-C1 … PC-C5 in the S4.19 reconciliation record of `S4_EQUATION_REGISTER.md` (A.4), which is the authoritative method-status record for S4.19. The table above is unchanged, and no other rung is granted.
