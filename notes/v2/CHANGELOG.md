@@ -1,5 +1,16 @@
 # Changelog — notes/v2
 
+## 2026-12-23 — S4.19 DONE: Equation Register reconciliation, formal closure (branch `stage/s04-method-library`)
+
+- **S4.19 DONE 2026-12-23:** on the owner's confirmation of the exit criterion and approval of the closure procedure (2026-12-23) and the owner's closure application authorisation (2026-12-23), on successful post-application verification. The reconciliation itself was applied in `6d83f18` (the entry below).
+- **Exit criterion** ("All entries reconciled", `S4_PLAN.md` §G) met through complete reconciliation accounting: 68 original entries, 67 with reconciliation blocks and EQ-AG-4 accounted for by its owner-approved preservation under its existing research-lane disposition; one supplementary entry, EQ-EPO-6; 69 entries and 69 index rows; the 23 PLAN §F placeholders, each cross-referenced; 21 PC method-status records and two SEMI configuration records. EQ-AG-4 received no reconciliation block and no new extraction, verification, specification, admission, implementation, certification or enablement; its status and dependencies are unchanged.
+- `research/s4/S4_EQUATION_REGISTER.md`: a dated closure note at the start of the closing "S4.19 reconciliation record", and the status line. No entry, block, status, evidence classification or decision changed.
+- Trackers: `S4_PLAN.md` S4.19 row (DONE); `S4_METHODS_OUTLINE.md` Section 4 row; `HANDOFF.md` §3.1 (the hash of `6d83f18`, and a row for this commit), §3.3, the §5 stage table (S4 row), §5 item 4 and §12.5; `README.md` current position; this file. The earlier "applied, not closed" entries are kept as written.
+- **Step completion only:** ADR-0027 is still PROPOSED and G4 OPEN; no method is admitted, implemented, enabled or certified; no open estimator or numerical value is adopted; the outstanding exposure, calibration and diagnostic contracts stay open (D-1 … D-30, for S4.20 and later). S4.2b and S4.15b stay open.
+- Unchanged: every ADR; the S4.13 checker and every verification script; every existing bracketed status marker (in `S4_RISK_DEPENDENCIES.md`, 37 contingent-marker occurrences on 31 lines, plus three placeholders); `S4_CRO_CONTRACT.md` and `S4_RISK_DEPENDENCIES.md`.
+- S4.13 checker run as `env -u PYTHONOPTIMIZE python3 …` on rehearsal copies and after application: PASS, output byte-identical to the run at `6d83f18` (sha256 `866b2e54…`). The EPO Semicov reference output is unchanged (`b03ccb25…`).
+- **Next:** S4.20, typed contracts (entry: S4.19, S4_PLAN §G), not started.
+
 ## 2026-12-23 — S4.19 applied (not closed): Equation Register reconciliation (branch `stage/s04-method-library`)
 
 - **What happened.** The S4.19 texts were applied on the owner's authorisation to apply (2026-12-23). They had been approved through Owner Reviews 1 and 2 and the final review of 2026-12-22, and applied by a guarded mechanism after a rehearsal on a fresh copy of `d621545`.

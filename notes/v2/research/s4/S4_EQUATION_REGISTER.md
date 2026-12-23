@@ -1,6 +1,6 @@
 # S4 Equation Register
 
-**Document status:** LIVING (created at S4.5, 2026-10-08; S4.6 and S4.7 entries added 2026-10-08; S4.8 and S4.9 entries added 2026-10-15; S4.9 entries revised and EQ-TC-1 added 2026-10-18; S4.10 and S4.11 entries added 2026-10-18; S4.12a entries (EQ-NT-1 … 3, EQ-DS-1, 2, EQ-SCN-1) and the S4.12b entry EQ-NT-4 added 2026-10-18; EQ-MAP-5 added 2026-10-25 (owner decision REN-D3); EQ-SCN-1 annotated 2026-10-28 (owner decision F-1); appended at every Section 2 step; reconciled at S4.19; S4.14 entries EQ-AG-1 … EQ-AG-4 added 2026-11-22; S4.19 reconciliation applied 2026-12-23 (owner decisions S419-D1 … D6: §0, the index and the "S4.19 cross-references", the family headers and reconciliation blocks, EQ-EPO-6 and the closing "S4.19 reconciliation record"; S4.19 not yet formally closed)) · **Basis:** S4_PLAN §F (equation checklist), `S4_METHODS_OUTLINE.md` §1 stage 2 · **Verification:** `verification/s45_*.py` (and later steps' scripts)
+**Document status:** LIVING (created at S4.5, 2026-10-08; S4.6 and S4.7 entries added 2026-10-08; S4.8 and S4.9 entries added 2026-10-15; S4.9 entries revised and EQ-TC-1 added 2026-10-18; S4.10 and S4.11 entries added 2026-10-18; S4.12a entries (EQ-NT-1 … 3, EQ-DS-1, 2, EQ-SCN-1) and the S4.12b entry EQ-NT-4 added 2026-10-18; EQ-MAP-5 added 2026-10-25 (owner decision REN-D3); EQ-SCN-1 annotated 2026-10-28 (owner decision F-1); appended at every Section 2 step; reconciled at S4.19; S4.14 entries EQ-AG-1 … EQ-AG-4 added 2026-11-22; S4.19 reconciliation applied 2026-12-23 (owner decisions S419-D1 … D6: §0, the index and the "S4.19 cross-references", the family headers and reconciliation blocks, EQ-EPO-6 and the closing "S4.19 reconciliation record"; S4.19 not yet formally closed; *[2026-12-23]* S4.19 DONE 2026-12-23, formal closure recorded at the start of the closing record)) · **Basis:** S4_PLAN §F (equation checklist), `S4_METHODS_OUTLINE.md` §1 stage 2 · **Verification:** `verification/s45_*.py` (and later steps' scripts)
 
 **What this register is:**
 - One entry per equation a roster method needs, with the fields set in the outline: source equation and page, source notation, canonical notation, dimensions, units, assumptions, constraints, parameter authority, limiting cases, numerical tests.
@@ -2246,6 +2246,17 @@ this header does not apply to it.
 ## S4.19 reconciliation record
 
 *[2026-12-22, S4.19; owner decision S419-D4 (option A)]*
+
+*[2026-12-23, S4.19 DONE; the owner's confirmation of the exit criterion, 2026-12-23]* **Formal closure.** S4.19 is complete for its authorised scope.
+- **Exit criterion** (`S4_PLAN.md` §G, S4.19 row: "All entries reconciled"): met through complete reconciliation accounting:
+  - 68 original entries: 67 carry reconciliation blocks, and EQ-AG-4 is accounted for by its owner-approved preservation under its existing research-lane disposition;
+  - one supplementary entry, EQ-EPO-6 (S419-D3); 69 entries and 69 index rows;
+  - the 23 PLAN §F placeholders, each cross-referenced individually (S419-D1);
+  - 21 PC method-status records and two SEMI configuration records (A.4).
+- **EQ-AG-4** received no reconciliation block and no new extraction, reference verification, specification, admission, implementation, certification or enablement. Its preservation was an intentional owner-approved scope treatment; its status and downstream dependencies are unchanged, and the Bera & Park question is not reopened.
+- **Output and evidence:** this register is the authoritative S4.19 output. The reconciliation was applied in commit `6d83f18`; no entry, block, status, evidence classification or decision is changed by the closure.
+- **Step completion only.** Closure does not accept ADR-0027 (PROPOSED) or complete G4 (OPEN). It admits, implements, enables or certifies no method, adopts no open estimator or numerical value, and approves none of the outstanding exposure, calibration or diagnostic contracts.
+- **Next:** S4.20, typed contracts (entry: S4.19), not started. It takes the dependencies D-1 … D-30 of Part C, which stay open as designated.
 
 **What this section is.** S4.19's own record (`S4_PLAN.md` §G, S4.19 row, l. 474). It has four parts:
 - **Part A** holds the governing requirements that stay in force.
